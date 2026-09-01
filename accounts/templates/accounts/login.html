@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - CorieLux</title>
+</head>
+<body>
+
+<h1>CorieLux Login</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <p>
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        {{ form.username.errors }}
+    </p>
+
+    <p>
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        {{ form.password.errors }}
+    </p>
+
+    <button type="submit">Login</button>
+</form>
+
+<p>
+    <a href="/">Back to Store</a>
+</p>
+
+</body>
+</html>
