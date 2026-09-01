@@ -1,9 +1,9 @@
-﻿from decimal import Decimal
+from decimal import Decimal
 
 from django.db import transaction
 from django.utils import timezone
 
-from wallet.models import Commission, CoinTransaction
+from wallet.models import Commission, CoinTransaction, Wallet
 
 
 COMMISSION_RATES = {
@@ -50,7 +50,7 @@ def create_referral_commissions(order):
             available_at=None,
         )
 
-        wallet = referrer.wallet
+        wallet, _ = Wallet.objects.get_or_create(user=referrer)
         wallet.pending_coins += coin_amount
         wallet.save(update_fields=["pending_coins"])
 
@@ -128,3 +128,4 @@ def release_available_commissions():
         released.append(commission)
 
     return released
+
