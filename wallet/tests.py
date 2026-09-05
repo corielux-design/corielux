@@ -6,10 +6,18 @@ from django.utils import timezone
 
 from accounts.models import User
 from orders.models import Order
-from wallet.models import CoinTransaction, Commission, Wallet
+from wallet.models import (
+    CoinPayment,
+    CoinTransaction,
+    Commission,
+    Wallet,
+)
 from wallet.services import (
+    consume_reserved_coins,
     create_referral_commissions,
     release_available_commissions,
+    release_reserved_coins,
+    reserve_coins_for_order,
 )
 
 
@@ -82,29 +90,26 @@ class ReferralCommissionTests(TestCase):
     def test_coins_are_added_to_pending_wallet_balance(self):
         create_referral_commissions(self.order)
 
-        level1_wallet = self.level1.wallet
-        level2_wallet = self.level2.wallet
-
-        level1_wallet.refresh_from_db()
-        level2_wallet.refresh_from_db()
+        self.level1.wallet.refresh_from_db()
+        self.level2.wallet.refresh_from_db()
 
         self.assertEqual(
-            level1_wallet.pending_coins,
+            self.level1.wallet.pending_coins,
             Decimal("20.00"),
         )
 
         self.assertEqual(
-            level2_wallet.pending_coins,
+            self.level2.wallet.pending_coins,
             Decimal("10.00"),
         )
 
         self.assertEqual(
-            level1_wallet.available_coins,
+            self.level1.wallet.available_coins,
             Decimal("0.00"),
         )
 
         self.assertEqual(
-            level2_wallet.available_coins,
+            self.level2.wallet.available_coins,
             Decimal("0.00"),
         )
 
@@ -140,10 +145,8 @@ class ReferralCommissionTests(TestCase):
             order=self.order
         )
 
-        available_time = timezone.now() - timedelta(seconds=1)
-
         commissions.update(
-            available_at=available_time
+            available_at=timezone.now() - timedelta(seconds=1)
         )
 
         released = release_available_commissions()
@@ -242,6 +245,461 @@ class ReferralCommissionTests(TestCase):
         )
 
 
+class CoinReservationTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="coinbuyer@test.com",
+            password="testpass123",
+        )
+
+        self.wallet = Wallet.objects.create(
+            user=self.user,
+            available_coins=Decimal("100.00"),
+        )
+
+        self.order = Order.objects.create(
+            user=self.user,
+            payment_method="PAYPAL",
+            subtotal=Decimal("100.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("100.00"),
+            status="PENDING",
+        )
+
+    def test_reserve_coins_moves_available_to_reserved(self):
+        payment = reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            payment.coin_amount,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            payment.status,
+            "RESERVED",
+        )
+
+    def test_reserve_creates_coin_payment(self):
+        payment = reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            CoinPayment.objects.count(),
+            1,
+        )
+
+        self.assertEqual(
+            payment.order,
+            self.order,
+        )
+
+        self.assertEqual(
+            payment.wallet,
+            self.wallet,
+        )
+
+        self.assertEqual(
+            payment.status,
+            "RESERVED",
+        )
+
+    def test_insufficient_balance_is_rejected(self):
+        with self.assertRaisesMessage(
+            ValueError,
+            "Insufficient available coins.",
+        ):
+            reserve_coins_for_order(
+                self.order,
+                Decimal("150.00"),
+            )
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+        self.assertEqual(
+            CoinPayment.objects.count(),
+            0,
+        )
+
+    def test_duplicate_reservation_returns_existing_payment(self):
+        first = reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        second = reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(first.pk, second.pk)
+
+        self.assertEqual(
+            CoinPayment.objects.count(),
+            1,
+        )
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("50.00"),
+        )
+
+    def test_duplicate_reservation_with_different_amount_is_rejected(self):
+        reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "A coin payment already exists for this order.",
+        ):
+            reserve_coins_for_order(
+                self.order,
+                Decimal("25.00"),
+            )
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("50.00"),
+        )
+
+    def test_zero_coin_amount_is_rejected(self):
+        with self.assertRaisesMessage(
+            ValueError,
+            "Coin amount must be greater than zero.",
+        ):
+            reserve_coins_for_order(
+                self.order,
+                Decimal("0.00"),
+            )
+
+    def test_negative_coin_amount_is_rejected(self):
+        with self.assertRaisesMessage(
+            ValueError,
+            "Coin amount must be greater than zero.",
+        ):
+            reserve_coins_for_order(
+                self.order,
+                Decimal("-10.00"),
+            )
+
+    def test_release_reserved_coins_restores_available_balance(self):
+        reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        result = release_reserved_coins(self.order)
+
+        self.assertTrue(result)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+        payment = CoinPayment.objects.get(
+            order=self.order
+        )
+
+        self.assertEqual(
+            payment.status,
+            "RELEASED",
+        )
+
+    def test_release_reserved_coins_is_idempotent(self):
+        reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+        first = release_reserved_coins(self.order)
+        second = release_reserved_coins(self.order)
+
+        self.assertTrue(first)
+        self.assertFalse(second)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+        self.assertEqual(
+            CoinPayment.objects.count(),
+            1,
+        )
+
+
+class CoinConsumptionTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="spender@test.com",
+            password="testpass123",
+        )
+
+        self.wallet = Wallet.objects.create(
+            user=self.user,
+            available_coins=Decimal("100.00"),
+        )
+
+        self.order = Order.objects.create(
+            user=self.user,
+            payment_method="COINS",
+            subtotal=Decimal("100.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("100.00"),
+            coins_used=Decimal("50.00"),
+            cash_due=Decimal("50.00"),
+            status="PENDING",
+        )
+
+        reserve_coins_for_order(
+            self.order,
+            Decimal("50.00"),
+        )
+
+    def test_consume_moves_reserved_coins_out_of_reserved_balance(self):
+        result = consume_reserved_coins(self.order)
+
+        self.assertTrue(result)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+    def test_consume_marks_coin_payment_as_consumed(self):
+        consume_reserved_coins(self.order)
+
+        payment = CoinPayment.objects.get(
+            order=self.order
+        )
+
+        self.assertEqual(
+            payment.status,
+            "CONSUMED",
+        )
+
+    def test_consume_creates_spend_transaction(self):
+        consume_reserved_coins(self.order)
+
+        transactions = CoinTransaction.objects.filter(
+            order=self.order,
+            transaction_type="SPEND",
+        )
+
+        self.assertEqual(
+            transactions.count(),
+            1,
+        )
+
+        transaction = transactions.first()
+
+        self.assertEqual(
+            transaction.wallet,
+            self.wallet,
+        )
+
+        self.assertEqual(
+            transaction.amount,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            transaction.status,
+            "COMPLETED",
+        )
+
+    def test_spend_transaction_is_linked_to_order(self):
+        consume_reserved_coins(self.order)
+
+        transaction = CoinTransaction.objects.get(
+            order=self.order,
+            transaction_type="SPEND",
+        )
+
+        self.assertEqual(
+            transaction.order,
+            self.order,
+        )
+
+    def test_consume_is_idempotent(self):
+        first = consume_reserved_coins(self.order)
+        second = consume_reserved_coins(self.order)
+
+        self.assertTrue(first)
+        self.assertFalse(second)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("50.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=self.order,
+                transaction_type="SPEND",
+            ).count(),
+            1,
+        )
+
+    def test_consumed_payment_cannot_be_consumed_again(self):
+        consume_reserved_coins(self.order)
+
+        payment = CoinPayment.objects.get(
+            order=self.order
+        )
+
+        self.assertEqual(
+            payment.status,
+            "CONSUMED",
+        )
+
+        result = consume_reserved_coins(self.order)
+
+        self.assertFalse(result)
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=self.order,
+                transaction_type="SPEND",
+            ).count(),
+            1,
+        )
+
+    def test_released_payment_cannot_be_consumed(self):
+        release_reserved_coins(self.order)
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "Only reserved coin payments can be consumed.",
+        ):
+            consume_reserved_coins(self.order)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=self.order,
+                transaction_type="SPEND",
+            ).count(),
+            0,
+        )
+
+    def test_insufficient_reserved_balance_is_rejected(self):
+        self.wallet.reserved_coins = Decimal("25.00")
+        self.wallet.save(
+            update_fields=[
+                "reserved_coins",
+                "updated_at",
+            ]
+        )
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "Insufficient reserved coin balance.",
+        ):
+            consume_reserved_coins(self.order)
+
+        payment = CoinPayment.objects.get(
+            order=self.order
+        )
+
+        self.assertEqual(
+            payment.status,
+            "RESERVED",
+        )
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=self.order,
+                transaction_type="SPEND",
+            ).count(),
+            0,
+        )
+
+
 class ReferralEdgeCaseTests(TestCase):
 
     def test_order_without_referrer_creates_no_commission(self):
@@ -262,6 +720,7 @@ class ReferralEdgeCaseTests(TestCase):
         commissions = create_referral_commissions(order)
 
         self.assertEqual(commissions, [])
+
         self.assertEqual(
             Commission.objects.filter(order=order).count(),
             0,

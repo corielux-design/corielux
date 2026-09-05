@@ -33,9 +33,34 @@ urlpatterns = [
         views.request_refund_view,
         name="request_refund",
     ),
+
     path(
         "orders/<int:order_id>/pay/",
         views.pay_test_order,
         name="pay_test_order",
+    ),
+
+    path(
+        "orders/<int:order_id>/paypal/",
+        views.paypal_start,
+        name="paypal_start",
+    ),
+
+    path(
+        "orders/<int:order_id>/paypal/return/",
+        views.paypal_return,
+        name="paypal_return",
+    ),
+
+    path(
+        "orders/<int:order_id>/paypal/cancel/",
+        views.paypal_cancel,
+        name="paypal_cancel",
+    ),
+
+    path(
+        "paypal/webhook/",
+        views.paypal_webhook,
+        name="paypal_webhook",
     ),
 ]

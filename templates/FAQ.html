@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORIELUX — FAQ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#15130f;
+  --ink-soft:#4a463d;
+  --paper:#faf7f1;
+  --panel:#f1ecdf;
+  --line:#d9d0bb;
+  --brass:#8a6a34;
+  --brass-soft:#c9a969;
+  --black:#0d0c0a;
+  --white:#ffffff;
+  --serif:'Cormorant Garamond', serif;
+  --sans:'Jost', sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,247,241,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+
+.container{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 0;
+}
+
+.logo{
+  font-family:var(--serif);
+  font-size:22px;
+  letter-spacing:.22em;
+  font-weight:600;
+}
+
+.nav-links{
+  display:flex;
+  gap:40px;
+  list-style:none;
+}
+
+.nav-links a{
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  position:relative;
+  padding-bottom:4px;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0;
+  height:1px;
+  background:var(--brass);
+  transition:width .25s ease;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.icon-btn{
+  background:none;
+  border:none;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+}
+
+.icon-btn svg{
+  width:18px;
+  height:18px;
+}
+
+.menu-toggle{
+  display:none;
+  background:none;
+  border:none;
+  flex-direction:column;
+  gap:5px;
+}
+
+.menu-toggle span{
+  width:24px;
+  height:1px;
+  background:var(--ink);
+  display:block;
+}
+
+/* FAQ HERO */
+
+.faq-hero{
+  text-align:center;
+  padding:120px 20px 90px;
+  border-bottom:1px solid var(--line);
+}
+
+.eyebrow{
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--brass);
+}
+
+.faq-hero h1{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:500;
+  letter-spacing:.02em;
+  margin:16px 0 18px;
+}
+
+.faq-hero p{
+  max-width:520px;
+  margin:0 auto;
+  color:var(--ink-soft);
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* FAQ CONTENT */
+
+.faq-section{
+  padding:90px 0 110px;
+}
+
+.faq-wrapper{
+  max-width:850px;
+  margin:0 auto;
+}
+
+.faq-category{
+  margin-bottom:60px;
+}
+
+.faq-category-title{
+  font-family:var(--serif);
+  font-size:30px;
+  font-weight:500;
+  margin-bottom:22px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+
+.faq-item{
+  border-bottom:1px solid var(--line);
+}
+
+.faq-question{
+  width:100%;
+  background:none;
+  border:none;
+  padding:22px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-align:left;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  letter-spacing:.03em;
+}
+
+.faq-icon{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:300;
+  color:var(--brass);
+  transition:transform .25s ease;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s ease, padding .35s ease;
+}
+
+.faq-answer p{
+  color:var(--ink-soft);
+  font-size:14px;
+  line-height:1.8;
+  padding:0 40px 0 0;
+}
+
+.faq-item.open .faq-answer{
+  max-height:300px;
+  padding-bottom:22px;
+}
+
+.faq-item.open .faq-icon{
+  transform:rotate(45deg);
+}
+
+/* CONTACT CTA */
+
+.faq-contact{
+  background:var(--panel);
+  text-align:center;
+  padding:80px 30px;
+  margin-top:20px;
+}
+
+.faq-contact h2{
+  font-family:var(--serif);
+  font-size:38px;
+  font-weight:500;
+  margin:12px 0 14px;
+}
+
+.faq-contact p{
+  color:var(--ink-soft);
+  font-size:14px;
+  line-height:1.7;
+  max-width:450px;
+  margin:0 auto 28px;
+}
+
+.btn-dark{
+  display:inline-block;
+  background:var(--black);
+  color:var(--white);
+  border:none;
+  padding:15px 34px;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transition:all .25s ease;
+}
+
+.btn-dark:hover{
+  background:var(--brass);
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--black);
+  color:#cfc9ba;
+  padding:80px 0 0;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1.1fr 1.1fr 1.1fr 1.3fr;
+  gap:32px;
+  padding-bottom:56px;
+  border-bottom:1px solid #2a2822;
+}
+
+.footer-col h4{
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--white);
+  margin-bottom:18px;
+  font-family:var(--sans);
+  font-weight:500;
+}
+
+.footer-col ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+
+.footer-col a{
+  font-size:13px;
+  color:#a9a290;
+  transition:color .2s;
+}
+
+.footer-col a:hover{
+  color:var(--brass-soft);
+}
+
+.footer-brand .logo{
+  color:var(--white);
+}
+
+.footer-member-tag{
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--brass-soft);
+  border:1px solid var(--brass);
+  padding:4px 10px;
+  display:inline-block;
+  margin:14px 0 18px;
+}
+
+.footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  padding:28px 0;
+}
+
+.copyright{
+  font-size:12px;
+  color:#7d7768;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:980px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .menu-toggle{
+    display:flex;
+  }
+
+  .footer-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:560px){
+
+  .container{
+    padding:0 20px;
+  }
+
+  .faq-hero{
+    padding:90px 20px 70px;
+  }
+
+  .faq-section{
+    padding:65px 0 80px;
+  }
+
+  .faq-category-title{
+    font-size:26px;
+  }
+
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="container nav">
+
+```
+<a href="/" class="logo">CORIELUX</a>
+
+<nav>
+  <ul class="nav-links">
+    <li><a href="/shop/">Shop</a></li>
+    <li><a href="/#collections">Referral</a></li>
+    <li><a href="/#about">About Us</a></li>
+    <li><a href="/#footer">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="nav-actions">
+
+  <a href="/accounts/account/" class="icon-btn" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+    </svg>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</div>
+```
+
+  </div>
+</header>
+
+<!-- FAQ HERO -->
+
+<section class="faq-hero">
+
+  <p class="eyebrow">CORIELUX SUPPORT</p>
+
+  <h1>Frequently Asked Questions</h1>
+
+  <p>
+    Everything you need to know about CorieLux,
+    your order, shipping, returns, payments, and membership.
+  </p>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+  <div class="container">
+
+```
+<div class="faq-wrapper">
+
+
+  <!-- SHOPPING -->
+
+  <div class="faq-category">
+
+    <h2 class="faq-category-title">Shopping</h2>
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        What products does CorieLux offer?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          CorieLux offers carefully selected jewelry pieces including
+          necklaces, bracelets, earrings, and pendants.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        How do I place an order?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Browse our shop, select your preferred product, add it to
+          your bag, and continue to checkout to complete your purchase.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        Can I change or cancel my order?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          If your order has not yet entered processing or shipment,
+          please contact our support team as soon as possible.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- SHIPPING -->
+
+  <div class="faq-category">
+
+    <h2 class="faq-category-title">Shipping</h2>
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        Where does CorieLux ship?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          CorieLux ships internationally from Indonesia, including
+          Indonesia, Hong Kong, Taiwan, and the Philippines.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        How can I track my order?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Once your order has been shipped, tracking information will
+          be made available through your account and order information.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        How long does delivery take?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Delivery times vary depending on your destination and
+          shipping method. Your available shipping options will be
+          shown during checkout.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- RETURNS -->
+
+  <div class="faq-category">
+
+    <h2 class="faq-category-title">Returns & Refunds</h2>
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        Can I return my order?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Eligible products can be returned according to our return
+          policy. Please submit a return request through your account
+          within the applicable return period.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        When does the return period begin?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          The customer return and decision period begins when the
+          order is marked as delivered.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        When will I receive my refund?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Refund timing depends on the payment method and processing
+          time required after your return has been approved.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PAYMENTS -->
+
+  <div class="faq-category">
+
+    <h2 class="faq-category-title">Payments</h2>
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        What payment methods are available?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          CorieLux supports international payments through PayPal and
+          local Indonesian payments through Xendit. Additional payment
+          options may also be available at checkout.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        Are my payments secure?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Payments are processed through our supported payment
+          providers using their secure payment infrastructure.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MEMBERSHIP -->
+
+  <div class="faq-category">
+
+    <h2 class="faq-category-title">Membership & Referral</h2>
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        How does the CorieLux referral program work?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Members can share their referral code with others. When a
+          referred customer makes an eligible purchase, the referring
+          member can earn commission through the CorieLux wallet.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        How much commission can I earn?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Direct referrals earn 20% commission. Second-level referrals
+          earn 10%. The referral program is limited to two commission
+          levels.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+      <button class="faq-question">
+        When does my commission become available?
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer">
+        <p>
+          Commission is initially placed in pending status. After the
+          customer's applicable return period has passed following
+          delivery, eligible commission becomes available in your wallet.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- CONTACT -->
+
+  <div class="faq-contact">
+
+    <p class="eyebrow">NEED MORE HELP?</p>
+
+    <h2>We're Here To Help</h2>
+
+    <p>
+      If you can't find the answer you're looking for,
+      our support team will be happy to assist you.
+    </p>
+
+    <a href="/#footer" class="btn-dark">
+      Contact Us
+    </a>
+
+  </div>
+
+
+</div>
+```
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+  <div class="container">
+
+```
+<div class="footer-grid">
+
+  <div class="footer-col">
+
+    <h4>Company</h4>
+
+    <ul>
+      <li><a href="/#about">About Us</a></li>
+      <li><a href="/#footer">Contact Us</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+    </ul>
+
+  </div>
+
+
+  <div class="footer-col">
+
+    <h4>Customer Service</h4>
+
+    <ul>
+      <li><a href="#">Help Center</a></li>
+      <li><a href="#">Shipping &amp; Delivery</a></li>
+      <li><a href="#">Returns &amp; Refunds</a></li>
+      <li><a href="#">Track My Order</a></li>
+      <li><a href="#">Payment Methods</a></li>
+      <li><a href="/#footer">Contact Support</a></li>
+    </ul>
+
+  </div>
+
+
+  <div class="footer-col">
+
+    <h4>My Account</h4>
+
+    <ul>
+      <li><a href="/accounts/account/">My Account</a></li>
+      <li><a href="/orders/">My Orders</a></li>
+      <li><a href="#">Bag and Wishlist</a></li>
+      <li><a href="#">Wallet</a></li>
+      <li><a href="#">Referral</a></li>
+    </ul>
+
+  </div>
+
+
+  <div class="footer-col">
+
+    <h4>Policies</h4>
+
+    <ul>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Return Policy</a></li>
+      <li><a href="#">Terms &amp; Conditions</a></li>
+      <li><a href="#">Shipping Policy</a></li>
+    </ul>
+
+  </div>
+
+
+  <div class="footer-col footer-brand">
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+
+      <span class="logo">CORIELUX</span>
+
+      <span class="footer-member-tag">Member</span>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+  <div class="copyright">
+    © 2026 Corielux. All Rights Reserved.
+  </div>
+
+</div>
+```
+
+  </div>
+
+</footer>
+
+
+</body>
+</html>

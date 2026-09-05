@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORIELUX Home Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f;
+    --ink-soft:#4a463d;
+    --paper:#faf7f1;
+    --panel:#f1ecdf;
+    --line:#d9d0bb;
+    --brass:#8a6a34;
+    --brass-soft:#c9a969;
+    --black:#0d0c0a;
+    --white:#ffffff;
+    --serif:'Cormorant Garamond', serif;
+    --sans:'Jost', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  input{font-family:inherit;}
+  .container{max-width:1240px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.01em;}
+  .section-title{
+    text-align:center;
+    font-size:clamp(2.2rem, 4vw, 3rem);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:8px;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:480px;
+    margin:0 auto 48px;
+    line-height:1.6;
+  }
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+
+  /* ---------- Asset Placeholder (marks where real imagery goes) ---------- */
+  .asset{
+    position:relative;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(to bottom left, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      var(--panel);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .asset__tag{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .asset img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,247,241,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    font-family:var(--serif);
+    font-size:22px;
+    letter-spacing:.22em;
+    font-weight:600;
+  }
+  .nav-links{
+    display:flex;gap:40px;list-style:none;
+  }
+  .nav-links a{
+    font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    position:relative;padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex;align-items:center;gap:22px;}
+  .search-box{
+    display:flex;align-items:center;gap:8px;
+    border-bottom:1px solid var(--line);
+    padding:4px 2px;
+  }
+  .search-box input{
+    border:none;background:none;outline:none;font-size:13px;width:110px;color:var(--ink);
+  }
+  .search-box input::placeholder{color:#a49d8b;}
+  .icon-btn{background:none;border:none;color:var(--ink);display:flex;align-items:center;}
+  .icon-btn svg{width:18px;height:18px;}
+  .menu-toggle{display:none;background:none;border:none;flex-direction:column;gap:5px;}
+  .menu-toggle span{width:24px;height:1px;background:var(--ink);display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    height:88vh;min-height:560px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero .asset{position:absolute;inset:0;border:none;}
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(13,12,10,.15) 0%, rgba(13,12,10,.55) 100%);
+    z-index:1;
+  }
+  .hero-content{position:relative;z-index:2;padding:0 24px;}
+  .hero-content .eyebrow{color:var(--brass-soft);}
+  .hero-content h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.05;
+    margin:14px 0 22px;
+    max-width:16ch;
+    margin-left:auto;margin-right:auto;
+  }
+  .hero-content p{
+    font-size:15px;color:#e9e4d8;max-width:440px;margin:0 auto 34px;line-height:1.7;
+  }
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:15px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid transparent;transition:all .25s ease;
+  }
+  .btn-primary{background:var(--white);color:var(--black);}
+  .btn-primary:hover{background:var(--brass-soft);color:var(--black);}
+  .btn-outline{border-color:rgba(255,255,255,.6);color:var(--white);}
+  .btn-outline:hover{background:rgba(255,255,255,.12);border-color:var(--white);}
+  .btn-dark{background:var(--black);color:var(--white);}
+  .btn-dark:hover{background:var(--brass);}
+
+  .scroll-dot{
+    position:absolute;bottom:28px;right:32px;z-index:2;
+    width:56px;height:56px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--white);background:none;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* ---------- Marquee strip ---------- */
+  .marquee-strip{
+    background:var(--black);color:var(--white);
+    overflow:hidden;white-space:nowrap;padding:14px 0;
+  }
+  .marquee-track{display:inline-flex;gap:48px;animation:scroll 26s linear infinite;}
+  .marquee-track span{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#efe9da;
+    display:inline-flex;align-items:center;gap:48px;
+  }
+  .marquee-track span::after{content:'◆';color:var(--brass-soft);font-size:8px;margin-left:48px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Section spacing ---------- */
+  section{padding:96px 0;}
+
+  /* ---------- Featured Collections ---------- */
+  .collections-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .collection-card .asset{aspect-ratio:3/4;margin-bottom:16px;transition:opacity .3s;}
+  .collection-card:hover .asset{opacity:.85;}
+  .collection-card h3{
+    text-align:center;font-size:15px;text-transform:uppercase;letter-spacing:.12em;font-family:var(--sans);font-weight:500;
+  }
+
+  /* ---------- Best Sellers ---------- */
+  .products-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  }
+  .product-card .asset{aspect-ratio:1/1;margin-bottom:18px;}
+  .product-card h3{font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:var(--sans);}
+  .product-card .price{color:var(--brass);font-family:var(--serif);font-size:19px;}
+
+  /* ---------- Promo banner ---------- */
+  .promo{padding:0;}
+  .promo .asset{
+    height:56vh;min-height:340px;border-left:none;border-right:none;
+    position:relative;
+  }
+  .promo-inner{
+    position:relative;z-index:2;text-align:center;color:var(--white);padding:0 24px;
+  }
+
+  /* ---------- Brand strip ---------- */
+  .brand-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+    padding-top:72px;
+  }
+  .brand-item{text-align:center;}
+  .brand-item .asset{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;}
+  .brand-item p{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+
+  /* ---------- Member CTA ---------- */
+  .member{
+    background:var(--panel);
+    text-align:center;
+  }
+  .member-form{max-width:380px;margin:0 auto;}
+  .field{
+    width:100%;padding:15px 18px;margin-bottom:14px;
+    border:1px solid var(--line);background:var(--white);
+    font-size:14px;color:var(--ink);outline:none;transition:border-color .2s;
+  }
+  .field:focus{border-color:var(--brass);}
+  .member-links{font-size:13px;margin:8px 0 22px;color:var(--ink-soft);}
+  .member-links a{color:var(--brass);border-bottom:1px solid var(--brass-soft);}
+  .member .btn-dark{width:100%;padding:16px;}
+  .form-msg{font-size:12px;margin-top:14px;color:var(--brass);min-height:16px;}
+
+  /* ---------- Cart / Wishlist Drawer ---------- */
+  .drawer-overlay{
+    position:fixed;inset:0;background:rgba(13,12,10,.45);
+    opacity:0;visibility:hidden;transition:opacity .35s ease;
+    z-index:90;
+  }
+  .drawer-overlay.open{opacity:1;visibility:visible;}
+
+  .cart-drawer{
+    position:fixed;top:0;right:0;bottom:0;
+    width:min(900px, 100vw);
+    display:flex;
+    background:var(--white);
+    transform:translateX(100%);
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+    z-index:91;
+    box-shadow:-8px 0 40px rgba(0,0,0,.15);
+  }
+  .cart-drawer.open{transform:translateX(0);}
+
+  .cart-close{
+    position:absolute;top:22px;right:28px;z-index:5;
+    background:none;border:none;color:var(--ink);
+    width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    transition:transform .2s ease;
+  }
+  .cart-close:hover{transform:rotate(90deg);}
+  .cart-close svg{width:20px;height:20px;}
+
+  .cart-main{
+    flex:1 1 58%;min-width:0;
+    padding:56px 40px 40px;
+    overflow-y:auto;
+  }
+  .cart-tabs{
+    display:flex;gap:28px;margin-bottom:28px;
+  }
+  .cart-tab{
+    background:none;border:none;font-family:var(--sans);
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);padding-bottom:10px;position:relative;
+  }
+  .cart-tab.active{color:var(--ink);}
+  .cart-tab.active::after{
+    content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);
+  }
+  .cart-count{color:var(--ink-soft);font-size:11px;}
+
+  .cart-item{
+    display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);
+  }
+  .cart-item .asset{width:150px;height:170px;flex:none;aspect-ratio:auto;}
+  .cart-item-body{flex:1;display:flex;flex-direction:column;}
+  .cart-item-body h4{font-family:var(--serif);font-size:19px;font-weight:500;}
+  .cart-item-price{font-size:14px;color:var(--ink-soft);margin-top:2px;}
+  .cart-item-stock{font-size:12px;color:var(--brass);margin-top:16px;letter-spacing:.03em;}
+  .qty-stepper{
+    display:flex;align-items:center;gap:14px;margin-top:10px;
+  }
+  .qty-stepper button{
+    width:24px;height:24px;border:1px solid var(--line);background:none;
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);
+  }
+  .qty-stepper button:hover{border-color:var(--ink);}
+  .qty-stepper span{font-size:14px;min-width:14px;text-align:center;}
+  .cart-item-links{display:flex;gap:18px;margin-top:auto;padding-top:14px;}
+  .cart-item-links button{
+    background:none;border:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;
+  }
+  .cart-item-links button:hover{color:var(--ink);}
+
+  .cart-empty{
+    padding:60px 0;text-align:center;color:var(--ink-soft);font-size:14px;
+  }
+
+  .cart-summary{
+    flex:1 1 42%;min-width:0;
+    background:var(--panel);
+    padding:56px 36px 32px;
+    display:flex;flex-direction:column;
+    overflow-y:auto;
+  }
+  .cart-summary h3{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--sans);font-weight:500;
+    margin-bottom:20px;
+  }
+  .summary-row{
+    display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);
+    padding:9px 0;
+  }
+  .summary-row.total{
+    color:var(--ink);font-weight:500;text-transform:uppercase;font-size:13px;letter-spacing:.08em;
+    border-top:1px solid var(--line);margin-top:6px;padding-top:16px;
+  }
+  .summary-row.total span:last-child{font-family:var(--serif);font-size:19px;text-transform:none;letter-spacing:0;}
+
+  .recommend-title{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--sans);font-weight:500;
+    margin:32px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);
+  }
+  .recommend-item{display:flex;gap:16px;padding:14px 0;align-items:center;}
+  .recommend-item .asset{width:80px;height:92px;flex:none;}
+  .recommend-body{flex:1;}
+  .recommend-body h4{font-size:14px;font-weight:500;font-family:var(--sans);}
+  .recommend-price{font-size:13px;color:var(--ink-soft);margin:2px 0 8px;}
+  .recommend-actions{display:flex;align-items:center;gap:14px;}
+  .recommend-actions button{background:none;border:none;}
+  .add-btn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px;}
+  .add-btn:hover{color:var(--brass);border-color:var(--brass);}
+  .heart-btn svg{width:16px;height:16px;color:var(--ink);}
+  .heart-btn.active svg{fill:var(--brass);color:var(--brass);}
+
+  .cart-checkout{
+    margin-top:auto;padding-top:24px;
+  }
+  .cart-checkout .btn-dark{width:100%;padding:17px;}
+
+  @media (max-width:760px){
+    .cart-drawer{flex-direction:column;width:100vw;}
+    .cart-main,.cart-summary{flex:none;width:100%;max-height:none;}
+    .cart-item .asset{width:110px;height:130px;}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--black);color:#cfc9ba;padding:80px 0 0;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.1fr 1.1fr 1.1fr 1.1fr 1.3fr;gap:32px;
+    padding-bottom:56px;border-bottom:1px solid #2a2822;
+  }
+  .footer-col h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:18px;font-family:var(--sans);font-weight:500;
+  }
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:13px;color:#a9a290;transition:color .2s;}
+  .footer-col a:hover{color:var(--brass-soft);}
+  .footer-brand .logo{color:var(--white);}
+  .footer-member-tag{
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-soft);
+    border:1px solid var(--brass);padding:4px 10px;display:inline-block;margin:14px 0 18px;
+  }
+  .footer-brand ul{gap:8px;}
+  .footer-brand .brand-mark{font-family:var(--serif);font-size:19px;font-style:italic;color:#e5ddc9;}
+  .footer-bottom{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+    padding:28px 0;
+  }
+  .payments{display:flex;align-items:center;gap:12px;}
+  .payments span{
+    font-size:10px;letter-spacing:.05em;color:#a9a290;
+  }
+  .payment-icons{display:flex;gap:8px;}
+  .payment-icons .chip{
+    width:34px;height:22px;border:1px solid #3a372f;border-radius:3px;
+    display:flex;align-items:center;justify-content:center;font-size:8px;color:#8f8875;letter-spacing:.02em;
+  }
+  .legal-links{display:flex;gap:8px;font-size:12px;color:#a9a290;flex-wrap:wrap;}
+  .legal-links a:hover{color:var(--brass-soft);}
+  .copyright{font-size:12px;color:#7d7768;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .nav-links,.search-box{display:none;}
+    .menu-toggle{display:flex;}
+    .collections-grid{grid-template-columns:repeat(2,1fr);}
+    .products-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-brand{grid-column:1/-1;}
+  }
+  @media (max-width:560px){
+    .container{padding:0 20px;}
+    section{padding:64px 0;}
+    .collections-grid,.products-grid{grid-template-columns:1fr;}
+    .brand-strip{grid-template-columns:repeat(2,1fr);row-gap:32px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  }
+
+  .account-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 36px;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 18px 30px;
+}
+
+.account-nav-item {
+    position: relative;
+    border: none;
+    background: none;
+    padding: 8px 0;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: #777;
+}
+
+.account-nav-item:hover {
+    color: #111;
+}
+
+.account-nav-item.active {
+    color: #111;
+}
+
+.account-nav-item.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -19px;
+    height: 1px;
+    background: #111;
+}
+
+.account-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 30px 100px;
+}
+
+.account-section {
+    display: none;
+}
+
+.account-section.active {
+    display: block;
+}
+
+/* =========================================
+   ACCOUNT CONTENT
+========================================= */
+
+.account-page-header {
+    margin-bottom: 55px;
+}
+
+.account-page-header .eyebrow {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.account-page-header h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.account-page-header p {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+
+/* Summary */
+
+.account-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 60px;
+}
+
+.account-summary-card {
+    background: var(--white);
+    padding: 30px;
+}
+
+.account-summary-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--ink-soft);
+    margin-bottom: 15px;
+}
+
+.account-summary-card strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.account-summary-card p {
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+
+/* Generic blocks */
+
+.account-block {
+    border-top: 1px solid var(--line);
+    padding-top: 30px;
+    margin-top: 55px;
+}
+
+.account-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+}
+
+.account-block-header h2 {
+    font-size: 28px;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.account-text-btn,
+.account-inline-btn {
+    border: none;
+    background: none;
+    color: var(--ink);
+    font-size: 10px;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    padding: 0;
+}
+
+.account-text-btn:hover,
+.account-inline-btn:hover {
+    color: var(--brass);
+}
+
+.account-inline-btn {
+    margin-top: 22px;
+}
+
+.account-muted {
+    display: block;
+    font-size: 9px;
+    letter-spacing: .14em;
+    color: #938d80;
+    margin-bottom: 7px;
+}
+
+.account-description {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 620px;
+    margin-bottom: 22px;
+}
+
+
+/* Recent order */
+
+.account-order-preview {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 28px;
+}
+
+.account-order-preview strong {
+    font-size: 13px;
+}
+
+.status-shipped {
+    color: var(--brass);
+}
+
+
+/* Profile */
+
+.account-form {
+    max-width: 850px;
+}
+
+.account-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.account-field {
+    margin-bottom: 24px;
+}
+
+.account-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+}
+
+.account-field input,
+.account-field textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--white);
+    padding: 14px;
+    outline: none;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.account-field input:focus,
+.account-field textarea:focus {
+    border-color: var(--brass);
+}
+
+.account-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.account-save-btn {
+    border: none;
+    cursor: pointer;
+}
+
+.security-block {
+    max-width: 850px;
+}
+
+.account-outline-btn {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    padding: 12px 18px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.account-outline-btn:hover {
+    border-color: var(--ink);
+}
+
+
+/* Wallet */
+
+.wallet-balance-grid,
+.referral-account-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+}
+
+.wallet-card {
+    background: var(--white);
+    padding: 34px;
+}
+
+.wallet-card span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+}
+
+.wallet-card strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.wallet-card small {
+    display: block;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 11px;
+}
+
+.wallet-card-main {
+    background: var(--panel);
+}
+
+.wallet-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.wallet-actions .btn {
+    border: none;
+    cursor: pointer;
+}
+
+.transaction-list {
+    border-top: 1px solid var(--line);
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.transaction-item strong {
+    display: block;
+    font-size: 13px;
+}
+
+.transaction-item span:not(.transaction-status) {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.transaction-status {
+    font-size: 9px;
+    letter-spacing: .12em;
+}
+
+.transaction-status.pending {
+    color: #9a7a32;
+}
+
+.transaction-status.available,
+.transaction-status.completed {
+    color: #55704d;
+}
+
+
+/* Orders */
+
+.order-filters {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+}
+
+.order-filter {
+    border: none;
+    background: none;
+    padding: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    letter-spacing: .1em;
+    position: relative;
+}
+
+.order-filter.active {
+    color: var(--ink);
+}
+
+.order-filter.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--ink);
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 28px;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.order-card-header strong {
+    font-size: 13px;
+}
+
+.order-status {
+    font-size: 9px;
+    letter-spacing: .14em;
+}
+
+.order-status.shipped {
+    color: var(--brass);
+}
+
+.order-status.delivered {
+    color: #55704d;
+}
+
+.order-card-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 25px;
+    padding: 25px 0;
+}
+
+.order-card-body strong {
+    font-size: 13px;
+}
+
+.order-card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* Returns */
+
+.return-tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+}
+
+.return-tab {
+    border: none;
+    background: none;
+    padding: 0 0 14px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--ink-soft);
+}
+
+.return-tab.active {
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+}
+
+.return-card {
+    border: 1px solid var(--line);
+    background: var(--white);
+    padding: 28px;
+}
+
+.return-card-header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.return-status {
+    color: var(--brass);
+    font-size: 9px;
+    letter-spacing: .12em;
+}
+
+.return-card-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 25px;
+    padding: 25px 0;
+}
+
+.return-card-body strong {
+    font-size: 13px;
+}
+
+.return-request-block {
+    max-width: 700px;
+}
+
+.return-request-block h2 {
+    font-size: 28px;
+    margin: 5px 0 14px;
+    font-weight: 500;
+}
+
+
+/* Referrals */
+
+.referral-link-box {
+    display: flex;
+    max-width: 700px;
+    border: 1px solid var(--line);
+    background: var(--white);
+}
+
+.referral-link-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    padding: 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+}
+
+.referral-link-box .btn {
+    border: none;
+    cursor: pointer;
+}
+
+.corielux-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    animation: corieluxFadeIn 0.25s ease;
+}
+
+.corielux-popup {
+    width: min(90%, 420px);
+    background: #ffffff;
+    padding: 38px 30px 30px;
+    text-align: center;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: corieluxPopupIn 0.3s ease;
+}
+
+.corielux-popup-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    border: 1px solid #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: #111;
+}
+
+.corielux-popup h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.corielux-popup p {
+    margin: 0 0 25px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.corielux-popup-btn {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: opacity 0.2s ease;
+}
+
+.corielux-popup-btn:hover {
+    opacity: 0.8;
+}
+
+@keyframes corieluxFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes corieluxPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 900px) {
+
+    .account-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .account-order-preview {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .wallet-balance-grid,
+    .referral-account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-card-body,
+    .return-card-body {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .account-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 24px;
+        padding: 14px 20px;
+    }
+
+    .account-nav-item {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .account-nav-item.active::after {
+        bottom: -15px;
+    }
+
+    .account-content {
+        padding: 45px 20px 75px;
+    }
+
+    .account-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .account-order-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .account-block-header {
+        display: block;
+    }
+
+    .order-filters {
+        overflow-x: auto;
+        gap: 20px;
+    }
+
+    .order-filter {
+        white-space: nowrap;
+    }
+
+    .wallet-actions {
+        flex-direction: column;
+    }
+
+    .order-card-actions {
+        flex-direction: column;
+    }
+
+    .referral-link-box {
+        flex-direction: column;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container nav">
+    <a href="/" class="logo">CORIELUX</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="2. SHOP PAGE.html">Shop</a></li>
+        <li><a href="#collections">Referral</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <input type="text" placeholder="Search">
+      </div>
+      <button class="icon-btn" aria-label="Bag" id="bagIconBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 13H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist" id="wishlistIconBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+
+<!-- Account Navigation -->
+<nav class="account-nav">
+    <button class="account-nav-item active" data-section="account">
+        My Account
+    </button>
+
+    <button class="account-nav-item" data-section="profile">
+        My Profile
+    </button>
+
+    <button class="account-nav-item" data-section="wallet">
+        Wallet
+    </button>
+
+    <button class="account-nav-item" data-section="orders">
+        My Orders
+    </button>
+
+    <button class="account-nav-item" data-section="returns">
+        Returns
+    </button>
+
+</nav>
+
+<!-- Account Content -->
+<!-- =========================
+     ACCOUNT CONTENT
+========================= -->
+
+<main class="account-content">
+
+    <!-- =========================
+         MY ACCOUNT
+    ========================== -->
+
+    <section id="account" class="account-section active">
+
+        <div class="account-page-header">
+            <span class="eyebrow">MEMBER AREA</span>
+            <h1>My Account</h1>
+            <p>Welcome back, Ashton.</p>
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="account-summary-grid">
+
+            <div class="account-summary-card">
+                <span class="account-summary-label">WALLET</span>
+                <strong>120.00 COINS</strong>
+                <p>Available balance</p>
+                <button class="account-inline-btn" data-target="wallet">
+                    VIEW WALLET →
+                </button>
+            </div>
+
+
+            <div class="account-summary-card">
+                <span class="account-summary-label">STORE CREDIT</span>
+                <strong>$75.00</strong>
+                <p>Available store credit</p>
+                <button class="account-inline-btn" data-target="wallet">
+                    VIEW WALLET →
+                </button>
+            </div>
+
+
+            <div class="account-summary-card">
+                <span class="account-summary-label">ORDERS</span>
+                <strong>3</strong>
+                <p>Lifetime orders</p>
+                <button class="account-inline-btn" data-target="orders">
+                    VIEW ORDERS →
+                </button>
+            </div>
+
+
+            <div class="account-summary-card">
+                <span class="account-summary-label">REFERRALS</span>
+                <strong>35 COINS</strong>
+                <p>Pending referral rewards</p>
+                <button class="account-inline-btn" data-target="referrals">
+                    VIEW REFERRALS →
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- RECENT ORDER -->
+
+        <div class="account-block">
+
+            <div class="account-block-header">
+                <div>
+                    <span class="account-summary-label">RECENT ORDER</span>
+                    <h2>#COR-10283</h2>
+                </div>
+
+                <button class="account-text-btn" data-target="orders">
+                    VIEW ALL ORDERS →
+                </button>
+            </div>
+
+
+            <div class="account-order-preview">
+
+                <div>
+                    <span class="account-muted">PRODUCT</span>
+                    <strong>Luxury Automatic Watch</strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">DATE</span>
+                    <strong>18 AUG 2026</strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">TOTAL</span>
+                    <strong>$100.00</strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">STATUS</span>
+                    <strong class="status-shipped">SHIPPED</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MY PROFILE
+    ========================== -->
+
+    <section id="profile" class="account-section">
+
+        <div class="account-page-header">
+            <span class="eyebrow">ACCOUNT SETTINGS</span>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account details.</p>
+        </div>
+
+
+        <div class="account-form">
+
+            {% csrf_token %}
+
+            <div class="account-form-row">
+
+                <div class="account-field">
+                    <label for="profileName">Full Name</label>
+                    <input
+                        type="text"
+                        id="profileName"
+                        value="{{ user.first_name }} {{ user.last_name }}"
+                    >
+                </div>
+
+                <div class="account-field">
+                    <label for="profileEmail">Email</label>
+                    <input
+                        type="email"
+                        id="profileEmail"
+                        value="{{ user.email }}"
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="account-form-row">
+
+                <div class="account-field">
+                    <label for="profilePhone">Phone</label>
+                    <input
+                        type="tel"
+                        id="profilePhone"
+                        value="{{ user.phone }}"
+                    >
+                </div>
+
+                <div class="account-field">
+                    <label for="profileCountry">Country</label>
+                    <input
+                        type="text"
+                        id="profileCountry"
+                        value="{{ user.country }}"
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="account-field">
+                <label for="profileAddress">Shipping Address</label>
+                <textarea id="profileAddress">Jakarta, Indonesia</textarea>
+            </div>
+
+
+            <button class="btn btn-dark account-save-btn" type="button">
+                SAVE CHANGES
+            </button>
+
+        </div>
+
+
+        <div class="account-block security-block">
+
+            <div class="account-block-header">
+                <div>
+                    <span class="account-summary-label">SECURITY</span>
+                    <h2>Password</h2>
+                </div>
+            </div>
+
+            <p class="account-description">
+                Change your password and keep your account secure.
+            </p>
+
+            <button class="account-outline-btn" type="button">
+                CHANGE PASSWORD
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WALLET
+    ========================== -->
+
+    <section id="wallet" class="account-section">
+
+        <div class="account-page-header">
+            <span class="eyebrow">MEMBER WALLET</span>
+            <h1>Wallet</h1>
+            <p>Manage your Coins, store credit and transactions.</p>
+        </div>
+
+
+        <div class="wallet-balance-grid">
+
+            <div class="wallet-card wallet-card-main">
+                <span>AVAILABLE COINS</span>
+                <strong>120.00</strong>
+                <small>≈ $120.00 USD</small>
+            </div>
+
+
+            <div class="wallet-card">
+                <span>PENDING COINS</span>
+                <strong>35.00</strong>
+                <small>Currently in holding period</small>
+            </div>
+
+
+            <div class="wallet-card">
+                <span>STORE CREDIT</span>
+                <strong>$75.00</strong>
+                <small>Available for purchases</small>
+            </div>
+
+        </div>
+
+
+        <div class="wallet-actions">
+            <button class="btn btn-dark">
+                REDEEM FOR CASH
+            </button>
+
+            <button class="account-outline-btn">
+                USE STORE CREDIT
+            </button>
+        </div>
+
+
+        <!-- TRANSACTIONS -->
+
+        <div class="account-block">
+
+            <div class="account-block-header">
+                <div>
+                    <span class="account-summary-label">WALLET ACTIVITY</span>
+                    <h2>Transaction History</h2>
+                </div>
+            </div>
+
+
+            <div class="transaction-list">
+
+                <div class="transaction-item">
+                    <div>
+                        <strong>+20 COINS</strong>
+                        <span>Referral reward — Tier 1</span>
+                    </div>
+
+                    <div>
+                        <span class="transaction-status pending">
+                            PENDING
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="transaction-item">
+                    <div>
+                        <strong>+10 COINS</strong>
+                        <span>Referral reward — Tier 2</span>
+                    </div>
+
+                    <div>
+                        <span class="transaction-status available">
+                            AVAILABLE
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="transaction-item">
+                    <div>
+                        <strong>-$50.00</strong>
+                        <span>Store credit purchase</span>
+                    </div>
+
+                    <div>
+                        <span class="transaction-status completed">
+                            COMPLETED
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MY ORDERS
+    ========================== -->
+<section id="orders" class="account-section">
+
+    <div class="account-page-header">
+        <span class="eyebrow">PURCHASE HISTORY</span>
+        <h1>My Orders</h1>
+        <p>View your orders and track your current shipments.</p>
+    </div>
+
+    <div class="order-filters">
+
+        <button class="order-filter active" type="button">ALL</button>
+        <button class="order-filter" type="button">PROCESSING</button>
+        <button class="order-filter" type="button">SHIPPED</button>
+        <button class="order-filter" type="button">DELIVERED</button>
+        <button class="order-filter" type="button">CANCELLED</button>
+
+    </div>
+
+    <div class="orders-list">
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-card-header">
+
+                <div>
+                    <span class="account-muted">ORDER NUMBER</span>
+                    <strong>#{{ order.id }}</strong>
+                </div>
+
+                <span class="order-status {{ order.status|lower }}">
+                    {{ order.status|upper }}
+                </span>
+
+            </div>
+
+            <div class="order-card-body">
+
+                <div>
+                    <span class="account-muted">PRODUCT</span>
+                    <strong>
+                        {% with item=order.items.first %}
+                            {% if item %}
+                                {{ item.product.name }}
+                            {% else %}
+                                Order #{{ order.id }}
+                            {% endif %}
+                        {% endwith %}
+                    </strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">ORDER DATE</span>
+                    <strong>
+                        {{ order.created_at|date:"d M Y" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">TOTAL</span>
+                    <strong>
+                        ${{ order.total }}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="order-card-actions">
+
+                <a
+                    href="{% url 'orders:order_detail' order.id %}"
+                    class="account-outline-btn"
+                >
+                    VIEW ORDER
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="account-block">
+
+            <span class="account-summary-label">
+                NO ORDERS YET
+            </span>
+
+            <h2>Your orders will appear here.</h2>
+
+            <p class="account-description">
+                Once you place an order with CorieLux, your purchase
+                history will be displayed here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    <!-- =========================
+         RETURNS
+    ========================== -->
+
+    <section id="returns" class="account-section">
+
+        <div class="account-page-header">
+            <span class="eyebrow">AFTER SALES</span>
+            <h1>Returns</h1>
+            <p>Manage your active and previous return requests.</p>
+        </div>
+
+
+        <div class="return-tabs">
+            <button class="return-tab active">
+                ACTIVE RETURNS
+            </button>
+
+            <button class="return-tab">
+                RETURN HISTORY
+            </button>
+        </div>
+
+
+        <div class="return-card">
+
+            <div class="return-card-header">
+
+                <div>
+                    <span class="account-muted">ORDER</span>
+                    <strong>#COR-10261</strong>
+                </div>
+
+                <span class="return-status">
+                    UNDER REVIEW
+                </span>
+
+            </div>
+
+
+            <div class="return-card-body">
+
+                <div>
+                    <span class="account-muted">PRODUCT</span>
+                    <strong>Classic Gold Bracelet</strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">REQUESTED</span>
+                    <strong>15 AUG 2026</strong>
+                </div>
+
+                <div>
+                    <span class="account-muted">REASON</span>
+                    <strong>Item damaged</strong>
+                </div>
+
+            </div>
+
+
+            <button class="account-outline-btn">
+                VIEW RETURN
+            </button>
+
+        </div>
+
+
+        <div class="account-block return-request-block">
+
+            <span class="account-summary-label">
+                NEED TO RETURN AN ORDER?
+            </span>
+
+            <h2>Start a Return</h2>
+
+            <p class="account-description">
+                Select an eligible order and tell us why you would like
+                to return the item.
+            </p>
+
+            <button class="btn btn-dark">
+                REQUEST A RETURN
+            </button>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#footer">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Shipping &amp; Delivery</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Payment Methods</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>My Account</h4>
+        <ul>
+          <li><a href="#">My Account</a></li>
+          <li><a href="#">My Orders</a></li>
+          <li><a href="#">Bag and Wishlist</a></li>
+          <li><a href="#">Wallet</a></li>
+          <li><a href="#">Referral</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="logo">CORIELUX</span>
+          <span class="footer-member-tag">Member</span>
+        </div>
+        <ul style="margin-top:6px;">
+          <li class="brand-mark">Brand 1</li>
+          <li class="brand-mark">Brand 2</li>
+          <li class="brand-mark">Brand 3</li>
+          <li class="brand-mark">Brand 4</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="payments">
+        <span>Secure Payments</span>
+        <div class="payment-icons">
+          <div class="chip">VISA</div>
+          <div class="chip">MC</div>
+          <div class="chip">AMEX</div>
+          <div class="chip">DIN</div>
+          <div class="chip">DISC</div>
+        </div>
+      </div>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>|<a href="#">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
+      </div>
+      <p class="copyright">© 2026 Corielux. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART / WISHLIST DRAWER ============ -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping bag">
+  <button class="cart-close" id="cartClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+  </button>
+
+  <div class="cart-main">
+    <div class="cart-tabs">
+      <button class="cart-tab active" id="tabBag" data-tab="bag">Bag <span class="cart-count" id="bagCount">(3)</span></button>
+      <button class="cart-tab" id="tabWishlist" data-tab="wishlist">Wishlist <span class="cart-count" id="wishlistCount">(0)</span></button>
+    </div>
+
+    <!-- BAG LIST -->
+    <div id="bagList">
+      <div class="cart-item" data-price="123" data-qty="1">
+        <div class="asset"><!-- ASSET: products/product-1.jpg --><span class="asset__tag" style="font-size:9px;">product-1.jpg</span></div>
+        <div class="cart-item-body">
+          <h4>Wool Overcoat</h4>
+          <p class="cart-item-price">$ 123.00</p>
+          <p class="cart-item-stock">In Stock</p>
+          <div class="qty-stepper">
+            <button class="qty-minus" aria-label="Decrease quantity">–</button>
+            <span class="qty-val">1</span>
+            <button class="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="cart-item-links">
+            <button class="move-to-wishlist">Wishlist</button>
+            <button class="remove-item">Remove</button>
+          </div>
+        </div>
+      </div>
+      <div class="cart-item" data-price="123" data-qty="1">
+        <div class="asset"><!-- ASSET: products/product-2.jpg --><span class="asset__tag" style="font-size:9px;">product-2.jpg</span></div>
+        <div class="cart-item-body">
+          <h4>Linen Shirt</h4>
+          <p class="cart-item-price">$ 123.00</p>
+          <p class="cart-item-stock">In Stock</p>
+          <div class="qty-stepper">
+            <button class="qty-minus" aria-label="Decrease quantity">–</button>
+            <span class="qty-val">1</span>
+            <button class="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="cart-item-links">
+            <button class="move-to-wishlist">Wishlist</button>
+            <button class="remove-item">Remove</button>
+          </div>
+        </div>
+      </div>
+      <div class="cart-item" data-price="123" data-qty="1">
+        <div class="asset"><!-- ASSET: products/product-3.jpg --><span class="asset__tag" style="font-size:9px;">product-3.jpg</span></div>
+        <div class="cart-item-body">
+          <h4>Suede Boot</h4>
+          <p class="cart-item-price">$ 123.00</p>
+          <p class="cart-item-stock">In Stock</p>
+          <div class="qty-stepper">
+            <button class="qty-minus" aria-label="Decrease quantity">–</button>
+            <span class="qty-val">1</span>
+            <button class="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="cart-item-links">
+            <button class="move-to-wishlist">Wishlist</button>
+            <button class="remove-item">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST LIST (hidden by default) -->
+    <div id="wishlistList" style="display:none;">
+      <div class="cart-empty" id="wishlistEmptyMsg">Your wishlist is empty. Tap the heart on any item to save it here.</div>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <h3>Order Summary</h3>
+    <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">$ 369.00</span></div>
+    <div class="summary-row"><span>Taxes</span><span id="sumTaxes">$ 29.52</span></div>
+    <div class="summary-row"><span>Estimated Shipping</span><span id="sumShipping">$ 12.00</span></div>
+    <div class="summary-row total"><span>Estimated Total</span><span id="sumTotal">$ 410.52</span></div>
+
+    <p class="recommend-title">You May Also Like</p>
+    <div id="recommendList">
+      <div class="recommend-item" data-name="Cashmere Scarf" data-price="123">
+        <div class="asset"><!-- ASSET: products/rec-1.jpg --></div>
+        <div class="recommend-body">
+          <h4>Cashmere Scarf</h4>
+          <p class="recommend-price">$ 123.00</p>
+          <div class="recommend-actions">
+            <button class="add-btn">Add+</button>
+            <button class="heart-btn" aria-label="Save to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="recommend-item" data-name="Leather Belt" data-price="123">
+        <div class="asset"><!-- ASSET: products/rec-2.jpg --></div>
+        <div class="recommend-body">
+          <h4>Leather Belt</h4>
+          <p class="recommend-price">$ 123.00</p>
+          <div class="recommend-actions">
+            <button class="add-btn">Add+</button>
+            <button class="heart-btn" aria-label="Save to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="recommend-item" data-name="Silk Tie" data-price="123">
+        <div class="asset"><!-- ASSET: products/rec-3.jpg --></div>
+        <div class="recommend-body">
+          <h4>Silk Tie</h4>
+          <p class="recommend-price">$ 123.00</p>
+          <div class="recommend-actions">
+            <button class="add-btn">Add+</button>
+            <button class="heart-btn" aria-label="Save to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-checkout">
+      <button class="btn btn-dark" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    if(open){
+      navLinks.style.cssText = 'display:flex;flex-direction:column;gap:16px;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:24px 32px;border-bottom:1px solid var(--line);';
+    } else {
+      navLinks.style.cssText = '';
+    }
+  });
+
+  // ---------------- Scroll indicator ----------------
+const scrollDot = document.getElementById('scrollDot');
+
+if (scrollDot) {
+  scrollDot.addEventListener('click', () => {
+    const collections = document.getElementById('collections');
+
+    if (collections) {
+      collections.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+  });
+}
+
+  // MVP sign-up form: client-side validation stub only.
+  // TODO: wire up to real auth/newsletter endpoint.
+  // ---------------- Sign-up form ----------------
+const form = document.getElementById('signupForm');
+const msg = document.getElementById('formMsg');
+
+if (form && msg) {
+
+  form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+
+    const email = document.getElementById('signupEmail')?.value.trim();
+    const password = document.getElementById('signupPassword')?.value;
+
+    if (!email || !password) {
+      msg.textContent = 'Please fill in both fields.';
+      return;
+    }
+
+    if (password.length < 8) {
+      msg.textContent = 'Password must be at least 8 characters.';
+      return;
+    }
+
+    msg.textContent = `Welcome to Corielux, ${email}.`;
+    form.reset();
+
+  });
+
+}
+
+
+// ---------------- Login link ----------------
+const loginLink = document.getElementById('loginLink');
+
+if (loginLink) {
+
+  loginLink.addEventListener('click', (e) => {
+
+    e.preventDefault();
+
+    window.location.href = '/accounts/login/';
+
+  });
+
+}
+
+  // ---------------- Cart / Wishlist Drawer ----------------
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  const cartClose = document.getElementById('cartClose');
+  const bagIconBtn = document.getElementById('bagIconBtn');
+  const wishlistIconBtn = document.getElementById('wishlistIconBtn');
+  const tabBag = document.getElementById('tabBag');
+  const tabWishlist = document.getElementById('tabWishlist');
+  const bagList = document.getElementById('bagList');
+  const wishlistList = document.getElementById('wishlistList');
+  const wishlistEmptyMsg = document.getElementById('wishlistEmptyMsg');
+  const bagCountEl = document.getElementById('bagCount');
+  const wishlistCountEl = document.getElementById('wishlistCount');
+  const SHIPPING = 12;
+  const TAX_RATE = 0.08;
+
+  function openDrawer(tab){
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    switchTab(tab || 'bag');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  bagIconBtn.addEventListener('click', () => openDrawer('bag'));
+  wishlistIconBtn.addEventListener('click', () => openDrawer('wishlist'));
+  cartClose.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeDrawer(); });
+
+  function switchTab(tab){
+    const isBag = tab === 'bag';
+    tabBag.classList.toggle('active', isBag);
+    tabWishlist.classList.toggle('active', !isBag);
+    bagList.style.display = isBag ? '' : 'none';
+    wishlistList.style.display = isBag ? 'none' : '';
+  }
+  tabBag.addEventListener('click', () => switchTab('bag'));
+  tabWishlist.addEventListener('click', () => switchTab('wishlist'));
+
+  function recalcTotals(){
+    let subtotal = 0;
+    document.querySelectorAll('#bagList .cart-item').forEach(item => {
+      const price = parseFloat(item.dataset.price);
+      const qty = parseInt(item.querySelector('.qty-val').textContent, 10);
+      subtotal += price * qty;
+    });
+    const taxes = subtotal * TAX_RATE;
+    const shipping = subtotal > 0 ? SHIPPING : 0;
+    const total = subtotal + taxes + shipping;
+
+    document.getElementById('sumSubtotal').textContent = `$ ${subtotal.toFixed(2)}`;
+    document.getElementById('sumTaxes').textContent = `$ ${taxes.toFixed(2)}`;
+    document.getElementById('sumShipping').textContent = shipping > 0 ? `$ ${shipping.toFixed(2)}` : 'Free';
+    document.getElementById('sumTotal').textContent = `$ ${total.toFixed(2)}`;
+
+    const bagItemCount = document.querySelectorAll('#bagList .cart-item').length;
+    bagCountEl.textContent = `(${bagItemCount})`;
+  }
+
+  function updateWishlistCount(){
+    const count = wishlistList.querySelectorAll('.cart-item').length;
+    wishlistCountEl.textContent = `(${count})`;
+    wishlistEmptyMsg.style.display = count > 0 ? 'none' : '';
+  }
+
+  // Quantity steppers + remove + move-to-wishlist (event delegation)
+  bagList.addEventListener('click', (e) => {
+    const item = e.target.closest('.cart-item');
+    if(!item) return;
+    const qtyEl = item.querySelector('.qty-val');
+
+    if(e.target.classList.contains('qty-plus')){
+      qtyEl.textContent = parseInt(qtyEl.textContent, 10) + 1;
+      recalcTotals();
+    }
+    if(e.target.classList.contains('qty-minus')){
+      const current = parseInt(qtyEl.textContent, 10);
+      if(current > 1){ qtyEl.textContent = current - 1; recalcTotals(); }
+    }
+    if(e.target.classList.contains('remove-item')){
+      item.remove();
+      recalcTotals();
+      if(!bagList.querySelector('.cart-item')){
+        bagList.insertAdjacentHTML('beforeend', '<div class="cart-empty">Your bag is empty.</div>');
+      }
+    }
+    if(e.target.classList.contains('move-to-wishlist')){
+      wishlistList.appendChild(item);
+      item.querySelector('.cart-item-links').innerHTML = '<button class="remove-item">Remove</button>';
+      updateWishlistCount();
+      recalcTotals();
+      if(!bagList.querySelector('.cart-item')){
+        bagList.insertAdjacentHTML('beforeend', '<div class="cart-empty">Your bag is empty.</div>');
+      }
+    }
+  });
+
+  wishlistList.addEventListener('click', (e) => {
+    if(e.target.classList.contains('remove-item')){
+      e.target.closest('.cart-item').remove();
+      updateWishlistCount();
+    }
+  });
+
+  // "You may also like" — add to bag / save to wishlist
+  document.getElementById('recommendList').addEventListener('click', (e) => {
+    const card = e.target.closest('.recommend-item');
+    if(!card) return;
+    const name = card.dataset.name;
+    const price = card.dataset.price;
+    const assetHTML = card.querySelector('.asset').outerHTML;
+
+    if(e.target.classList.contains('add-btn')){
+      bagList.querySelector('.cart-empty')?.remove();
+      bagList.insertAdjacentHTML('beforeend', `
+        <div class="cart-item" data-price="${price}" data-qty="1">
+          ${assetHTML}
+          <div class="cart-item-body">
+            <h4>${name}</h4>
+            <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
+            <p class="cart-item-stock">In Stock</p>
+            <div class="qty-stepper">
+              <button class="qty-minus" aria-label="Decrease quantity">–</button>
+              <span class="qty-val">1</span>
+              <button class="qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="cart-item-links">
+              <button class="move-to-wishlist">Wishlist</button>
+              <button class="remove-item">Remove</button>
+            </div>
+          </div>
+        </div>`);
+      recalcTotals();
+    }
+
+    if(e.target.closest('.heart-btn')){
+      const heartBtn = e.target.closest('.heart-btn');
+      heartBtn.classList.toggle('active');
+      if(heartBtn.classList.contains('active')){
+        wishlistEmptyMsg.style.display = 'none';
+        wishlistList.insertAdjacentHTML('beforeend', `
+          <div class="cart-item" data-price="${price}" data-qty="1">
+            ${assetHTML}
+            <div class="cart-item-body">
+              <h4>${name}</h4>
+              <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
+              <div class="cart-item-links">
+                <button class="remove-item">Remove</button>
+              </div>
+            </div>
+          </div>`);
+        updateWishlistCount();
+      }
+    }
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    alert('Demo only — connect this to your checkout flow.');
+  });
+
+  recalcTotals();
+  updateWishlistCount();
+
+/* =========================
+   ACCOUNT NAVIGATION
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const accountNavItems =
+        document.querySelectorAll(".account-nav-item");
+
+    const accountSections =
+        document.querySelectorAll(".account-section");
+
+
+    function showAccountSection(sectionId) {
+
+        // Hide all sections
+        accountSections.forEach(function (section) {
+            section.classList.remove("active");
+        });
+
+        // Show selected section
+        const targetSection =
+            document.getElementById(sectionId);
+
+        if (targetSection) {
+            targetSection.classList.add("active");
+        }
+
+
+        // Update navigation
+        accountNavItems.forEach(function (item) {
+
+            item.classList.toggle(
+                "active",
+                item.dataset.section === sectionId
+            );
+
+        });
+
+    }
+
+
+    // Navigation buttons
+    accountNavItems.forEach(function (item) {
+
+        item.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            const sectionId =
+                this.getAttribute("data-section");
+
+            showAccountSection(sectionId);
+
+        });
+
+    });
+
+
+    // Buttons inside account content
+    document
+        .querySelectorAll("[data-target]")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                const sectionId =
+                    this.getAttribute("data-target");
+
+                showAccountSection(sectionId);
+
+            });
+
+        });
+
+
+    // Initial section
+    const hash =
+        window.location.hash.replace("#", "");
+
+    if (
+        hash &&
+        document.getElementById(hash)
+    ) {
+
+        showAccountSection(hash);
+
+    } else {
+
+        showAccountSection("account");
+
+    }
+
+});
+document.querySelector(".account-save-btn").addEventListener("click", function () {
+
+    const nameParts = document.getElementById("profileName").value.trim().split(/\s+/);
+
+    const firstName = nameParts.shift() || "";
+    const lastName = nameParts.join(" ");
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/accounts/account/update/";
+
+    const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]");
+
+    const fields = {
+        first_name: firstName,
+        last_name: lastName,
+        phone: document.getElementById("profilePhone").value.trim(),
+        country: document.getElementById("profileCountry").value.trim(),
+    };
+
+    if (csrfToken) {
+        const csrfInput = document.createElement("input");
+        csrfInput.type = "hidden";
+        csrfInput.name = "csrfmiddlewaretoken";
+        csrfInput.value = csrfToken.value;
+        form.appendChild(csrfInput);
+    }
+
+    Object.entries(fields).forEach(([name, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    fetch(form.action, {
+    method: "POST",
+    body: new FormData(form),
+    headers: {
+        "X-Requested-With": "XMLHttpRequest"
+    }
+})
+.then(response => {
+    if (response.ok) {
+        const popup = document.createElement("div");
+
+popup.innerHTML = `
+    <div class="corielux-popup-overlay">
+        <div class="corielux-popup">
+            <div class="corielux-popup-icon">✓</div>
+            <h3>Information Saved</h3>
+            <p>Your profile information has been updated successfully.</p>
+            <button type="button" class="corielux-popup-btn">OK</button>
+        </div>
+    </div>
+`;
+
+document.body.appendChild(popup);
+
+popup.querySelector(".corielux-popup-btn").addEventListener("click", () => {
+    popup.remove();
+});
+    } else {
+        alert("Unable to save information. Please try again.");
+    }
+})
+.catch(() => {
+    alert("Unable to save information. Please try again.");
+});
+});
+</script>
+
+</body>
+</html>
+
+

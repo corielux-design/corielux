@@ -1,28 +1,44 @@
 from django.db import transaction
 from django.utils import timezone
 
-from wallet.models import Commission, CoinTransaction
+from wallet.models import (
+    CoinPayment,
+    CoinTransaction,
+    Commission,
+)
+
 from .models import Order, RefundRequest
+from .services import restore_order_stock
 
 
 @transaction.atomic
 def request_refund(order, user, reason=""):
     if order.user_id != user.id:
-        raise ValueError("You cannot request a refund for this order.")
+        raise ValueError(
+            "You cannot request a refund for this order."
+        )
 
     if order.delivered_at is None:
-        raise ValueError("A refund can only be requested after the order is delivered.")
+        raise ValueError(
+            "A refund can only be requested after the order is delivered."
+        )
 
     deadline = order.delivered_at + timezone.timedelta(days=7)
 
     if timezone.now() >= deadline:
-        raise ValueError("The 7-day refund window has expired.")
+        raise ValueError(
+            "The 7-day refund window has expired."
+        )
 
     if order.status != "DELIVERED":
-        raise ValueError("Only delivered orders can be refunded.")
+        raise ValueError(
+            "Only delivered orders can be refunded."
+        )
 
     if hasattr(order, "refund_request"):
-        raise ValueError("A refund request already exists for this order.")
+        raise ValueError(
+            "A refund request already exists for this order."
+        )
 
     return RefundRequest.objects.create(
         order=order,
@@ -42,7 +58,9 @@ def approve_refund(refund_request):
     )
 
     if refund_request.status != "PENDING":
-        raise ValueError("Only pending refund requests can be approved.")
+        raise ValueError(
+            "Only pending refund requests can be approved."
+        )
 
     order = (
         Order.objects
@@ -51,7 +69,9 @@ def approve_refund(refund_request):
     )
 
     if order.status != "DELIVERED":
-        raise ValueError("Only delivered orders can be refunded.")
+        raise ValueError(
+            "Only delivered orders can be refunded."
+        )
 
     commissions = (
         Commission.objects
@@ -92,6 +112,7 @@ def approve_refund(refund_request):
             update_fields=[
                 "pending_coins",
                 "available_coins",
+                "updated_at",
             ]
         )
 
@@ -108,6 +129,7 @@ def approve_refund(refund_request):
         )
 
         commission.status = "CANCELLED"
+
         commission.save(
             update_fields=[
                 "status",
@@ -115,8 +137,64 @@ def approve_refund(refund_request):
             ]
         )
 
+    coin_payment = (
+        CoinPayment.objects
+        .select_for_update()
+        .filter(order=order)
+        .first()
+    )
+
+    if coin_payment is not None:
+        if coin_payment.status == "CONSUMED":
+            wallet = (
+                coin_payment.wallet.__class__
+                .objects
+                .select_for_update()
+                .get(pk=coin_payment.wallet_id)
+            )
+
+            wallet.available_coins += coin_payment.coin_amount
+
+            wallet.save(
+                update_fields=[
+                    "available_coins",
+                    "updated_at",
+                ]
+            )
+
+            CoinTransaction.objects.create(
+                wallet=wallet,
+                order=order,
+                amount=coin_payment.coin_amount,
+                transaction_type="REFUND",
+                status="COMPLETED",
+                description=(
+                    f"Coins refunded for Order #{order.id}"
+                ),
+            )
+
+            coin_payment.status = "REFUNDED"
+
+            coin_payment.save(
+                update_fields=[
+                    "status",
+                    "updated_at",
+                ]
+            )
+
+        elif coin_payment.status == "REFUNDED":
+            pass
+
+        else:
+            raise ValueError(
+                "Coin payment is not in a refundable state."
+            )
+
+    restore_order_stock(order)
+
     order.status = "REFUNDED"
     order.updated_at = timezone.now()
+
     order.save(
         update_fields=[
             "status",
@@ -153,7 +231,9 @@ def reject_refund(refund_request):
     )
 
     if refund_request.status != "PENDING":
-        raise ValueError("Only pending refund requests can be rejected.")
+        raise ValueError(
+            "Only pending refund requests can be rejected."
+        )
 
     refund_request.status = "REJECTED"
     refund_request.reviewed_at = timezone.now()

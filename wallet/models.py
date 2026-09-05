@@ -21,6 +21,12 @@ class Wallet(models.Model):
         default=0
     )
 
+    reserved_coins = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True
     )
@@ -38,6 +44,8 @@ class CoinTransaction(models.Model):
         ("COMMISSION", "Commission"),
         ("RELEASE", "Commission Released"),
         ("CANCEL", "Commission Cancelled"),
+        ("SPEND", "Coins Spent"),
+        ("REFUND", "Coins Refunded"),
         ("CONVERSION", "Coin Conversion"),
         ("ADJUSTMENT", "Admin Adjustment"),
     ]
@@ -52,6 +60,14 @@ class CoinTransaction(models.Model):
         Wallet,
         on_delete=models.CASCADE,
         related_name="transactions"
+    )
+
+    order = models.ForeignKey(
+        "orders.Order",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="coin_transactions",
     )
 
     commission = models.ForeignKey(
@@ -97,6 +113,14 @@ class CoinTransaction(models.Model):
                 ),
                 name="unique_release_transaction_per_commission",
             ),
+            models.UniqueConstraint(
+                fields=["order"],
+                condition=models.Q(
+                    order__isnull=False,
+                    transaction_type="SPEND",
+                ),
+                name="unique_spend_transaction_per_order",
+            ),
         ]
 
     def __str__(self):
@@ -111,12 +135,12 @@ class Commission(models.Model):
     ]
 
     order = models.ForeignKey(
-    "orders.Order",
-    on_delete=models.CASCADE,
-    related_name="commissions",
-    null=True,
-    blank=True,
-)
+        "orders.Order",
+        on_delete=models.CASCADE,
+        related_name="commissions",
+        null=True,
+        blank=True,
+    )
 
     recipient = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -180,4 +204,51 @@ class Commission(models.Model):
             f"{self.recipient.email} - "
             f"{self.coin_amount} coins - "
             f"Level {self.level}"
+        )
+
+
+class CoinPayment(models.Model):
+    STATUS_CHOICES = [
+        ("RESERVED", "Reserved"),
+        ("CONSUMED", "Consumed"),
+        ("RELEASED", "Released"),
+        ("REFUNDED", "Refunded"),
+    ]
+
+    order = models.OneToOneField(
+        "orders.Order",
+        on_delete=models.CASCADE,
+        related_name="coin_payment",
+    )
+
+    wallet = models.ForeignKey(
+        Wallet,
+        on_delete=models.PROTECT,
+        related_name="coin_payments",
+    )
+
+    coin_amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="RESERVED",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    def __str__(self):
+        return (
+            f"Order #{self.order_id} - "
+            f"{self.coin_amount} coins - "
+            f"{self.status}"
         )

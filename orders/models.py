@@ -1,4 +1,4 @@
-﻿from django.conf import settings
+from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
@@ -31,6 +31,7 @@ class Order(models.Model):
     PAYMENT_CHOICES = [
         ("PAYPAL", "PayPal"),
         ("XENDIT", "Xendit"),
+        ("COINS", "Coins"),
     ]
 
     user = models.ForeignKey(
@@ -50,6 +51,11 @@ class Order(models.Model):
         choices=PAYMENT_CHOICES,
     )
 
+    paypal_order_id = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
     subtotal = models.DecimalField(
         max_digits=12,
         decimal_places=2,
@@ -64,6 +70,18 @@ class Order(models.Model):
     total = models.DecimalField(
         max_digits=12,
         decimal_places=2,
+    )
+
+    coins_used = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0,
+    )
+
+    cash_due = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0,
     )
 
     full_name = models.CharField(
@@ -143,6 +161,7 @@ class OrderItem(models.Model):
 
 from .cart_models import Cart, CartItem
 
+
 class RefundRequest(models.Model):
     STATUS_CHOICES = [
         ("PENDING", "Pending"),
@@ -177,3 +196,36 @@ class RefundRequest(models.Model):
 
     def __str__(self):
         return f"Refund Request - Order #{self.order_id}"
+
+
+class PayPalWebhookEvent(models.Model):
+    """
+    Stores PayPal webhook event IDs so duplicate deliveries
+    can be detected and processed only once.
+    """
+
+    event_id = models.CharField(
+        max_length=255,
+        unique=True,
+    )
+
+    event_type = models.CharField(
+        max_length=255,
+    )
+
+    resource_id = models.CharField(
+        max_length=255,
+        blank=True,
+    )
+
+    processed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    def __str__(self):
+        return f"{self.event_type} - {self.event_id}"

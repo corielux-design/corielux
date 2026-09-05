@@ -1,20 +1,38 @@
 from datetime import timedelta
 from decimal import Decimal
+from unittest.mock import patch
 
 from django.test import TestCase
 from django.utils import timezone
 
 from accounts.models import User
-from wallet.models import CoinTransaction, Commission, Wallet
+from wallet.models import (
+    CoinPayment,
+    CoinTransaction,
+    Commission,
+    Wallet,
+)
 
 from .checkout import create_order_from_cart
-from .models import Cart, CartItem, Order, Product, RefundRequest
+from .models import (
+    Cart,
+    CartItem,
+    Order,
+    PayPalWebhookEvent,
+    Product,
+    RefundRequest,
+)
 from .refund_services import (
     approve_refund,
     reject_refund,
     request_refund,
 )
-from .services import mark_order_delivered, mark_order_paid
+from .services import (
+    mark_order_delivered,
+    mark_order_paid,
+    mark_order_payment_failed,
+)
+from wallet.services import reserve_coins_for_order
 
 
 class OrderCheckoutTests(TestCase):
@@ -276,6 +294,124 @@ class OrderPaymentAndDeliveryTests(TestCase):
         result = mark_order_delivered(self.order)
 
         self.assertFalse(result)
+
+
+class PaymentFailureTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="buyer@test.com",
+            password="testpass123",
+        )
+
+        self.wallet = Wallet.objects.create(
+            user=self.user,
+            available_coins=Decimal("100.00"),
+            pending_coins=Decimal("0.00"),
+            reserved_coins=Decimal("0.00"),
+        )
+
+        self.order = Order.objects.create(
+            user=self.user,
+            payment_method="PAYPAL",
+            subtotal=Decimal("100.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("100.00"),
+            coins_used=Decimal("40.00"),
+            cash_due=Decimal("60.00"),
+            status="PENDING",
+        )
+
+        reserve_coins_for_order(
+            order=self.order,
+            coin_amount=Decimal("40.00"),
+        )
+
+    def test_failed_payment_cancels_order(self):
+        result = mark_order_payment_failed(self.order)
+
+        self.assertTrue(result)
+
+        self.order.refresh_from_db()
+
+        self.assertEqual(
+            self.order.status,
+            "CANCELLED",
+        )
+
+    def test_failed_payment_releases_reserved_coins(self):
+        mark_order_payment_failed(self.order)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+    def test_failed_payment_marks_coin_payment_released(self):
+        mark_order_payment_failed(self.order)
+
+        coin_payment = CoinPayment.objects.get(
+            order=self.order
+        )
+
+        self.assertEqual(
+            coin_payment.status,
+            "RELEASED",
+        )
+
+        self.assertEqual(
+            coin_payment.coin_amount,
+            Decimal("40.00"),
+        )
+
+    def test_failed_payment_does_not_create_spend_transaction(self):
+        mark_order_payment_failed(self.order)
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=self.order,
+                transaction_type="SPEND",
+            ).count(),
+            0,
+        )
+
+    def test_failed_payment_can_be_called_only_once(self):
+        mark_order_payment_failed(self.order)
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "Only pending orders can have their payment marked as failed.",
+        ):
+            mark_order_payment_failed(self.order)
+
+    def test_paid_order_cannot_be_marked_payment_failed(self):
+        self.order.status = "PAID"
+        self.order.save(
+            update_fields=["status"]
+        )
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "Paid orders cannot have their payment failed.",
+        ):
+            mark_order_payment_failed(self.order)
+
+    def test_failed_payment_does_not_create_commissions(self):
+        mark_order_payment_failed(self.order)
+
+        self.assertEqual(
+            Commission.objects.filter(
+                order=self.order
+            ).count(),
+            0,
+        )
 
 
 class RefundRequestTests(TestCase):
@@ -562,3 +698,626 @@ class RefundApprovalTests(TestCase):
             0,
         )
 
+
+class CoinRefundTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="coinbuyer@test.com",
+            password="testpass123",
+        )
+
+        self.wallet = Wallet.objects.create(
+            user=self.user,
+            available_coins=Decimal("100.00"),
+            pending_coins=Decimal("0.00"),
+            reserved_coins=Decimal("0.00"),
+        )
+
+        self.order = Order.objects.create(
+            user=self.user,
+            payment_method="COINS",
+            subtotal=Decimal("100.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("100.00"),
+            coins_used=Decimal("100.00"),
+            cash_due=Decimal("0.00"),
+            status="PENDING",
+        )
+
+        reserve_coins_for_order(
+            order=self.order,
+            coin_amount=Decimal("100.00"),
+        )
+
+        mark_order_paid(self.order)
+        mark_order_delivered(self.order)
+
+        self.refund = request_refund(
+            self.order,
+            self.user,
+            reason="I want to return this product.",
+        )
+
+    def test_coin_refund_restores_available_coins(self):
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("0.00"),
+        )
+
+        approve_refund(self.refund)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            self.wallet.reserved_coins,
+            Decimal("0.00"),
+        )
+
+    def test_coin_refund_marks_payment_refunded(self):
+        approve_refund(self.refund)
+
+        coin_payment = CoinPayment.objects.get(
+            order=self.order
+        )
+
+        self.assertEqual(
+            coin_payment.status,
+            "REFUNDED",
+        )
+
+    def test_coin_refund_creates_refund_transaction(self):
+        approve_refund(self.refund)
+
+        transactions = CoinTransaction.objects.filter(
+            order=self.order,
+            transaction_type="REFUND",
+        )
+
+        self.assertEqual(
+            transactions.count(),
+            1,
+        )
+
+        transaction = transactions.first()
+
+        self.assertEqual(
+            transaction.amount,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            transaction.status,
+            "COMPLETED",
+        )
+
+    def test_coin_refund_transaction_is_linked_to_order(self):
+        approve_refund(self.refund)
+
+        transaction = CoinTransaction.objects.get(
+            order=self.order,
+            transaction_type="REFUND",
+        )
+
+        self.assertEqual(
+            transaction.order,
+            self.order,
+        )
+
+    def test_coin_refund_is_not_created_for_cash_only_order(self):
+        cash_user = User.objects.create_user(
+            email="cashbuyer@test.com",
+            password="testpass123",
+        )
+
+        cash_order = Order.objects.create(
+            user=cash_user,
+            payment_method="PAYPAL",
+            subtotal=Decimal("100.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("100.00"),
+            coins_used=Decimal("0.00"),
+            cash_due=Decimal("100.00"),
+            status="DELIVERED",
+            delivered_at=timezone.now(),
+        )
+
+        cash_refund = request_refund(
+            cash_order,
+            cash_user,
+            reason="Cash order refund.",
+        )
+
+        approve_refund(cash_refund)
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=cash_order,
+                transaction_type="REFUND",
+            ).count(),
+            0,
+        )
+
+    def test_coin_refund_does_not_restore_coins_twice(self):
+        approve_refund(self.refund)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "Only pending refund requests can be approved.",
+        ):
+            approve_refund(self.refund)
+
+        self.wallet.refresh_from_db()
+
+        self.assertEqual(
+            self.wallet.available_coins,
+            Decimal("100.00"),
+        )
+
+        self.assertEqual(
+            CoinTransaction.objects.filter(
+                order=self.order,
+                transaction_type="REFUND",
+            ).count(),
+            1,
+        )
+
+
+class PayPalWebhookTests(TestCase):
+
+    def setUp(self):
+        self.level2 = User.objects.create_user(
+            email="level2@test.com",
+            password="testpass123",
+        )
+
+        self.level1 = User.objects.create_user(
+            email="level1@test.com",
+            password="testpass123",
+            referred_by=self.level2,
+        )
+
+        self.buyer = User.objects.create_user(
+            email="buyer@test.com",
+            password="testpass123",
+            referred_by=self.level1,
+        )
+
+        Wallet.objects.create(
+            user=self.level1,
+            available_coins=Decimal("0.00"),
+            pending_coins=Decimal("0.00"),
+        )
+
+        Wallet.objects.create(
+            user=self.level2,
+            available_coins=Decimal("0.00"),
+            pending_coins=Decimal("0.00"),
+        )
+
+        self.order = Order.objects.create(
+            user=self.buyer,
+            payment_method="PAYPAL",
+            subtotal=Decimal("100.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("100.00"),
+            coins_used=Decimal("0.00"),
+            cash_due=Decimal("100.00"),
+            status="PENDING",
+            paypal_order_id="PAYPAL-ORDER-123",
+        )
+
+        self.completed_event = {
+            "id": "WH-EVENT-001",
+            "event_type": "PAYMENT.CAPTURE.COMPLETED",
+            "resource": {
+                "id": "CAPTURE-001",
+                "amount": {
+                    "currency_code": "USD",
+                    "value": "100.00",
+                },
+                "supplementary_data": {
+                    "related_ids": {
+                        "order_id": "PAYPAL-ORDER-123",
+                    },
+                },
+            },
+        }
+
+    def test_invalid_json_returns_400(self):
+        response = self.client.post(
+            "/shop/paypal/webhook/",
+            data="not-json",
+            content_type="application/json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            400,
+        )
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.count(),
+            0,
+        )
+
+    def test_missing_event_id_returns_400(self):
+        event = {
+            "event_type": "PAYMENT.CAPTURE.COMPLETED",
+            "resource": {},
+        }
+
+        response = self._post_event(
+            event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            400,
+        )
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.count(),
+            0,
+        )
+
+    def test_missing_event_type_returns_400(self):
+        event = {
+            "id": "WH-EVENT-MISSING-TYPE",
+            "resource": {},
+        }
+
+        response = self._post_event(
+            event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            400,
+        )
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.count(),
+            0,
+        )
+
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=False,
+    )
+    def test_invalid_signature_returns_400(
+        self,
+        mock_verify,
+    ):
+        response = self._post_event(
+            self.completed_event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            400,
+        )
+
+        mock_verify.assert_called_once()
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.count(),
+            0,
+        )
+
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=True,
+    )
+    def test_completed_capture_marks_order_paid(
+        self,
+        mock_verify,
+    ):
+        response = self._post_event(
+            self.completed_event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            200,
+        )
+
+        self.order.refresh_from_db()
+
+        self.assertEqual(
+            self.order.status,
+            "PAID",
+        )
+
+        self.assertEqual(
+            Commission.objects.filter(
+                order=self.order
+            ).count(),
+            2,
+        )
+
+        webhook_event = PayPalWebhookEvent.objects.get(
+            event_id="WH-EVENT-001"
+        )
+
+        self.assertIsNotNone(
+            webhook_event.processed_at
+        )
+
+        mock_verify.assert_called_once()
+
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=True,
+    )
+    def test_completed_capture_creates_correct_commissions(
+        self,
+        mock_verify,
+    ):
+        self._post_event(
+            self.completed_event
+        )
+
+        commissions = Commission.objects.filter(
+            order=self.order
+        ).order_by("level")
+
+        self.assertEqual(
+            commissions.count(),
+            2,
+        )
+
+        self.assertEqual(
+            commissions[0].level,
+            1,
+        )
+
+        self.assertEqual(
+            commissions[0].percentage,
+            Decimal("20.00"),
+        )
+
+        self.assertEqual(
+            commissions[0].coin_amount,
+            Decimal("20.00"),
+        )
+
+        self.assertEqual(
+            commissions[1].level,
+            2,
+        )
+
+        self.assertEqual(
+            commissions[1].percentage,
+            Decimal("10.00"),
+        )
+
+        self.assertEqual(
+            commissions[1].coin_amount,
+            Decimal("10.00"),
+        )
+
+        mock_verify.assert_called_once()
+
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=True,
+    )
+    def test_incorrect_capture_amount_returns_400(
+        self,
+        mock_verify,
+    ):
+        event = {
+            "id": "WH-EVENT-WRONG-AMOUNT",
+            "event_type": "PAYMENT.CAPTURE.COMPLETED",
+            "resource": {
+                "id": "CAPTURE-WRONG-AMOUNT",
+                "amount": {
+                    "currency_code": "USD",
+                    "value": "90.00",
+                },
+                "supplementary_data": {
+                    "related_ids": {
+                        "order_id": "PAYPAL-ORDER-123",
+                    },
+                },
+            },
+        }
+
+        response = self._post_event(
+            event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            400,
+        )
+
+        self.order.refresh_from_db()
+
+        self.assertEqual(
+            self.order.status,
+            "PENDING",
+        )
+
+        self.assertEqual(
+            Commission.objects.filter(
+                order=self.order
+            ).count(),
+            0,
+        )
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.filter(
+                event_id="WH-EVENT-WRONG-AMOUNT"
+            ).count(),
+            0,
+        )
+
+        mock_verify.assert_called_once()
+
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=True,
+    )
+    def test_duplicate_webhook_does_not_duplicate_commissions(
+        self,
+        mock_verify,
+    ):
+        first_response = self._post_event(
+            self.completed_event
+        )
+
+        second_response = self._post_event(
+            self.completed_event
+        )
+
+        self.assertEqual(
+            first_response.status_code,
+            200,
+        )
+
+        self.assertEqual(
+            second_response.status_code,
+            200,
+        )
+
+        self.assertEqual(
+            Commission.objects.filter(
+                order=self.order
+            ).count(),
+            2,
+        )
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.filter(
+                event_id="WH-EVENT-001"
+            ).count(),
+            1,
+        )
+
+        self.order.refresh_from_db()
+
+        self.assertEqual(
+            self.order.status,
+            "PAID",
+        )
+
+        self.assertEqual(
+            mock_verify.call_count,
+            2,
+        )
+
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=True,
+    )
+    def test_capture_denied_cancels_pending_order(
+        self,
+        mock_verify,
+    ):
+        event = {
+            "id": "WH-EVENT-DENIED-001",
+            "event_type": "PAYMENT.CAPTURE.DENIED",
+            "resource": {
+                "id": "CAPTURE-DENIED-001",
+                "supplementary_data": {
+                    "related_ids": {
+                        "order_id": "PAYPAL-ORDER-123",
+                    },
+                },
+            },
+        }
+
+        response = self._post_event(
+            event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            200,
+        )
+
+        self.order.refresh_from_db()
+
+        self.assertEqual(
+            self.order.status,
+            "CANCELLED",
+        )
+
+        self.assertEqual(
+            Commission.objects.filter(
+                order=self.order
+            ).count(),
+            0,
+        )
+
+        webhook_event = PayPalWebhookEvent.objects.get(
+            event_id="WH-EVENT-DENIED-001"
+        )
+
+        self.assertIsNotNone(
+            webhook_event.processed_at
+        )
+
+        mock_verify.assert_called_once()
+
+    @patch(
+        "orders.views.mark_order_paid",
+        side_effect=RuntimeError("Simulated processing failure"),
+    )
+    @patch(
+        "orders.views.verify_paypal_webhook_signature",
+        return_value=True,
+    )
+    def test_processing_failure_returns_500_and_allows_retry(
+        self,
+        mock_verify,
+        mock_mark_paid,
+    ):
+        response = self._post_event(
+            self.completed_event
+        )
+
+        self.assertEqual(
+            response.status_code,
+            500,
+        )
+
+        self.assertEqual(
+            PayPalWebhookEvent.objects.filter(
+                event_id="WH-EVENT-001"
+            ).count(),
+            0,
+        )
+
+        self.order.refresh_from_db()
+
+        self.assertEqual(
+            self.order.status,
+            "PENDING",
+        )
+
+        mock_verify.assert_called_once()
+        mock_mark_paid.assert_called_once()
+
+    def _post_event(self, event):
+        return self.client.post(
+            "/shop/paypal/webhook/",
+            data=event,
+            content_type="application/json",
+        )

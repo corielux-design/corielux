@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CORIELUX — Privacy Policy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#15130f;
+  --ink-soft:#4a463d;
+  --paper:#faf7f1;
+  --panel:#f1ecdf;
+  --line:#d9d0bb;
+  --brass:#8a6a34;
+  --brass-soft:#c9a969;
+  --black:#0d0c0a;
+  --white:#ffffff;
+  --serif:'Cormorant Garamond', serif;
+  --sans:'Jost', sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,247,241,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 0;
+}
+
+.logo{
+  font-family:var(--serif);
+  font-size:22px;
+  letter-spacing:.22em;
+  font-weight:600;
+}
+
+.nav-links{
+  display:flex;
+  gap:40px;
+  list-style:none;
+}
+
+.nav-links a{
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  position:relative;
+  padding-bottom:4px;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0;
+  height:1px;
+  background:var(--brass);
+  transition:width .25s ease;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.icon-btn{
+  display:flex;
+  align-items:center;
+  color:var(--ink);
+}
+
+.icon-btn svg{
+  width:18px;
+  height:18px;
+}
+
+/* HERO */
+
+.policy-hero{
+  text-align:center;
+  padding:110px 20px 80px;
+  border-bottom:1px solid var(--line);
+}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--brass);
+}
+
+.policy-hero h1{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:500;
+  margin:16px 0;
+}
+
+.policy-hero p{
+  color:var(--ink-soft);
+  font-size:14px;
+  line-height:1.7;
+}
+
+/* POLICY CONTENT */
+
+.policy-section{
+  padding:85px 0 110px;
+}
+
+.policy-content{
+  max-width:850px;
+  margin:0 auto;
+}
+
+.policy-intro{
+  font-family:var(--serif);
+  font-size:25px;
+  line-height:1.5;
+  margin-bottom:55px;
+}
+
+.policy-block{
+  margin-bottom:48px;
+}
+
+.policy-block h2{
+  font-family:var(--serif);
+  font-size:30px;
+  font-weight:500;
+  margin-bottom:16px;
+}
+
+.policy-block p{
+  color:var(--ink-soft);
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:14px;
+}
+
+.policy-block ul{
+  margin:15px 0 0 20px;
+  color:var(--ink-soft);
+}
+
+.policy-block li{
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:7px;
+}
+
+.policy-date{
+  color:var(--brass);
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-bottom:45px;
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--black);
+  color:#cfc9ba;
+  padding:80px 0 0;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1.1fr 1.1fr 1.1fr 1.3fr;
+  gap:32px;
+  padding-bottom:56px;
+  border-bottom:1px solid #2a2822;
+}
+
+.footer-col h4{
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--white);
+  margin-bottom:18px;
+  font-weight:500;
+}
+
+.footer-col ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+
+.footer-col a{
+  font-size:13px;
+  color:#a9a290;
+  transition:color .2s;
+}
+
+.footer-col a:hover{
+  color:var(--brass-soft);
+}
+
+.footer-brand .logo{
+  color:var(--white);
+}
+
+.footer-member-tag{
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--brass-soft);
+  border:1px solid var(--brass);
+  padding:4px 10px;
+  display:inline-block;
+  margin:14px 0 18px;
+}
+
+.footer-bottom{
+  padding:28px 0;
+}
+
+.copyright{
+  font-size:12px;
+  color:#7d7768;
+}
+
+/* MOBILE */
+
+@media(max-width:980px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .footer-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:560px){
+
+  .container{
+    padding:0 20px;
+  }
+
+  .policy-hero{
+    padding:80px 20px 65px;
+  }
+
+  .policy-section{
+    padding:60px 0 80px;
+  }
+
+  .policy-content{
+    width:100%;
+  }
+
+  .policy-intro{
+    font-size:22px;
+  }
+
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+```
+<a href="/" class="logo">CORIELUX</a>
+
+<nav>
+  <ul class="nav-links">
+    <li><a href="/shop/">Shop</a></li>
+    <li><a href="/#collections">Referral</a></li>
+    <li><a href="/#about">About Us</a></li>
+    <li><a href="/#footer">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="nav-actions">
+
+  <a href="/accounts/account/" class="icon-btn" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+    </svg>
+  </a>
+
+</div>
+```
+
+  </div>
+</header>
+
+<section class="policy-hero">
+
+  <div class="eyebrow">CORIELUX</div>
+
+  <h1>Privacy Policy</h1>
+
+  <p>How CorieLux collects, uses, protects, and manages your information.</p>
+
+</section>
+
+<section class="policy-section">
+
+  <div class="container">
+
+```
+<div class="policy-content">
+
+  <div class="policy-date">
+    Last updated: September 4, 2026
+  </div>
+
+  <p class="policy-intro">
+    At CorieLux, we respect your privacy and are committed to
+    protecting the personal information you provide when using
+    our website and services.
+  </p>
+
+  <div class="policy-block">
+
+    <h2>1. Information We Collect</h2>
+
+    <p>
+      When you create an account, place an order, contact us, or
+      use certain features of our website, we may collect information
+      necessary to provide our services.
+    </p>
+
+    <ul>
+      <li>Name and account information</li>
+      <li>Email address</li>
+      <li>Phone number</li>
+      <li>Country and delivery information</li>
+      <li>Order and transaction information</li>
+      <li>Referral and wallet activity</li>
+      <li>Information you voluntarily provide to customer support</li>
+    </ul>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>2. How We Use Your Information</h2>
+
+    <p>
+      We use collected information to operate and improve CorieLux,
+      process transactions, provide customer service, and maintain
+      your account.
+    </p>
+
+    <ul>
+      <li>Process and manage orders</li>
+      <li>Process payments through supported payment providers</li>
+      <li>Provide shipping and delivery services</li>
+      <li>Manage your account</li>
+      <li>Operate our referral and wallet systems</li>
+      <li>Communicate important order and account information</li>
+      <li>Improve website functionality and customer experience</li>
+      <li>Prevent fraud, abuse, and unauthorized activity</li>
+    </ul>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>3. Payment Information</h2>
+
+    <p>
+      Payments may be processed through third-party payment providers,
+      including PayPal and Xendit. Payment information may be handled
+      directly by these providers according to their respective
+      privacy and security policies.
+    </p>
+
+    <p>
+      CorieLux does not need to store your complete payment-card
+      credentials in order to process an order.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>4. Cookies &amp; Website Data</h2>
+
+    <p>
+      CorieLux may use cookies and similar technologies to maintain
+      sessions, remember preferences, improve website performance,
+      and understand how visitors use our website.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>5. Information Sharing</h2>
+
+    <p>
+      We do not sell your personal information.
+    </p>
+
+    <p>
+      We may share necessary information with trusted service providers
+      when required to operate CorieLux, including payment processors,
+      shipping providers, hosting providers, and technical service
+      providers.
+    </p>
+
+    <p>
+      Information may also be disclosed where required by applicable
+      law or when reasonably necessary to protect the rights, security,
+      and integrity of CorieLux and its users.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>6. Data Security</h2>
+
+    <p>
+      We take reasonable technical and organizational measures to
+      protect personal information from unauthorized access,
+      alteration, disclosure, or destruction.
+    </p>
+
+    <p>
+      However, no internet-based service can guarantee absolute
+      security.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>7. Your Account</h2>
+
+    <p>
+      You are responsible for keeping your account credentials
+      confidential and for notifying CorieLux if you believe your
+      account has been accessed without authorization.
+    </p>
+
+    <p>
+      You may update certain personal information through your
+      CorieLux account where those features are available.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>8. Third-Party Services</h2>
+
+    <p>
+      CorieLux may rely on third-party services to provide payments,
+      hosting, analytics, shipping, communications, and other
+      operational functions. These services may process information
+      according to their own terms and privacy policies.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>9. International Customers</h2>
+
+    <p>
+      CorieLux operates from Indonesia and serves customers in
+      multiple countries. Depending on your location and the services
+      required to fulfill your order, your information may be
+      processed or transferred across national borders.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>10. Children's Privacy</h2>
+
+    <p>
+      CorieLux is not intended for children who are not legally able
+      to enter into purchases or use online services independently.
+      We do not knowingly request personal information from children
+      for the purpose of completing unauthorized purchases.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>11. Changes to This Policy</h2>
+
+    <p>
+      We may update this Privacy Policy from time to time as our
+      services, technology, or legal requirements change.
+    </p>
+
+    <p>
+      Any updated version will be published on this page with a
+      revised update date.
+    </p>
+
+  </div>
+
+  <div class="policy-block">
+
+    <h2>12. Contact Us</h2>
+
+    <p>
+      If you have questions about this Privacy Policy or how your
+      information is handled, please contact CorieLux through the
+      contact information provided on our website.
+    </p>
+
+  </div>
+
+</div>
+```
+
+  </div>
+
+</section>
+
+<footer id="footer">
+
+  <div class="container">
+
+```
+<div class="footer-grid">
+
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="/#about">About Us</a></li>
+      <li><a href="/#footer">Contact Us</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Customer Service</h4>
+    <ul>
+      <li><a href="#">Help Center</a></li>
+      <li><a href="#">Shipping &amp; Delivery</a></li>
+      <li><a href="#">Returns &amp; Refunds</a></li>
+      <li><a href="#">Track My Order</a></li>
+      <li><a href="#">Payment Methods</a></li>
+      <li><a href="/#footer">Contact Support</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>My Account</h4>
+    <ul>
+      <li><a href="/accounts/account/">My Account</a></li>
+      <li><a href="/orders/">My Orders</a></li>
+      <li><a href="#">Bag and Wishlist</a></li>
+      <li><a href="#">Wallet</a></li>
+      <li><a href="/#collections">Referral</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Policies</h4>
+    <ul>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/return-policy/">Return Policy</a></li>
+      <li><a href="/terms/">Terms &amp; Conditions</a></li>
+      <li><a href="/shipping-policy/">Shipping Policy</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col footer-brand">
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="logo">CORIELUX</span>
+      <span class="footer-member-tag">Member</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer-bottom">
+
+  <div class="copyright">
+    © 2026 Corielux. All Rights Reserved.
+  </div>
+
+</div>
+```
+
+  </div>
+
+</footer>
+
+</body>
+</html>
