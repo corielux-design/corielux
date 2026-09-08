@@ -4,11 +4,46 @@ from django.utils import timezone
 
 
 class Product(models.Model):
+    CATEGORY_CHOICES = [
+        ("NECKLACE", "Necklace"),
+        ("EARRINGS", "Earrings"),
+        ("BRACELET", "Bracelet"),
+        ("PENDANTS", "Pendants"),
+        ("OTHER", "Other"),
+    ]
+
     name = models.CharField(max_length=255)
+
+    sku = models.CharField(
+        max_length=100,
+        unique=True,
+        blank=True,
+        null=True,
+    )
+
+    category = models.CharField(
+        max_length=20,
+        choices=CATEGORY_CHOICES,
+        default="OTHER",
+    )
+
     description = models.TextField(blank=True)
-    price = models.DecimalField(max_digits=12, decimal_places=2)
+
+    price = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+    )
+
     stock = models.PositiveIntegerField(default=0)
+
     is_active = models.BooleanField(default=True)
+
+    image = models.ImageField(
+        upload_to="products/",
+        blank=True,
+        null=True,
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -229,3 +264,22 @@ class PayPalWebhookEvent(models.Model):
 
     def __str__(self):
         return f"{self.event_type} - {self.event_id}"
+
+class ContactInquiry(models.Model):
+    """
+    Customer messages submitted through the public Contact Us page.
+    """
+
+    name = models.CharField(max_length=255)
+    email = models.EmailField(max_length=254)
+    subject = models.CharField(max_length=255)
+    message = models.TextField()
+
+    is_read = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.subject} - {self.email}"
+

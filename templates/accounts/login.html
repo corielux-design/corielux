@@ -1,109 +1,656 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | CorieLux</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f7f7f7;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .login-box {
-            width: 100%;
-            max-width: 420px;
-            background: white;
-            padding: 40px;
-            box-sizing: border-box;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
+  <title>Login | CorieLux</title>
 
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 500;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
+  <style>
+    :root{
+      --ink:#15130f;
+      --ink-soft:#4a463d;
+      --paper:#faf7f1;
+      --panel:#f1ecdf;
+      --line:#d9d0bb;
+      --brass:#8a6a34;
+      --brass-soft:#c9a969;
+      --black:#0d0c0a;
+      --white:#ffffff;
+      --serif:'Cormorant Garamond', serif;
+      --sans:'Jost', sans-serif;
+    }
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-        }
+    *{
+      box-sizing:border-box;
+    }
 
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #111;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-        }
+    html{
+      scroll-behavior:smooth;
+    }
 
-        button:hover {
-            background: #333;
-        }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:var(--paper);
+      display:flex;
+      flex-direction:column;
+    }
 
-        .error {
-            background: #f8d7da;
-            color: #842029;
-            padding: 10px;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
 
-        .back {
-            text-align: center;
-            margin-top: 20px;
-        }
+    button,
+    input{
+      font-family:inherit;
+    }
 
-        a {
-            color: #111;
-        }
-    </style>
+    button{
+      cursor:pointer;
+    }
+
+    /* ---------- HEADER ---------- */
+
+    .login-header{
+      width:100%;
+      border-bottom:1px solid var(--line);
+      background:rgba(250,247,241,.94);
+    }
+
+    .header-inner{
+      max-width:1240px;
+      margin:0 auto;
+      padding:0 32px;
+      height:88px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      font-family:var(--serif);
+      font-size:30px;
+      font-weight:500;
+      letter-spacing:.12em;
+      color:var(--ink);
+    }
+
+    .back-store{
+      position:relative;
+      font-size:12px;
+      font-weight:500;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--ink-soft);
+      padding:8px 0;
+    }
+
+    .back-store::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:2px;
+      width:0;
+      height:1px;
+      background:var(--brass);
+      transition:width .3s ease;
+    }
+
+    .back-store:hover{
+      color:var(--brass);
+    }
+
+    .back-store:hover::after{
+      width:100%;
+    }
+
+    /* ---------- MAIN ---------- */
+
+    .login-main{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:80px 24px 100px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .login-main::before{
+      content:'';
+      position:absolute;
+      width:520px;
+      height:520px;
+      border:1px solid rgba(138,106,52,.08);
+      border-radius:50%;
+      top:-260px;
+      left:-180px;
+      pointer-events:none;
+    }
+
+    .login-main::after{
+      content:'';
+      position:absolute;
+      width:420px;
+      height:420px;
+      border:1px solid rgba(138,106,52,.08);
+      border-radius:50%;
+      bottom:-240px;
+      right:-160px;
+      pointer-events:none;
+    }
+
+    .login-layout{
+      width:100%;
+      max-width:1080px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      min-height:590px;
+      background:var(--white);
+      border:1px solid var(--line);
+      box-shadow:0 24px 70px rgba(21,19,15,.08);
+      position:relative;
+      z-index:1;
+    }
+
+    /* ---------- BRAND PANEL ---------- */
+
+    .brand-panel{
+      background:
+        linear-gradient(
+          135deg,
+          rgba(241,236,223,.95),
+          rgba(250,247,241,.98)
+        );
+      border-right:1px solid var(--line);
+      padding:70px 64px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .brand-panel::before{
+      content:'';
+      position:absolute;
+      width:330px;
+      height:330px;
+      border:1px solid rgba(138,106,52,.12);
+      transform:rotate(45deg);
+      top:-150px;
+      right:-150px;
+    }
+
+    .brand-panel::after{
+      content:'';
+      position:absolute;
+      width:220px;
+      height:220px;
+      border:1px solid rgba(138,106,52,.10);
+      transform:rotate(45deg);
+      bottom:-120px;
+      left:-120px;
+    }
+
+    .eyebrow{
+      color:var(--brass);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      margin-bottom:20px;
+      position:relative;
+      z-index:1;
+    }
+
+    .brand-panel h1{
+      margin:0;
+      max-width:440px;
+      font-family:var(--serif);
+      font-size:64px;
+      line-height:.95;
+      font-weight:500;
+      letter-spacing:.01em;
+      position:relative;
+      z-index:1;
+    }
+
+    .brand-panel h1 span{
+      display:block;
+      color:var(--brass);
+    }
+
+    .brand-copy{
+      margin:28px 0 0;
+      max-width:380px;
+      color:var(--ink-soft);
+      font-size:14px;
+      line-height:1.9;
+      font-weight:300;
+      position:relative;
+      z-index:1;
+    }
+
+    .brand-line{
+      width:55px;
+      height:1px;
+      background:var(--brass-soft);
+      margin-top:38px;
+      position:relative;
+      z-index:1;
+    }
+
+    .brand-caption{
+      margin-top:18px;
+      font-size:10px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:#817967;
+      position:relative;
+      z-index:1;
+    }
+
+    /* ---------- FORM PANEL ---------- */
+
+    .form-panel{
+      padding:70px 68px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .form-heading{
+      margin-bottom:38px;
+    }
+
+    .form-heading h2{
+      margin:0;
+      font-family:var(--serif);
+      font-size:42px;
+      line-height:1;
+      font-weight:500;
+      letter-spacing:.01em;
+    }
+
+    .form-heading p{
+      margin:12px 0 0;
+      color:var(--ink-soft);
+      font-size:13px;
+      font-weight:300;
+    }
+
+    /* ---------- ERROR ---------- */
+
+    .error{
+      border:1px solid rgba(138,106,52,.35);
+      background:#fbf7ed;
+      color:#6b522b;
+      padding:13px 15px;
+      margin-bottom:24px;
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    /* ---------- FORM ---------- */
+
+    .field{
+      margin-bottom:24px;
+    }
+
+    .field label{
+      display:block;
+      margin-bottom:9px;
+      color:var(--ink);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .input-wrap{
+      position:relative;
+    }
+
+    .field input{
+      width:100%;
+      height:50px;
+      padding:0 15px;
+      border:1px solid var(--line);
+      background:var(--paper);
+      color:var(--ink);
+      outline:none;
+      font-size:14px;
+      font-weight:300;
+      transition:
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .field input:focus{
+      border-color:var(--brass);
+      background:var(--white);
+      box-shadow:0 0 0 3px rgba(138,106,52,.08);
+    }
+
+    .password-input{
+      padding-right:72px !important;
+    }
+
+    .show-password{
+      position:absolute;
+      top:50%;
+      right:13px;
+      transform:translateY(-50%);
+      border:0;
+      background:none;
+      color:#817967;
+      padding:5px;
+      font-size:10px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    .show-password:hover{
+      color:var(--brass);
+    }
+
+    /* ---------- LOGIN BUTTON ---------- */
+
+    .login-button{
+      width:100%;
+      height:54px;
+      margin-top:4px;
+      border:1px solid var(--black);
+      background:var(--black);
+      color:var(--white);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      position:relative;
+      overflow:hidden;
+      transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+    }
+
+    .login-button::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:var(--brass);
+      transform:translateX(-101%);
+      transition:transform .35s ease;
+    }
+
+    .login-button span{
+      position:relative;
+      z-index:1;
+    }
+
+    .login-button:hover{
+      border-color:var(--brass);
+    }
+
+    .login-button:hover::before{
+      transform:translateX(0);
+    }
+
+    /* ---------- FOOT ---------- */
+
+    .form-foot{
+      margin-top:30px;
+      padding-top:22px;
+      border-top:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .form-foot span{
+      color:#817967;
+      font-size:11px;
+      font-weight:300;
+    }
+
+    .form-foot a{
+      color:var(--brass);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .form-foot a:hover{
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+
+    /* ---------- FOOTER ---------- */
+
+    .login-footer{
+      border-top:1px solid var(--line);
+      padding:22px 32px;
+      text-align:center;
+      color:#817967;
+      font-size:10px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+
+    @media (max-width:900px){
+      .login-layout{
+        max-width:620px;
+        grid-template-columns:1fr;
+      }
+
+      .brand-panel{
+        min-height:330px;
+        padding:50px 48px;
+        border-right:0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .brand-panel h1{
+        font-size:52px;
+      }
+
+      .brand-copy{
+        margin-top:20px;
+      }
+
+      .brand-line,
+      .brand-caption{
+        display:none;
+      }
+
+      .form-panel{
+        padding:52px 48px 58px;
+      }
+    }
+
+    @media (max-width:600px){
+      .header-inner{
+        height:72px;
+        padding:0 20px;
+      }
+
+      .logo{
+        font-size:25px;
+      }
+
+      .back-store{
+        font-size:10px;
+      }
+
+      .login-main{
+        padding:40px 16px 60px;
+      }
+
+      .brand-panel{
+        padding:42px 30px;
+        min-height:280px;
+      }
+
+      .brand-panel h1{
+        font-size:45px;
+      }
+
+      .brand-copy{
+        font-size:13px;
+        line-height:1.75;
+      }
+
+      .form-panel{
+        padding:42px 28px 48px;
+      }
+
+      .form-heading h2{
+        font-size:36px;
+      }
+
+      .form-foot{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:10px;
+      }
+
+      .login-footer{
+        padding:18px 20px;
+        font-size:9px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="login-box">
-    <h1>CorieLux</h1>
-
-    {% if form.errors %}
-        <div class="error">
-            Invalid email or password. Please try again.
-        </div>
-    {% endif %}
-
-    <form method="post">
-        {% csrf_token %}
-
-        <label for="id_username">Email</label>
-        {{ form.username }}
-
-        <label for="id_password">Password</label>
-        {{ form.password }}
-
-        <button type="submit">Login</button>
-    </form>
-
-    <div class="back">
-        <a href="/">Back to Store</a>
+  <header class="login-header">
+    <div class="header-inner">
+      <a href="/" class="logo">CORIELUX</a>
+      <a href="/" class="back-store">Back to Store</a>
     </div>
-</div>
+  </header>
+
+  <main class="login-main">
+
+    <div class="login-layout">
+
+      <section class="brand-panel">
+        <div class="eyebrow">The CorieLux Experience</div>
+
+        <h1>
+          Welcome
+          <span>Back.</span>
+        </h1>
+
+        <p class="brand-copy">
+          Enter your account and continue your CorieLux journey.
+          Discover refined pieces, manage your orders, explore your
+          rewards, and experience luxury made personal.
+        </p>
+
+        <div class="brand-line"></div>
+
+        <div class="brand-caption">
+          Curated. Refined. Yours.
+        </div>
+      </section>
+
+      <section class="form-panel">
+
+        <div class="form-heading">
+          <h2>Sign In</h2>
+          <p>Access your CorieLux account.</p>
+        </div>
+
+        {% if form.errors %}
+          <div class="error">
+            Invalid email or password. Please check your details and try again.
+          </div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="field">
+            <label for="id_username">Email</label>
+
+            <div class="input-wrap">
+              {{ form.username }}
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="id_password">Password</label>
+
+            <div class="input-wrap">
+              {{ form.password }}
+
+              <button
+                type="button"
+                class="show-password"
+                id="showPassword"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-button">
+            <span>Enter CorieLux</span>
+          </button>
+        </form>
+
+        <div class="form-foot">
+          <span>New to CorieLux?</span>
+          <a href="/">Explore the Store</a>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="login-footer">
+    © 2026 CorieLux · Refined Luxury
+  </footer>
+
+  <script>
+    const passwordInput = document.getElementById('id_password');
+    const showPassword = document.getElementById('showPassword');
+
+    if (passwordInput && showPassword) {
+      passwordInput.classList.add('password-input');
+
+      showPassword.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+
+        passwordInput.type = isPassword ? 'text' : 'password';
+        showPassword.textContent = isPassword ? 'Hide' : 'Show';
+        showPassword.setAttribute(
+          'aria-label',
+          isPassword ? 'Hide password' : 'Show password'
+        );
+      });
+    }
+  </script>
 
 </body>
 </html>

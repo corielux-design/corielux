@@ -1,0 +1,118 @@
+<div class="corielux-account-menu">
+  <button type="button" class="icon-btn corielux-account-trigger" aria-label="Account" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+    </svg>
+  </button>
+
+  <div class="corielux-account-dropdown" hidden>
+    {% if request.user.is_authenticated %}
+      <div class="corielux-account-name">
+        {{ request.user.get_full_name|default:request.user.email }}
+      </div>
+      <a href="/account/" class="corielux-account-link">My Account</a>
+      <a href="/accounts/logout/" class="corielux-account-link corielux-logout-link">Logout</a>
+    {% else %}
+      <a href="/accounts/login/" class="corielux-account-login">Login</a>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .corielux-account-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .corielux-account-trigger {
+    cursor: pointer;
+  }
+
+  .corielux-account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 190px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.10);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    padding: 10px 0;
+    z-index: 9999;
+  }
+
+  .corielux-account-dropdown[hidden] {
+    display: none;
+  }
+
+  .corielux-account-name {
+    padding: 10px 16px 12px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .corielux-account-link,
+  .corielux-account-login {
+    display: block;
+    padding: 10px 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .corielux-account-link:hover,
+  .corielux-account-login:hover {
+    background: rgba(0,0,0,.05);
+  }
+
+  .corielux-logout-link {
+    border-top: 1px solid rgba(0,0,0,.08);
+    margin-top: 4px;
+  }
+</style>
+
+<script>
+(function () {
+  const menus = document.querySelectorAll('.corielux-account-menu');
+
+  menus.forEach(function (menu) {
+    const trigger = menu.querySelector('.corielux-account-trigger');
+    const dropdown = menu.querySelector('.corielux-account-dropdown');
+
+    if (!trigger || !dropdown) return;
+
+    trigger.addEventListener('click', function (event) {
+      event.stopPropagation();
+
+      const isOpen = !dropdown.hidden;
+      document.querySelectorAll('.corielux-account-dropdown').forEach(function (item) {
+        item.hidden = true;
+      });
+      document.querySelectorAll('.corielux-account-trigger').forEach(function (item) {
+        item.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        dropdown.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    dropdown.addEventListener('click', function (event) {
+      event.stopPropagation();
+    });
+  });
+
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.corielux-account-dropdown').forEach(function (item) {
+      item.hidden = true;
+    });
+    document.querySelectorAll('.corielux-account-trigger').forEach(function (item) {
+      item.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>

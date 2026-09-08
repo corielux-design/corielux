@@ -191,7 +191,7 @@
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#efe9da;
     display:inline-flex;align-items:center;gap:48px;
   }
-  .marquee-track span::after{content:'◆';color:var(--brass-soft);font-size:8px;margin-left:48px;}
+  .marquee-track span::after{content:'Ã¢â€”â€ ';color:var(--brass-soft);font-size:8px;margin-left:48px;}
   @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
   /* ---------- Section spacing ---------- */
@@ -979,6 +979,126 @@
 
 }
 </style>
+
+<style id="corielux-global-scroll-animation">
+.corielux-reveal,
+.corielux-reveal-left,
+.corielux-reveal-right,
+.corielux-reveal-scale,
+.corielux-image-reveal,
+.corielux-text-reveal,
+.corielux-hero-reveal {
+    opacity: 0;
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.22,1,.36,1);
+    will-change: opacity, transform;
+}
+
+.corielux-reveal {
+    transform: translateY(45px);
+}
+
+.corielux-reveal-left {
+    transform: translateX(-60px);
+}
+
+.corielux-reveal-right {
+    transform: translateX(60px);
+}
+
+.corielux-reveal-scale {
+    transform: scale(.92);
+}
+
+.corielux-image-reveal {
+    transform: scale(.94) translateY(25px);
+}
+
+.corielux-text-reveal {
+    transform: translateY(30px);
+}
+
+.corielux-hero-reveal {
+    transform: translateY(35px);
+}
+
+.corielux-reveal.is-visible,
+.corielux-reveal-left.is-visible,
+.corielux-reveal-right.is-visible,
+.corielux-reveal-scale.is-visible,
+.corielux-image-reveal.is-visible,
+.corielux-text-reveal.is-visible,
+.corielux-hero-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.corielux-stagger > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.22,1,.36,1);
+}
+
+.corielux-stagger.is-visible > * {
+    opacity: 1;
+    transform: none;
+}
+
+.corielux-stagger.is-visible > *:nth-child(1) { transition-delay: .05s; }
+.corielux-stagger.is-visible > *:nth-child(2) { transition-delay: .12s; }
+.corielux-stagger.is-visible > *:nth-child(3) { transition-delay: .19s; }
+.corielux-stagger.is-visible > *:nth-child(4) { transition-delay: .26s; }
+.corielux-stagger.is-visible > *:nth-child(5) { transition-delay: .33s; }
+.corielux-stagger.is-visible > *:nth-child(6) { transition-delay: .40s; }
+.corielux-stagger.is-visible > *:nth-child(7) { transition-delay: .47s; }
+.corielux-stagger.is-visible > *:nth-child(8) { transition-delay: .54s; }
+
+.corielux-image-hover {
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+
+.corielux-image-hover:hover {
+    transform: scale(1.035);
+}
+
+.corielux-product-hover {
+    transition:
+        transform .45s cubic-bezier(.22,1,.36,1),
+        box-shadow .45s ease;
+}
+
+.corielux-product-hover:hover {
+    transform: translateY(-8px);
+}
+
+.corielux-button-hover {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.corielux-button-hover:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .corielux-reveal,
+    .corielux-reveal-left,
+    .corielux-reveal-right,
+    .corielux-reveal-scale,
+    .corielux-image-reveal,
+    .corielux-text-reveal,
+    .corielux-hero-reveal,
+    .corielux-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
 <body>
 
@@ -989,10 +1109,10 @@
 
     <nav>
       <ul class="nav-links">
-        <li><a href="2. SHOP PAGE.html">Shop</a></li>
-        <li><a href="#collections">Referral</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#footer">Contact</a></li>
+        <li><a href="{% url 'orders:store' %}">Shop</a></li>
+        <li><a href="{% url 'referral' %}">Referral</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
 
@@ -1009,9 +1129,7 @@
       <button class="icon-btn" aria-label="Wishlist" id="wishlistIconBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
       </button>
-      <button class="icon-btn" aria-label="Account">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
-      </button>
+      {% include "includes/account_menu.html" %}
       <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -1046,7 +1164,7 @@
       </div>
 
       <a href="#" class="referral-text-link">
-        VIEW WALLET →
+        VIEW WALLET Ã¢â€ â€™
       </a>
     </div>
 
@@ -1054,7 +1172,7 @@
 
       <div class="coin-card">
         <span class="coin-card-label">AVAILABLE</span>
-        <div class="coin-value">42.00</div>
+        <div class="coin-value">{{ wallet.available_coins|floatformat:2 }}</div>
         <span class="coin-description">
           Ready to redeem
         </span>
@@ -1062,15 +1180,15 @@
 
       <div class="coin-card">
         <span class="coin-card-label">PENDING</span>
-        <div class="coin-value">30.00</div>
+        <div class="coin-value">{{ wallet.pending_coins|floatformat:2 }}</div>
         <span class="coin-description">
-          Clearing within 14 days
+          Clearing within 7 days
         </span>
       </div>
 
       <div class="coin-card">
         <span class="coin-card-label">TOTAL EARNED</span>
-        <div class="coin-value">72.00</div>
+        <div class="coin-value">{{ total_earned|floatformat:2 }}</div>
         <span class="coin-description">
           Lifetime rewards
         </span>
@@ -1115,7 +1233,7 @@
           <input
             type="text"
             id="referralUrl"
-            value="https://yourstore.com/r/ASHTON123"
+            value="{{ referral_url }}"
             readonly
           >
 
@@ -1223,7 +1341,7 @@
       </div>
 
       <a href="#" class="referral-text-link">
-        VIEW ALL →
+        VIEW ALL Ã¢â€ â€™
       </a>
 
     </div>
@@ -1233,17 +1351,17 @@
 
       <div class="network-stat">
         <span>DIRECT MEMBERS</span>
-        <strong>8</strong>
+        <strong>{{ direct_members_count }}</strong>
       </div>
 
       <div class="network-stat">
         <span>SECOND LEVEL</span>
-        <strong>17</strong>
+        <strong>{{ second_level_count }}</strong>
       </div>
 
       <div class="network-stat">
         <span>ACTIVE MEMBERS</span>
-        <strong>12</strong>
+        <strong>{{ active_members_count }}</strong>
       </div>
 
     </div>
@@ -1251,6 +1369,53 @@
 
     <div class="activity-list">
 
+      {% for commission in commissions %}
+
+      <div class="activity-item">
+
+        <div class="activity-icon">
+          {% if commission.status == "AVAILABLE" %}
+            ?
+          {% elif commission.status == "CANCELLED" %}
+            Ã—
+          {% else %}
+            +
+          {% endif %}
+        </div>
+
+        <div class="activity-content">
+
+          <strong>
+            {{ commission.coin_amount|floatformat:2 }} COINS
+            {% if commission.status == "PENDING" %}
+              PENDING
+            {% elif commission.status == "AVAILABLE" %}
+              UNLOCKED
+            {% elif commission.status == "CANCELLED" %}
+              CANCELLED
+            {% endif %}
+          </strong>
+
+          <span>
+            {% if commission.level == 1 %}
+              A direct referral purchased a qualifying product.
+            {% elif commission.level == 2 %}
+              Someone in your second-level network completed a purchase.
+            {% else %}
+              A referral purchase generated a commission.
+            {% endif %}
+          </span>
+
+        </div>
+
+        <time>
+          {{ commission.created_at|date:"M d, Y" }}
+        </time>
+
+      </div>
+
+      {% empty %}
+
       <div class="activity-item">
 
         <div class="activity-icon">
@@ -1258,60 +1423,19 @@
         </div>
 
         <div class="activity-content">
-          <strong>20 COINS PENDING</strong>
+          <strong>NO ACTIVITY YET</strong>
           <span>
-            A direct referral purchased a qualifying product.
+            Your referral activity will appear here when someone purchases through your network.
           </span>
         </div>
 
-        <time>
-          2 MIN AGO
-        </time>
+        <time>â€”</time>
 
       </div>
 
-
-      <div class="activity-item">
-
-        <div class="activity-icon">
-          +
-        </div>
-
-        <div class="activity-content">
-          <strong>10 COINS PENDING</strong>
-          <span>
-            Someone in your network completed a purchase.
-          </span>
-        </div>
-
-        <time>
-          3 HOURS AGO
-        </time>
-
-      </div>
-
-
-      <div class="activity-item">
-
-        <div class="activity-icon">
-          ✓
-        </div>
-
-        <div class="activity-content">
-          <strong>20 COINS UNLOCKED</strong>
-          <span>
-            Your 14-day holding period has ended.
-          </span>
-        </div>
-
-        <time>
-          YESTERDAY
-        </time>
-
-      </div>
+      {% endfor %}
 
     </div>
-
   </section>
 
 
@@ -1334,7 +1458,7 @@
 
         <div>
           <span>AVAILABLE BALANCE</span>
-          <strong>42.00 COINS</strong>
+          <strong>{{ wallet.available_coins|floatformat:2 }} COINS</strong>
         </div>
 
         <div>
@@ -1420,7 +1544,7 @@
         <h3>REDEEM</h3>
 
         <p>
-          After the 14-day holding period, available Coins
+          After the 7-day holding period, available Coins
           can be redeemed or used as store credit.
         </p>
 
@@ -1437,7 +1561,7 @@
     <p>
       Referral rewards are subject to eligibility requirements,
       product qualification, order completion and the applicable
-      14-day return period. Coins associated with cancelled,
+      7-day return period. Coins associated with cancelled,
       returned or otherwise ineligible orders may be removed.
     </p>
 
@@ -1450,39 +1574,39 @@
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#footer">Contact Us</a></li>
-          <li><a href="#">FAQ</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/faq/">FAQ</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Customer Service</h4>
         <ul>
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">Shipping &amp; Delivery</a></li>
-          <li><a href="#">Returns &amp; Refunds</a></li>
-          <li><a href="#">Track My Order</a></li>
-          <li><a href="#">Payment Methods</a></li>
-          <li><a href="#">Contact Support</a></li>
+          <li><a href="/contact/">Help Center</a></li>
+          <li><a href="/shipping/">Shipping &amp; Delivery</a></li>
+          <li><a href="/return-policy/">Returns &amp; Refunds</a></li>
+          <li><a href="/account/">Track My Order</a></li>
+          <li><a href="/shipping/">Payment Methods</a></li>
+          <li><a href="/contact/">Contact Support</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>My Account</h4>
         <ul>
-          <li><a href="#">My Account</a></li>
-          <li><a href="#">My Orders</a></li>
-          <li><a href="#">Bag and Wishlist</a></li>
-          <li><a href="#">Wallet</a></li>
-          <li><a href="#">Referral</a></li>
+          <li><a href="/account/">My Account</a></li>
+          <li><a href="/account/">My Orders</a></li>
+          <li><a href="#" onclick="openDrawer('bag'); return false;">Bag and Wishlist</a></li>
+          <li><a href="/account/">Wallet</a></li>
+          <li><a href="/referral/">Referral</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Policies</h4>
         <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Return Policy</a></li>
-          <li><a href="#">Terms &amp; Conditions</a></li>
-          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/return-policy/">Return Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/shipping/">Shipping Policy</a></li>
         </ul>
       </div>
       <div class="footer-col footer-brand">
@@ -1511,9 +1635,9 @@
         </div>
       </div>
       <div class="legal-links">
-        <a href="#">Privacy Policy</a>|<a href="#">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
+        <a href="/privacy-policy/">Privacy Policy</a>|<a href="/terms/">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
       </div>
-      <p class="copyright">© 2026 Corielux. All Rights Reserved.</p>
+      <p class="copyright">Ã‚Â© 2026 Corielux. All Rights Reserved.</p>
     </div>
   </div>
 </footer>
@@ -1540,7 +1664,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">–</button>
+            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1557,7 +1681,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">–</button>
+            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1574,7 +1698,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">–</button>
+            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1682,8 +1806,8 @@
       msg.textContent = 'Password must be at least 8 characters.';
       return;
     }
-    // Placeholder success state — replace with real API call.
-    msg.textContent = `Welcome to Corielux, ${email}. (Demo only — connect this form to your backend.)`;
+    // Placeholder success state Ã¢â‚¬â€ replace with real API call.
+    msg.textContent = `Welcome to Corielux, ${email}. (Demo only Ã¢â‚¬â€ connect this form to your backend.)`;
     form.reset();
   });
 
@@ -1802,7 +1926,7 @@
     }
   });
 
-  // "You may also like" — add to bag / save to wishlist
+  // "You may also like" Ã¢â‚¬â€ add to bag / save to wishlist
   document.getElementById('recommendList').addEventListener('click', (e) => {
     const card = e.target.closest('.recommend-item');
     if(!card) return;
@@ -1820,7 +1944,7 @@
             <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
             <p class="cart-item-stock">In Stock</p>
             <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">–</button>
+              <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
               <span class="qty-val">1</span>
               <button class="qty-plus" aria-label="Increase quantity">+</button>
             </div>
@@ -1855,7 +1979,7 @@
   });
 
   document.getElementById('checkoutBtn').addEventListener('click', () => {
-    alert('Demo only — connect this to your checkout flow.');
+    alert('Demo only Ã¢â‚¬â€ connect this to your checkout flow.');
   });
 
   recalcTotals();
@@ -1874,7 +1998,7 @@
     buttons.forEach(button => {
       const originalText = button.innerText;
 
-      button.innerText = "COPIED ✓";
+      button.innerText = "COPIED Ã¢Å“â€œ";
 
       setTimeout(() => {
         button.innerText = originalText;
@@ -1908,5 +2032,145 @@ function shareReferralLink() {
 }
 </script>
 
+
+<script id="corielux-global-scroll-animation-js">
+(function () {
+    "use strict";
+
+    function initCorieLuxAnimations() {
+        const selectors = [
+            "main > section",
+            "main > div",
+            "main article",
+            ".hero",
+            ".hero-section",
+            ".section",
+            ".about-section",
+            ".contact-section",
+            ".referral-section",
+            ".faq-section",
+            ".policy-section",
+            ".product-card",
+            ".product-item",
+            ".shop-card",
+            ".category-card",
+            ".feature",
+            ".feature-card"
+        ];
+
+        const elements = [];
+
+        selectors.forEach(function (selector) {
+            document.querySelectorAll(selector).forEach(function (element) {
+                if (!elements.includes(element)) {
+                    elements.push(element);
+                }
+            });
+        });
+
+        document.querySelectorAll("main img").forEach(function (img) {
+            if (
+                !img.closest("nav") &&
+                !img.closest("header") &&
+                !img.closest("footer")
+            ) {
+                img.classList.add("corielux-image-reveal");
+            }
+        });
+
+        document.querySelectorAll("main h1, main h2, main h3, main h4").forEach(function (element) {
+            element.classList.add("corielux-text-reveal");
+        });
+
+        document.querySelectorAll("main p").forEach(function (element) {
+            if (element.textContent.trim().length > 20) {
+                element.classList.add("corielux-text-reveal");
+            }
+        });
+
+        document.querySelectorAll("main a, main button").forEach(function (element) {
+            element.classList.add("corielux-button-hover");
+        });
+
+        elements.forEach(function (element, index) {
+            if (
+                !element.classList.contains("corielux-reveal") &&
+                !element.classList.contains("corielux-reveal-left") &&
+                !element.classList.contains("corielux-reveal-right") &&
+                !element.classList.contains("corielux-reveal-scale") &&
+                !element.classList.contains("corielux-stagger")
+            ) {
+                element.classList.add(
+                    index % 3 === 1
+                        ? "corielux-reveal-scale"
+                        : "corielux-reveal"
+                );
+            }
+        });
+
+        const animated = document.querySelectorAll(
+            ".corielux-reveal, " +
+            ".corielux-reveal-left, " +
+            ".corielux-reveal-right, " +
+            ".corielux-reveal-scale, " +
+            ".corielux-image-reveal, " +
+            ".corielux-text-reveal, " +
+            ".corielux-hero-reveal, " +
+            ".corielux-stagger"
+        );
+
+        if (!animated.length) {
+            return;
+        }
+
+        if (!("IntersectionObserver" in window)) {
+            animated.forEach(function (element) {
+                element.classList.add("is-visible");
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -60px 0px"
+            }
+        );
+
+        animated.forEach(function (element) {
+            observer.observe(element);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCorieLuxAnimations);
+    } else {
+        initCorieLuxAnimations();
+    }
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Console</title>
+<style>
+  :root{
+    --paper:#FAFAFA;
+    --surface:#FFFFFF;
+    --ink:#16181D;
+    --slate:#6B7280;
+    --slate-soft:#9AA1AC;
+    --line:#E5E7EA;
+    --accent:#0F6B5C;
+    --accent-soft:#E6F2EF;
+    --accent-ink:#0B4A40;
+    --amber:#B45309;
+    --amber-soft:#FDF2E3;
+    --red:#B42318;
+    --red-soft:#FDEBEA;
+    --blue:#1D4ED8;
+    --blue-soft:#EAF0FE;
+    --radius:8px;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  /* ---------- layout ---------- */
+  .app{display:flex;min-height:100vh;}
+
+  .sidebar{
+    width:232px;
+    flex-shrink:0;
+    background:var(--surface);
+    border-right:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    position:fixed;
+    top:0;left:0;bottom:0;
+    overflow-y:auto;
+  }
+  .brand{
+    padding:20px 18px 14px;
+    display:flex;align-items:center;gap:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand-mark{
+    width:22px;height:22px;border-radius:6px;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:11px;font-weight:700;font-family:var(--mono);
+  }
+  .brand-name{font-weight:600;font-size:14px;letter-spacing:-0.01em;}
+
+  .biz-switcher{padding:14px 14px 10px;border-bottom:1px solid var(--line);}
+  .biz-label{
+    font-size:11px;color:var(--slate-soft);
+    text-transform:uppercase;letter-spacing:.05em;
+    margin-bottom:8px;font-weight:600;
+  }
+  .biz-list{display:flex;flex-direction:column;gap:4px;}
+  .biz-item{
+    display:flex;align-items:center;gap:9px;
+    padding:7px 9px;border-radius:7px;
+    cursor:pointer;border:1px solid transparent;
+    font-size:13px;color:var(--slate);
+  }
+  .biz-item:hover{background:var(--paper);}
+  .biz-item.active{
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    font-weight:600;
+    border-color:transparent;
+  }
+  .biz-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--slate-soft);
+    flex-shrink:0;
+  }
+  .biz-item.active .biz-dot{background:var(--accent);}
+  .biz-add{
+    display:flex;align-items:center;gap:9px;
+    padding:7px 9px;margin-top:2px;
+    font-size:13px;color:var(--slate-soft);
+    cursor:default;
+  }
+
+  nav.modules{padding:14px 10px;flex:1;}
+  .nav-section-label{
+    font-size:11px;color:var(--slate-soft);
+    text-transform:uppercase;letter-spacing:.05em;
+    font-weight:600;
+    padding:4px 8px;margin-top:14px;
+  }
+  .nav-section-label:first-child{margin-top:0;}
+  .nav-item{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 9px;border-radius:7px;
+    color:var(--ink);cursor:pointer;
+    font-size:13.5px;margin-bottom:1px;
+  }
+  .nav-item:hover{background:var(--paper);}
+  .nav-item.active{background:var(--ink);color:#fff;}
+  .nav-icon{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .nav-icon svg{width:16px;height:16px;}
+
+  .sidebar-footer{
+    padding:12px 14px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--slate-soft);
+  }
+
+  .main{
+    margin-left:232px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+  .topbar{
+    height:56px;
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+    display:flex;align-items:center;
+    padding:0 22px;
+    gap:14px;
+    position:sticky;top:0;z-index:5;
+  }
+  .search{
+    flex:1;max-width:340px;
+    display:flex;align-items:center;gap:8px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:7px;
+    padding:7px 10px;
+    color:var(--slate-soft);
+    font-size:13px;
+  }
+  .topbar-right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+  .date-pill{
+    font-size:12.5px;color:var(--slate);
+    border:1px solid var(--line);
+    padding:6px 11px;border-radius:7px;
+    background:var(--surface);
+  }
+  .avatar{
+    width:28px;height:28px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent-ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;font-family:var(--mono);
+  }
+
+  .content{padding:26px 30px 60px;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  .page-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;}
+  .page-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+  .page-sub{font-size:12.5px;color:var(--slate-soft);margin-top:3px;}
+  .btn{
+    background:var(--ink);color:#fff;border:none;
+    padding:8px 14px;border-radius:7px;
+    font-size:13px;font-weight:500;cursor:pointer;
+  }
+  .btn-ghost{
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);
+    padding:8px 14px;border-radius:7px;
+    font-size:13px;font-weight:500;cursor:pointer;
+  }
+
+  /* ---------- stat cards ---------- */
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;margin-bottom:26px;
+  }
+  .stat-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px 14px;
+  }
+  .stat-label{font-size:12px;color:var(--slate-soft);margin-bottom:10px;}
+  .stat-value{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-0.02em;}
+  .stat-delta{font-size:12px;margin-top:8px;color:var(--slate);}
+  .stat-delta.up{color:var(--accent-ink);}
+  .stat-delta.down{color:var(--red);}
+
+  /* ---------- table card ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .card-head{
+    padding:14px 18px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .card-title{font-size:13.5px;font-weight:600;}
+  .tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap;}
+  .tab{
+    padding:6px 12px;border-radius:6px;
+    font-size:12.5px;color:var(--slate);
+    border:1px solid var(--line);background:var(--surface);
+    cursor:pointer;
+  }
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  table{width:100%;border-collapse:collapse;}
+  th{
+    text-align:left;font-size:11.5px;color:var(--slate-soft);
+    text-transform:uppercase;letter-spacing:.04em;font-weight:600;
+    padding:10px 18px;border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  td{
+    padding:12px 18px;border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  tr:last-child td{border-bottom:none;}
+  .mono{font-family:var(--mono);font-size:12.5px;color:var(--slate);}
+  .cell-primary{font-weight:500;}
+  .cell-sub{font-size:12px;color:var(--slate-soft);margin-top:2px;}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:3px 9px;border-radius:20px;
+    font-size:11.5px;font-weight:600;
+  }
+  .badge-dot{width:5px;height:5px;border-radius:50%;}
+  .badge.paid{background:var(--accent-soft);color:var(--accent-ink);}
+  .badge.paid .badge-dot{background:var(--accent);}
+  .badge.pending{background:var(--amber-soft);color:var(--amber);}
+  .badge.pending .badge-dot{background:var(--amber);}
+  .badge.cancelled{background:var(--red-soft);color:var(--red);}
+  .badge.cancelled .badge-dot{background:var(--red);}
+  .badge.shipped{background:var(--blue-soft);color:var(--blue);}
+  .badge.shipped .badge-dot{background:var(--blue);}
+
+  .grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start;}
+
+  .settings-form{max-width:520px;display:flex;flex-direction:column;gap:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+  .field input, .field select{
+    width:100%;padding:8px 10px;border:1px solid var(--line);
+    border-radius:7px;font-size:13.5px;background:var(--surface);color:var(--ink);
+    font-family:inherit;
+  }
+  .field-hint{font-size:11.5px;color:var(--slate-soft);margin-top:5px;}
+
+  .toggle-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;border-bottom:1px solid var(--line);
+  }
+  .toggle-row:last-child{border-bottom:none;}
+  .toggle-name{font-size:13.5px;font-weight:500;}
+  .toggle-sub{font-size:12px;color:var(--slate-soft);margin-top:2px;}
+  .switch{
+    width:34px;height:19px;border-radius:20px;background:var(--line);
+    position:relative;cursor:pointer;flex-shrink:0;
+  }
+  .switch.on{background:var(--accent);}
+  .switch::after{
+    content:'';position:absolute;top:2px;left:2px;
+    width:15px;height:15px;border-radius:50%;background:#fff;
+    transition:left .15s ease;
+    box-shadow:0 1px 2px rgba(0,0,0,.2);
+  }
+  .switch.on::after{left:17px;}
+
+  .empty{padding:60px 20px;text-align:center;color:var(--slate-soft);}
+  .empty-title{font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:4px;}
+
+  .section-label{font-size:12.5px;font-weight:600;color:var(--slate);margin:22px 0 10px;}
+  .section-label:first-child{margin-top:0;}
+
+  /* ---------- projects (portfolio) ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+  .proj-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+  .proj-card .proj-name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:12px;}
+  .proj-metric{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);}
+  .proj-metric:last-child{border-bottom:none;}
+  .proj-metric .v{font-family:var(--mono);font-weight:600;}
+  .proj-metric .v.neg{color:var(--red);}
+
+  /* ---------- reports ---------- */
+  .report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .report-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;}
+  .report-card .report-name{font-weight:600;font-size:13.5px;margin-bottom:4px;}
+  .report-card .report-desc{font-size:12px;color:var(--slate-soft);margin-bottom:16px;flex:1;}
+
+  /* ---------- chat ---------- */
+  .chat-note{
+    padding:10px 14px;background:var(--accent-soft);color:var(--accent-ink);
+    font-size:12px;border-radius:7px;margin-bottom:14px;
+  }
+  .chat-layout{display:flex;height:520px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);}
+  .chat-channels{width:190px;border-right:1px solid var(--line);padding:10px;flex-shrink:0;overflow-y:auto;background:var(--paper);}
+  .channel-item{padding:7px 9px;border-radius:7px;font-size:13px;cursor:pointer;color:var(--slate);display:flex;align-items:center;gap:7px;margin-bottom:1px;}
+  .channel-item:hover{background:var(--surface);}
+  .channel-item.active{background:var(--ink);color:#fff;}
+  .channel-hash{color:var(--slate-soft);font-family:var(--mono);font-size:12px;}
+  .channel-item.active .channel-hash{color:rgba(255,255,255,.55);}
+  .chat-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .chat-header{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;}
+  .chat-messages{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px;}
+  .msg{display:flex;gap:10px;max-width:78%;}
+  .msg-avatar{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0;}
+  .msg-body .msg-name{font-size:12.5px;font-weight:600;}
+  .msg-body .msg-time{font-size:11px;color:var(--slate-soft);margin-left:6px;font-weight:400;}
+  .msg-text{font-size:13.5px;margin-top:3px;background:var(--paper);padding:8px 11px;border-radius:9px;display:inline-block;}
+  .chat-input-row{border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;}
+  .chat-input-row input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;font-family:inherit;}
+
+  /* ---------- action queue row ---------- */
+  .action-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+  .action-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--slate-soft);border-radius:var(--radius);
+    padding:14px 16px;cursor:pointer;transition:background .1s;
+  }
+  .action-card:hover{background:var(--paper);}
+  .action-card.tone-pending{border-left-color:var(--amber);}
+  .action-card.tone-shipped{border-left-color:var(--blue);}
+  .action-card.tone-cancelled{border-left-color:var(--red);}
+  .action-card.tone-paid{border-left-color:var(--accent);}
+  .action-count{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1;}
+  .action-label{font-size:12.5px;color:var(--ink);font-weight:500;margin-top:7px;}
+  .action-hint{font-size:11px;color:var(--slate-soft);margin-top:3px;}
+
+  /* ---------- shop performance ---------- */
+  .perf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  #perfCustomDate{
+    padding:6px 10px;border:1px solid var(--line);border-radius:6px;
+    font-size:12.5px;font-family:inherit;color:var(--ink);background:var(--surface);
+  }
+  .perf-chart-card{padding:18px 18px 6px;}
+  .perf-chart-title{font-size:12px;color:var(--slate-soft);margin-bottom:4px;}
+  .perf-custom-note{font-size:11.5px;color:var(--slate-soft);padding:0 18px 14px;}
+
+  @media (max-width: 880px){
+    .action-row{grid-template-columns:repeat(2,1fr);}
+    .sidebar{transform:translateX(-100%);}
+    .main{margin-left:0;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .grid-2{grid-template-columns:1fr;}
+    .proj-grid,.report-grid{grid-template-columns:1fr;}
+    .chat-layout{flex-direction:column;height:auto;}
+    .chat-channels{width:100%;border-right:none;border-bottom:1px solid var(--line);}
+  }
+</style>
+<meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">8</div>
+      <div class="brand-name">Lucky8</div>
+    </div>
+
+    <div class="biz-switcher">
+      <div class="biz-label">Business</div>
+      <div class="biz-list" id="bizList">
+        <div class="biz-item active" data-biz="jewellery">
+          <span class="biz-dot"></span> CORIELUX
+        </div>
+        <div class="biz-item" data-biz="video">
+          <span class="biz-dot"></span> Movie Maker
+        </div>
+        <div class="biz-item" data-biz="content">
+          <span class="biz-dot"></span> Onlyfans 2.0
+        </div>
+      </div>
+      <div class="biz-add">+ Add business</div>
+    </div>
+
+    <nav class="modules">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" data-view="dashboard">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.3" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="1" width="6" height="6" rx="1.3" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="9" width="6" height="6" rx="1.3" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="6" height="6" rx="1.3" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="nav-section-label">Operations</div>
+      <div class="nav-item" data-view="items">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1L14.5 4.5V11.5L8 15L1.5 11.5V4.5L8 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 4.5L8 8L14.5 4.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 8V15" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <span id="navItemsLabel">Products</span>
+      </div>
+      <div class="nav-item" data-view="orders">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M3 1.5H13V14.5L10.5 13L8 14.5L5.5 13L3 14.5V1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.5 5H10.5M5.5 8H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span id="navOrdersLabel">Orders</span>
+      </div>
+      <div class="nav-item" data-view="customers">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.2" r="2.7" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14C3.2 10.9 5.4 9.5 8 9.5C10.6 9.5 12.8 10.9 13.5 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span id="navCustomersLabel">Customers</span>
+      </div>
+      <div class="nav-item" data-view="projects">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M1.5 4.2C1.5 3.5 2.1 3 2.7 3H6L7.3 4.5H13.3C13.9 4.5 14.5 5 14.5 5.7V11.8C14.5 12.5 13.9 13 13.3 13H2.7C2.1 13 1.5 12.5 1.5 11.8V4.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+        <span>Projects</span>
+      </div>
+      <div class="nav-item" data-view="inquiries">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 4L8 8.5L14 4" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="2.5" fill="currentColor" stroke="var(--paper)" stroke-width="1"/></svg></span>
+        <span>Customer Inquiries</span>
+        <span id="inquiryUnreadBadge" style="display:none;margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;">0</span>
+      </div>
+      <div class="nav-item" data-view="reports">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M2 14V2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="4" y="8" width="2.4" height="6" rx="0.6" stroke="currentColor" stroke-width="1.3"/><rect x="8" y="5" width="2.4" height="9" rx="0.6" stroke="currentColor" stroke-width="1.3"/><rect x="12" y="2.5" width="2.4" height="11.5" rx="0.6" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <span>Reports</span>
+      </div>
+
+      <div class="nav-section-label">Communication</div>
+      <div class="nav-item" data-view="communication">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M1.5 3.5C1.5 2.7 2.2 2 3 2H13C13.8 2 14.5 2.7 14.5 3.5V9.5C14.5 10.3 13.8 11 13 11H6.5L3.5 13.5V11H3C2.2 11 1.5 10.3 1.5 9.5V3.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+        <span>Chatroom</span>
+      </div>
+
+      <div class="nav-section-label">Config</div>
+      <div class="nav-item" data-view="payments">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="1.3" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6.5H14.5" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <span>Payments / Finance</span>
+      </div>
+      <div class="nav-item" data-view="settings">
+        <span class="nav-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5V3.2M8 12.8V14.5M14.5 8H12.8M3.2 8H1.5M12.6 3.4L11.4 4.6M4.6 11.4L3.4 12.6M12.6 12.6L11.4 11.4M4.6 4.6L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span>Settings</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">MVP shell — v0.2</div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <div class="topbar">
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11L14.5 14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span id="searchPlaceholder">Search orders, customers, SKUs…</span>
+      </div>
+      <div class="topbar-right">
+        <div class="date-pill">Last 7 days</div>
+        <div class="avatar">AD</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ---------- DASHBOARD ---------- -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-head">
+          <div>
+            <div class="page-title" id="dashTitle">CORIELUX — overview</div>
+            <div class="page-sub">Today, compared with yesterday</div>
+          </div>
+          <button class="btn-ghost">Export</button>
+        </div>
+
+        <div class="section-label" style="margin-top:0;">To process</div>
+        <div class="action-row" id="actionRow"></div>
+
+        <div class="section-label">Today's snapshot</div>
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="section-label">Shop performance</div>
+        <div class="perf-head">
+          <div class="tabs" id="perfTabs">
+            <div class="tab active" data-period="today">Today</div>
+            <div class="tab" data-period="week">This Week</div>
+            <div class="tab" data-period="month">This Month</div>
+            <div class="tab" data-period="custom">Custom date</div>
+          </div>
+          <input type="date" id="perfCustomDate" style="display:none;">
+        </div>
+        <div class="stat-grid" id="perfMetricGrid" style="margin-bottom:14px;"></div>
+        <div class="card perf-chart-card" style="margin-bottom:26px;">
+          <div class="perf-chart-title">Revenue trend</div>
+          <div id="perfChart"></div>
+        </div>
+        <div class="perf-custom-note" id="perfCustomNote" style="display:none;">Showing this month as a preview — wire a real date-range query here for exact custom-range numbers.</div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Recent activity</div>
+            <a href="#" class="date-pill" style="border:none;padding:0;">View all</a>
+          </div>
+          <table id="dashTable">
+            <thead>
+              <tr><th>Type</th><th>Description</th><th>Amount</th><th>Status</th><th>Time</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- ITEMS (products/videos/content) ---------- -->
+      <section class="view" id="view-items">
+        <div class="page-head">
+          <div>
+            <div class="page-title" id="itemsTitle">Products</div>
+            <div class="page-sub" id="itemsSub">Everything live in your catalogue</div>
+          </div>
+          <button class="btn" id="itemsAddBtn">+ Add product</button>
+        </div>
+        <div class="card">
+          <table id="itemsTable">
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- ORDERS / JOBS / SUBS ---------- -->
+      <section class="view" id="view-orders">
+        <div class="page-head">
+          <div>
+            <div class="page-title" id="ordersTitle">Orders</div>
+            <div class="page-sub">All records, most recent first</div>
+          </div>
+          <button class="btn-ghost">Export CSV</button>
+        </div>
+        <div class="tabs" id="ordersTabs"></div>
+        <div class="card">
+          <table id="ordersTable">
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- CUSTOMERS ---------- -->
+      <section class="view" id="view-customers">
+        <div class="page-head">
+          <div>
+            <div class="page-title" id="customersTitle">Customers</div>
+            <div class="page-sub">Everyone who has an account</div>
+          </div>
+          <button class="btn-ghost">Invite</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th id="customersColSpend">Lifetime spend</th><th>Status</th></tr></thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- PROJECTS (portfolio, all businesses) ---------- -->
+      <section class="view" id="view-projects">
+        <div class="page-head">
+          <div>
+            <div class="page-title">Projects</div>
+            <div class="page-sub">Every business, side by side — independent of the switcher above</div>
+          </div>
+        </div>
+        <div class="proj-grid" id="projGrid"></div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Portfolio total</div></div>
+          <table>
+            <thead><tr><th>Project</th><th>Revenue</th><th>Expenses</th><th>Orders</th><th>Profit</th></tr></thead>
+            <tbody id="projTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- CUSTOMER INQUIRIES ---------- -->
+      <section class="view" id="view-inquiries">
+        <div class="page-head">
+          <div>
+            <div class="page-title">Customer Inquiries</div>
+            <div class="page-sub">Messages received from the CorieLux Contact Us page</div>
+          </div>
+          <button class="btn-ghost" id="refreshInquiriesBtn" type="button">Refresh</button>
+        </div>
+
+        <div class="card">
+          <table id="inquiriesTable">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Received</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesBody">
+              <tr>
+                <td colspan="7" style="text-align:center;padding:28px;">
+                  Loading inquiries...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- REPORTS ---------- -->
+      <section class="view" id="view-reports">
+        <div class="page-head">
+          <div>
+            <div class="page-title">Reports</div>
+            <div class="page-sub">Generate a report for the active business</div>
+          </div>
+        </div>
+        <div class="report-grid" id="reportGrid"></div>
+      </section>
+
+      <!-- ---------- COMMUNICATION (internal only) ---------- -->
+      <section class="view" id="view-communication">
+        <div class="page-head">
+          <div>
+            <div class="page-title">Chatroom</div>
+            <div class="page-sub">Internal team communication</div>
+          </div>
+        </div>
+        <div class="chat-note">Internal use only — team members, never visible to customers or storefronts.</div>
+        <div class="chat-layout">
+          <div class="chat-channels" id="chatChannels"></div>
+          <div class="chat-main">
+            <div class="chat-header" id="chatHeaderLabel"># general</div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chatInput" placeholder="Message the team…">
+              <button class="btn" id="chatSendBtn">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- PAYMENTS / FINANCE ---------- -->
+      <section class="view" id="view-payments">
+        <div class="page-head">
+          <div>
+            <div class="page-title">Payments / Finance</div>
+            <div class="page-sub" id="financeSub">Payment methods are shared · numbers below are for the active business</div>
+          </div>
+        </div>
+
+        <div class="section-label">Finance summary</div>
+        <div class="stat-grid" id="financeGrid" style="grid-template-columns:repeat(4,1fr);"></div>
+
+        <div class="section-label">Payment methods</div>
+        <div class="card" style="margin-bottom:22px;">
+          <div class="toggle-row">
+            <div><div class="toggle-name">Stripe</div><div class="toggle-sub">Cards, wallets, subscriptions</div></div>
+            <div class="switch on"></div>
+          </div>
+          <div class="toggle-row">
+            <div><div class="toggle-name">PayPal</div><div class="toggle-sub">Checkout button + card fallback</div></div>
+            <div class="switch"></div>
+          </div>
+          <div class="toggle-row">
+            <div><div class="toggle-name">Bank transfer</div><div class="toggle-sub">Manual reconciliation</div></div>
+            <div class="switch"></div>
+          </div>
+          <div class="toggle-row">
+            <div><div class="toggle-name">Crypto</div><div class="toggle-sub">Requires a provider key</div></div>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="section-label">Financial transactions</div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Type</th><th>Description</th><th>Amount</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody id="financeTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- SETTINGS ---------- -->
+      <section class="view" id="view-settings">
+        <div class="page-head">
+          <div>
+            <div class="page-title">Settings</div>
+            <div class="page-sub">Store details for the active business</div>
+          </div>
+        </div>
+        <div class="settings-form">
+          <div class="field">
+            <label>Business name</label>
+            <input type="text" id="settingsBizName" value="Jewellery">
+          </div>
+          <div class="field">
+            <label>Storefront domain</label>
+            <input type="text" placeholder="yourstore.com">
+          </div>
+          <div class="field">
+            <label>Default currency</label>
+            <select><option>USD</option><option>EUR</option><option>GBP</option></select>
+          </div>
+          <div class="field">
+            <label>Timezone</label>
+            <select><option>UTC</option><option>Asia/Jakarta</option><option>America/New_York</option></select>
+          </div>
+          <div><button class="btn">Save changes</button></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ mock per-business config ============
+   Pluggable-module idea: swapping "biz" swaps labels,
+   columns, and mock rows without touching layout code.
+*/
+const BUSINESSES = {
+  jewellery: {
+    label: "Jewellery",
+    itemsNav: "Products", ordersNav: "Orders", customersNav: "Customers",
+    dashTitle: "Jewellery — overview",
+    itemsTitle: "Products", itemsSub: "Everything live in your catalogue",
+    itemsAddLabel: "+ Add product",
+    itemsCols: ["Product","SKU","Price","Stock","Status"],
+    itemsRows: [
+      ["CORIELUX Gold Necklace", "RX-DJ41-BLU", "$8,450.00", "3", "active"],
+      ["CORIELUX Silver Necklace", "AP-RO-CHR-26331", "$4,900.00", "1", "active"],
+      ["Limited Edition CORIELUX Pendant", "RX-YM42-BLK", "$14,200.00", "0", "out"],
+      ["CORIELUX Bracelet", "RX-DD-PAVE-TT", "$21,000.00", "2", "active"],
+    ],
+    ordersTitle: "Orders",
+    ordersTabs: ["All","Pending","Paid","Shipped","Completed","Cancelled"],
+    ordersCols: ["Order ID","Customer","Item","Amount","Status"],
+    ordersRows: [
+      ["#10432","Mei Lin","CORIELUX Gold Necklace","$8,450.00","paid"],
+      ["#10431","J. Alvarez","Limited Edition CORIELUX Pendant","$14,200.00","pending"],
+      ["#10430","R. Osei","CORIELUX Silver Necklace","$4,900.00","shipped"],
+      ["#10429","S. Novak","CORIELUX Bracelet","$21,000.00","cancelled"],
+    ],
+    customersColSpend: "Lifetime spend",
+    customersRows: [
+      ["Mei Lin","mei.lin@mail.com","Mar 2026","$8,450.00","active"],
+      ["J. Alvarez","j.alvarez@mail.com","Jan 2026","$14,200.00","active"],
+    ],
+    searchPh: "Search orders, customers, SKUs…",
+    stats: { revenue:8450, revenueY:0, expenses:1200, orders:1, ordersY:0, customers:128, pendingPayments:2, pendingExpenses:1, commissions:540 },
+    actionQueue: [
+      { label:"New Order", count:2, tone:"pending", jumpTab:"Pending" },
+      { label:"Shipped", count:1, tone:"shipped", jumpTab:"Shipped" },
+      { label:"Cancelled", count:1, tone:"cancelled", jumpTab:"Cancelled" },
+      { label:"Return", count:0, tone:"cancelled", jumpTab:"All" },
+    ],
+    performance: {
+      today: { revenue:8450, revenuePrev:0, orders:1, ordersPrev:0, newCustomers:1, aov:8450, trend:[0,0,0,1200,3400,6100,8450] },
+      week:  { revenue:46200, revenuePrev:38900, orders:6, ordersPrev:5, newCustomers:4, aov:7700, trend:[4200,7800,3100,8450,0,14200,8450] },
+      month: { revenue:182000, revenuePrev:164500, orders:23, ordersPrev:19, newCustomers:14, aov:7913, trend:[38000,44500,29500,69500] },
+    },
+    activity: [
+      {type:"Order", desc:"CORIELUX Gold Necklace — Mei Lin", amount:"$8,450.00", status:"paid", time:"2h ago"},
+      {type:"Expense", desc:"Insurance premium", amount:"-$1,200.00", status:"pending", time:"5h ago"},
+      {type:"Commission", desc:"Referral payout — J. Alvarez", amount:"-$540.00", status:"paid", time:"1d ago"},
+      {type:"Order", desc:"Limited Edt. CORIELUX Pendant — J. Alvarez", amount:"$14,200.00", status:"pending", time:"1d ago"},
+    ],
+  },
+  video: {
+    label: "AI Video",
+    itemsNav: "Videos", ordersNav: "Jobs", customersNav: "Customers",
+    dashTitle: "AI Video — overview",
+    itemsTitle: "Videos", itemsSub: "Generated outputs and templates",
+    itemsAddLabel: "+ New template",
+    itemsCols: ["Title","Duration","Model","Renders","Status"],
+    itemsRows: [
+      ["Product launch — 9:16", "0:18", "Motion v2", "142", "active"],
+      ["UGC ad template", "0:30", "Motion v2", "88", "active"],
+      ["Explainer — talking avatar", "1:10", "Avatar v1", "31", "draft"],
+      ["Music visualizer loop", "0:45", "Motion v2", "12", "active"],
+    ],
+    ordersTitle: "Render jobs",
+    ordersTabs: ["All","Queued","Rendering","Done","Failed"],
+    ordersCols: ["Job ID","Customer","Preset","Credits","Status"],
+    ordersRows: [
+      ["#J-9021","StudioNine","UGC ad template","12","paid"],
+      ["#J-9020","LoopHouse","Music visualizer","4","pending"],
+      ["#J-9019","Kaia Media","Explainer avatar","20","shipped"],
+      ["#J-9018","RetryCo","Product launch","8","cancelled"],
+    ],
+    customersColSpend: "Credits used",
+    customersRows: [
+      ["StudioNine","hello@studionine.io","Feb 2026","312 credits","active"],
+      ["LoopHouse","team@loophouse.co","Apr 2026","96 credits","active"],
+    ],
+    searchPh: "Search jobs, accounts, templates…",
+    stats: { revenue:640, revenueY:590, expenses:210, orders:4, ordersY:3, customers:56, pendingPayments:1, pendingExpenses:0, commissions:0 },
+    actionQueue: [
+      { label:"New Job", count:3, tone:"pending", jumpTab:"Queued" },
+      { label:"Rendering", count:2, tone:"shipped", jumpTab:"Rendering" },
+      { label:"Failed", count:1, tone:"cancelled", jumpTab:"Failed" },
+      { label:"Refund", count:0, tone:"cancelled", jumpTab:"All" },
+    ],
+    performance: {
+      today: { revenue:640, revenuePrev:590, orders:4, ordersPrev:3, newCustomers:2, aov:160, trend:[0,80,220,340,480,560,640] },
+      week:  { revenue:3900, revenuePrev:3400, orders:26, ordersPrev:21, newCustomers:9, aov:150, trend:[420,610,380,720,540,690,540] },
+      month: { revenue:15200, revenuePrev:13100, orders:104, ordersPrev:88, newCustomers:31, aov:146, trend:[3200,3600,4100,4300] },
+    },
+    activity: [
+      {type:"Job", desc:"UGC ad template — StudioNine", amount:"$120.00", status:"paid", time:"1h ago"},
+      {type:"Expense", desc:"GPU compute — render queue", amount:"-$210.00", status:"paid", time:"6h ago"},
+      {type:"Job", desc:"Music visualizer — LoopHouse", amount:"$40.00", status:"pending", time:"9h ago"},
+      {type:"Job", desc:"Explainer avatar — Kaia Media", amount:"$200.00", status:"shipped", time:"1d ago"},
+    ],
+  },
+  content: {
+    label: "Content Platform",
+    itemsNav: "Content", ordersNav: "Subscriptions", customersNav: "Members",
+    dashTitle: "Content Platform — overview",
+    itemsTitle: "Content", itemsSub: "Posts and paid tiers across creators",
+    itemsAddLabel: "+ Add tier",
+    itemsCols: ["Creator","Tier","Price / mo","Subscribers","Status"],
+    itemsRows: [
+      ["@arialuxe", "VIP", "$25.00", "412", "active"],
+      ["@arialuxe", "Standard", "$9.00", "1,204", "active"],
+      ["@nova.k", "All Access", "$18.00", "603", "active"],
+      ["@nova.k", "Free preview", "$0.00", "3,880", "active"],
+    ],
+    ordersTitle: "Subscriptions",
+    ordersTabs: ["All","Active","Pending","Cancelled"],
+    ordersCols: ["Sub ID","Member","Tier","Amount","Status"],
+    ordersRows: [
+      ["#S-5510","user_2291","VIP — @arialuxe","$25.00","paid"],
+      ["#S-5509","user_1187","All Access — @nova.k","$18.00","pending"],
+      ["#S-5508","user_9042","Standard — @arialuxe","$9.00","paid"],
+      ["#S-5507","user_0311","VIP — @arialuxe","$25.00","cancelled"],
+    ],
+    customersColSpend: "Lifetime spend",
+    customersRows: [
+      ["user_2291","—","May 2026","$140.00","active"],
+      ["user_1187","—","Jun 2026","$18.00","active"],
+    ],
+    searchPh: "Search members, creators, tiers…",
+    stats: { revenue:1920, revenueY:1740, expenses:180, orders:3, ordersY:5, customers:812, pendingPayments:1, pendingExpenses:2, commissions:310 },
+    actionQueue: [
+      { label:"New Sub", count:4, tone:"pending", jumpTab:"Pending" },
+      { label:"Active", count:1204, tone:"paid", jumpTab:"Active" },
+      { label:"Cancelled", count:2, tone:"cancelled", jumpTab:"Cancelled" },
+      { label:"Refund", count:1, tone:"cancelled", jumpTab:"All" },
+    ],
+    performance: {
+      today: { revenue:1920, revenuePrev:1740, orders:3, ordersPrev:5, newCustomers:5, aov:640, trend:[0,300,600,900,1300,1600,1920] },
+      week:  { revenue:11800, revenuePrev:10200, orders:22, ordersPrev:24, newCustomers:28, aov:536, trend:[1400,1800,1500,2100,1600,1900,1500] },
+      month: { revenue:48600, revenuePrev:41800, orders:96, ordersPrev:79, newCustomers:112, aov:506, trend:[10500,11800,12600,13700] },
+    },
+    activity: [
+      {type:"Subscription", desc:"VIP — @arialuxe (user_2291)", amount:"$25.00", status:"paid", time:"40m ago"},
+      {type:"Commission", desc:"Creator payout — @nova.k", amount:"-$310.00", status:"pending", time:"3h ago"},
+      {type:"Expense", desc:"Content moderation tooling", amount:"-$180.00", status:"pending", time:"7h ago"},
+      {type:"Subscription", desc:"All Access — @nova.k (user_1187)", amount:"$18.00", status:"pending", time:"10h ago"},
+    ],
+  }
+};
+
+/* Portfolio data is independent of the business switcher —
+   it's the cross-business "Projects" rollup. */
+const PORTFOLIO = [
+  { name:"CORIELUX", revenue:8450, expenses:1200, orders:1 },
+  { name:"Movie Maker", revenue:640, expenses:210, orders:4 },
+  { name:"Onlyfans 2.0", revenue:1920, expenses:180, orders:3 },
+];
+
+const REPORTS = [
+  { name:"Sales Report", desc:"Revenue by product, channel, and time period." },
+  { name:"Expense Report", desc:"All outgoing costs, categorised and dated." },
+  { name:"Profit Report", desc:"Revenue minus expenses and commissions, over time." },
+  { name:"Commission Report", desc:"Payouts owed and paid to referrers, creators, and affiliates." },
+  { name:"Project Report", desc:"Side-by-side performance across every business." },
+];
+
+const CHANNELS = {
+  general: { label:"general", messages:[
+    {name:"Alex", time:"9:02 AM", text:"Tes"},
+    {name:"You", time:"9:05 AM", text:"TEST"},
+  ]},
+  jewellery: { label:"corielux", messages:[
+    {name:"Alex", time:"8:40 AM", text:"Test"},
+  ]},
+  "ai-video": { label:"movie-maker", messages:[
+    {name:"You", time:"Yesterday", text:"Test!"},
+  ]},
+  content: { label:"onlyfans-2.0", messages:[
+    {name:"Alex", time:"Yesterday", text:"Test"},
+  ]},
+  content: { label:"internal-confidential", messages:[
+    {name:"You", time:"8:39 AM", text:"Test"},
+  ]},
+  finance: { label:"finance", messages:[
+    {name:"You", time:"Mon", text:"Test"},
+  ]},
+};
+
+let activeBiz = "jewellery";
+let activeOrderTab = "All";
+let activeChannel = "general";
+let activePerfPeriod = "today";
+
+function fmt(n){
+  const neg = n < 0;
+  const v = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  return (neg ? "-$" : "$") + v;
+}
+function pctDelta(today, yesterday){
+  if (yesterday === 0) return today === 0 ? "0%" : "+∞%";
+  const p = Math.round(((today - yesterday) / yesterday) * 100);
+  return (p >= 0 ? "+" : "") + p + "%";
+}
+
+function badge(status){
+  const map = {
+    paid:["paid","Paid"], pending:["pending","Pending"],
+    shipped:["shipped","Shipped"], cancelled:["cancelled","Cancelled"],
+    active:["paid","Active"], out:["cancelled","Out of stock"], inactive:["pending","Inactive"],
+    draft:["pending","Draft"]
+  };
+  const [cls,label] = map[status] || ["pending",status];
+  return `<span class="badge ${cls}"><span class="badge-dot"></span>${label}</span>`;
+}
+
+function activityRows(cfg){
+  return cfg.activity.map(a => `
+    <tr>
+      <td class="cell-primary">${a.type}</td>
+      <td>${a.desc}</td>
+      <td class="mono">${a.amount}</td>
+      <td>${badge(a.status)}</td>
+      <td class="mono">${a.time}</td>
+    </tr>`).join('');
+}
+
+function renderActionQueue(cfg){
+  document.getElementById('actionRow').innerHTML = cfg.actionQueue.map(a => `
+    <div class="action-card tone-${a.tone}" data-jump="${a.jumpTab}">
+      <div class="action-count">${a.count}</div>
+      <div class="action-label">${a.label}</div>
+      <div class="action-hint">Review →</div>
+    </div>`).join('');
+  document.querySelectorAll('#actionRow .action-card').forEach(el => {
+    el.addEventListener('click', () => goToOrders(el.dataset.jump));
+  });
+}
+
+function goToOrders(tab){
+  activeOrderTab = tab;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector('.nav-item[data-view="orders"]').classList.add('active');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-orders').classList.add('active');
+  renderOrders(BUSINESSES[activeBiz]);
+}
+
+function svgLineChart(data){
+  const width = 640, height = 140, pad = 6;
+  const max = Math.max(...data, 1);
+  const min = Math.min(...data, 0);
+  const range = (max - min) || 1;
+  const stepX = data.length > 1 ? (width - pad*2) / (data.length - 1) : 0;
+  const points = data.map((d,i) => {
+    const x = pad + i * stepX;
+    const y = pad + (height - pad*2) - ((d - min) / range) * (height - pad*2);
+    return [x, y];
+  });
+  const line = points.map((p,i) => (i===0?'M':'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L ${points[points.length-1][0].toFixed(1)},${height} L ${points[0][0].toFixed(1)},${height} Z`;
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" style="width:100%;height:140px;display:block;">
+    <defs><linearGradient id="perfGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F6B5C" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F6B5C" stop-opacity="0"/>
+    </linearGradient></defs>
+    <path d="${area}" fill="url(#perfGrad)" stroke="none"/>
+    <path d="${line}" fill="none" stroke="#0F6B5C" stroke-width="2"/>
+    ${points.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#0F6B5C"/>`).join('')}
+  </svg>`;
+}
+
+function renderPerformance(cfg){
+  document.querySelectorAll('#perfTabs .tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.period === activePerfPeriod));
+  const isCustom = activePerfPeriod === 'custom';
+  document.getElementById('perfCustomDate').style.display = isCustom ? 'inline-block' : 'none';
+  document.getElementById('perfCustomNote').style.display = isCustom ? 'block' : 'none';
+
+  const perf = cfg.performance[isCustom ? 'month' : activePerfPeriod];
+  const metrics = [
+    ["Revenue", fmt(perf.revenue), pctDelta(perf.revenue, perf.revenuePrev) + " vs previous period"],
+    ["Orders", perf.orders, pctDelta(perf.orders, perf.ordersPrev) + " vs previous period"],
+    ["New customers", perf.newCustomers, "in this period"],
+    ["Avg. order value", fmt(perf.aov), "per order"],
+  ];
+  document.getElementById('perfMetricGrid').innerHTML = metrics.map(m => `
+    <div class="stat-card">
+      <div class="stat-label">${m[0]}</div>
+      <div class="stat-value">${m[1]}</div>
+      <div class="stat-delta">${m[2]}</div>
+    </div>`).join('');
+
+  document.getElementById('perfChart').innerHTML = svgLineChart(perf.trend);
+}
+
+function renderDashboard(cfg){
+  document.getElementById('dashTitle').textContent = cfg.dashTitle;
+  const s = cfg.stats;
+  const netProfit = s.revenue - s.expenses;
+  const cards = [
+    ["Revenue today", fmt(s.revenue), `vs ${fmt(s.revenueY)} yesterday`],
+    ["Expenses today", fmt(s.expenses), "logged today"],
+    ["Net profit today", fmt(netProfit), pctDelta(netProfit, s.revenueY - s.expenses)],
+    ["Orders today", s.orders, `vs ${s.ordersY} yesterday`],
+    ["Customers", s.customers, "total on file"],
+    ["Pending payments", s.pendingPayments, "awaiting settlement"],
+    ["Pending expenses", s.pendingExpenses, "awaiting approval"],
+    ["Commissions today", fmt(s.commissions), "owed or paid"],
+  ];
+  document.getElementById('statGrid').innerHTML = cards.map(c => `
+    <div class="stat-card">
+      <div class="stat-label">${c[0]}</div>
+      <div class="stat-value">${c[1]}</div>
+      <div class="stat-delta">${c[2]}</div>
+    </div>`).join('');
+
+  document.querySelector('#dashTable tbody').innerHTML = activityRows(cfg);
+}
+
+async function renderItems(cfg){
+  document.getElementById('itemsTitle').textContent = cfg.itemsTitle;
+  document.getElementById('itemsSub').textContent = cfg.itemsSub;
+  document.getElementById('itemsAddBtn').textContent = cfg.itemsAddLabel;
+
+  const tableHead = document.querySelector('#itemsTable thead tr');
+  const tableBody = document.querySelector('#itemsTable tbody');
+
+  const columns = [...cfg.itemsCols, 'Action'];
+
+  tableHead.innerHTML = columns
+    .map(c => `<th>${c}</th>`)
+    .join('');
+
+  tableBody.innerHTML = `
+    <tr>
+      <td colspan="${columns.length}" style="text-align:center;padding:28px;">
+        Loading products...
+      </td>
+    </tr>
+  `;
+
+  try {
+    const response = await fetch('/admin-console/api/products/', {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.message || 'Unable to load products.');
+    }
+
+    const products = data.products || [];
+
+    if (!products.length) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="${columns.length}" style="text-align:center;padding:28px;">
+            No products found.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    const escapeHtml = (value) => {
+      const div = document.createElement('div');
+      div.textContent = value ?? '';
+      return div.innerHTML;
+    };
+
+    tableBody.innerHTML = products.map(product => {
+      const status = product.is_active ? (Number(product.stock) > 0 ? 'active' : 'out') : 'inactive';
+
+      const price = Number(product.price || 0).toLocaleString(
+        'en-US',
+        {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }
+      );
+
+      return `
+        <tr data-product-id="${product.id}">
+          <td class="cell-primary">
+            ${escapeHtml(product.name)}
+          </td>
+
+          <td class="mono">
+            ${escapeHtml(product.sku || '?')}
+          </td>
+
+          <td class="mono">
+            $${price}
+          </td>
+
+          <td class="mono">
+            ${escapeHtml(String(product.stock))}
+          </td>
+
+          <td>
+            ${badge(status)}
+          </td>
+
+          <td>
+            <button
+              type="button"
+              class="btn product-edit-btn"
+              onclick="editProduct(${product.id})"
+            >
+              Edit
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+  } catch (error) {
+    console.error('Product API error:', error);
+
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="${columns.length}" style="text-align:center;padding:28px;">
+          Unable to load products.
+        </td>
+      </tr>
+    `;
+  }
+}
+function renderOrders(cfg){
+  document.getElementById('ordersTitle').textContent = cfg.ordersTitle;
+  document.querySelector('#ordersTable thead tr').innerHTML = cfg.ordersCols.map(c => `<th>${c}</th>`).join('');
+
+  const tabsEl = document.getElementById('ordersTabs');
+  tabsEl.innerHTML = cfg.ordersTabs.map(t =>
+    `<div class="tab ${t===activeOrderTab?'active':''}" data-tab="${t}">${t}</div>`
+  ).join('');
+  tabsEl.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => { activeOrderTab = t.dataset.tab; renderOrders(cfg); });
+  });
+
+  const statusFilterMap = {
+    Pending:"pending", Paid:"paid", Shipped:"shipped", Completed:"paid",
+    Cancelled:"cancelled", Queued:"pending", Rendering:"shipped",
+    Done:"paid", Failed:"cancelled", Active:"paid"
+  };
+  const wanted = statusFilterMap[activeOrderTab];
+  const rows = activeOrderTab === "All" ? cfg.ordersRows : cfg.ordersRows.filter(r => r[4] === wanted);
+
+  document.querySelector('#ordersTable tbody').innerHTML = rows.length ? rows.map(r => `
+    <tr>
+      <td class="mono">${r[0]}</td>
+      <td class="cell-primary">${r[1]}</td>
+      <td>${r[2]}</td>
+      <td class="mono">${r[3]}</td>
+      <td>${badge(r[4])}</td>
+    </tr>`).join('') : `<tr><td colspan="5"><div class="empty"><div class="empty-title">Nothing here yet</div>No records match this filter.</div></td></tr>`;
+}
+
+async function renderInquiries(){
+  const tableBody = document.getElementById('inquiriesBody');
+  const unreadBadge = document.getElementById('inquiryUnreadBadge');
+
+  if(!tableBody){
+    return;
+  }
+
+  tableBody.innerHTML = `
+    <tr>
+      <td colspan="7" style="text-align:center;padding:28px;">
+        Loading inquiries...
+      </td>
+    </tr>
+  `;
+
+  try {
+    const response = await fetch(
+      '/admin-console/api/inquiries/',
+      {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: {
+          'Accept': 'application/json'
+        }
+      }
+    );
+
+    if(!response.ok){
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if(!data.success){
+      throw new Error(
+        data.message || 'Unable to load inquiries.'
+      );
+    }
+
+    const inquiries = data.inquiries || [];
+
+    if(unreadBadge){
+      const unreadCount = Number(data.unread_count || 0);
+
+      unreadBadge.textContent = unreadCount;
+
+      unreadBadge.style.display =
+        unreadCount > 0 ? 'inline-flex' : 'none';
+    }
+
+    if(!inquiries.length){
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="7">
+            <div class="empty">
+              <div class="empty-title">No customer inquiries</div>
+              Messages submitted through Contact Us will appear here.
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    const escapeHtml = (value) => {
+      const div = document.createElement('div');
+      div.textContent = value ?? '';
+      return div.innerHTML;
+    };
+
+    const formatDate = (value) => {
+      if(!value){
+        return '?';
+      }
+
+      const date = new Date(value);
+
+      if(Number.isNaN(date.getTime())){
+        return value;
+      }
+
+      return date.toLocaleString(
+        'en-US',
+        {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        }
+      );
+    };
+
+    tableBody.innerHTML = inquiries.map(inquiry => {
+      const status = inquiry.is_read
+        ? badge('active')
+        : `<span class="badge pending"><span class="badge-dot"></span>Unread</span>`;
+
+      const message = escapeHtml(inquiry.message || '');
+
+      return `
+        <tr data-inquiry-id="${inquiry.id}">
+          <td class="cell-primary">
+            ${escapeHtml(inquiry.name)}
+          </td>
+
+          <td class="mono">
+            ${escapeHtml(inquiry.email)}
+          </td>
+
+          <td>
+            ${escapeHtml(inquiry.subject)}
+          </td>
+
+          <td style="max-width:360px;white-space:normal;line-height:1.5;">
+            ${message}
+          </td>
+
+          <td class="mono">
+            ${formatDate(inquiry.created_at)}
+          </td>
+
+          <td>
+            ${status}
+          </td>
+
+          <td>
+            ${
+              inquiry.is_read
+                ? '<span style="font-size:12px;color:#777;">Read</span>'
+                : `
+                  <button
+                    type="button"
+                    class="btn inquiry-read-btn"
+                    data-inquiry-id="${inquiry.id}"
+                  >
+                    Mark as read
+                  </button>
+                `
+            }
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    tableBody.querySelectorAll('.inquiry-read-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const inquiryId = button.dataset.inquiryId;
+
+        button.disabled = true;
+        button.textContent = 'Saving...';
+
+        try {
+          const response = await fetch(
+            `/admin-console/api/inquiries/${inquiryId}/read/`,
+            {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Accept': 'application/json'
+              }
+            }
+          );
+
+          const data = await response.json();
+
+          if(!response.ok || !data.success){
+            throw new Error(
+              data.message || 'Unable to mark inquiry as read.'
+            );
+          }
+
+          await renderInquiries();
+
+        } catch(error) {
+          console.error(
+            'Mark inquiry read error:',
+            error
+          );
+
+          alert(
+            error.message ||
+            'Unable to mark inquiry as read.'
+          );
+
+          button.disabled = false;
+          button.textContent = 'Mark as read';
+        }
+      });
+    });
+
+  } catch(error) {
+    console.error(
+      'Inquiry API error:',
+      error
+    );
+
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align:center;padding:28px;">
+          Unable to load customer inquiries.
+        </td>
+      </tr>
+    `;
+  }
+}
+
+function getCookie(name){
+  const cookies = document.cookie
+    ? document.cookie.split(';')
+    : [];
+
+  for(let cookie of cookies){
+    cookie = cookie.trim();
+
+    if(cookie.startsWith(name + '=')){
+      return decodeURIComponent(
+        cookie.substring(name.length + 1)
+      );
+    }
+  }
+
+  return null;
+}
+
+function renderCustomers(cfg){
+  document.getElementById('customersColSpend').textContent = cfg.customersColSpend;
+  document.querySelector('#view-customers .page-title').textContent = cfg.customersNav;
+  document.getElementById('customersBody').innerHTML = cfg.customersRows.map(r => `
+    <tr>
+      <td class="cell-primary">${r[0]}</td>
+      <td class="mono">${r[1]}</td>
+      <td>${r[2]}</td>
+      <td class="mono">${r[3]}</td>
+      <td>${badge(r[4])}</td>
+    </tr>`).join('');
+}
+
+function renderFinance(cfg){
+  const s = cfg.stats;
+  const pl = s.revenue - s.expenses - s.commissions;
+  document.getElementById('financeSub').textContent =
+    `Payment methods are shared · numbers below are for ${cfg.label}`;
+  const cards = [
+    ["Revenue", fmt(s.revenue)],
+    ["Expenses", fmt(-s.expenses)],
+    ["Commissions", fmt(-s.commissions)],
+    ["Profit & loss", fmt(pl)],
+  ];
+  document.getElementById('financeGrid').innerHTML = cards.map(c => `
+    <div class="stat-card">
+      <div class="stat-label">${c[0]}</div>
+      <div class="stat-value">${c[1]}</div>
+    </div>`).join('');
+  document.getElementById('financeTableBody').innerHTML = activityRows(cfg);
+}
+
+/* ---- Projects: static, independent of business switcher ---- */
+function renderProjects(){
+  document.getElementById('projGrid').innerHTML = PORTFOLIO.map(p => {
+    const profit = p.revenue - p.expenses;
+    return `
+    <div class="proj-card">
+      <div class="proj-name"><span class="biz-dot" style="background:var(--accent);"></span>${p.name}</div>
+      <div class="proj-metric"><span>Revenue</span><span class="v">${fmt(p.revenue)}</span></div>
+      <div class="proj-metric"><span>Expenses</span><span class="v neg">${fmt(-p.expenses)}</span></div>
+      <div class="proj-metric"><span>Orders</span><span class="v">${p.orders}</span></div>
+      <div class="proj-metric"><span>Profit</span><span class="v">${fmt(profit)}</span></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('projTableBody').innerHTML = PORTFOLIO.map(p => {
+    const profit = p.revenue - p.expenses;
+    return `
+    <tr>
+      <td class="cell-primary">${p.name}</td>
+      <td class="mono">${fmt(p.revenue)}</td>
+      <td class="mono">${fmt(-p.expenses)}</td>
+      <td class="mono">${p.orders}</td>
+      <td class="mono">${fmt(profit)}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ---- Reports: static list, scoped label updates with active business ---- */
+function renderReports(cfg){
+  document.getElementById('reportGrid').innerHTML = REPORTS.map(r => `
+    <div class="report-card">
+      <div class="report-name">${r.name}</div>
+      <div class="report-desc">${r.desc}</div>
+      <button class="btn-ghost">Generate for ${cfg.label}</button>
+    </div>`).join('');
+}
+
+/* ---- Chatroom: internal only, independent of business switcher ---- */
+function renderChatChannels(){
+  document.getElementById('chatChannels').innerHTML = Object.keys(CHANNELS).map(key => `
+    <div class="channel-item ${key===activeChannel?'active':''}" data-ch="${key}">
+      <span class="channel-hash">#</span>${CHANNELS[key].label}
+    </div>`).join('');
+  document.querySelectorAll('.channel-item').forEach(el => {
+    el.addEventListener('click', () => { activeChannel = el.dataset.ch; renderChatChannels(); renderChatMessages(); });
+  });
+}
+function renderChatMessages(){
+  const ch = CHANNELS[activeChannel];
+  document.getElementById('chatHeaderLabel').textContent = "# " + ch.label;
+  document.getElementById('chatMessages').innerHTML = ch.messages.map(m => `
+    <div class="msg">
+      <div class="msg-avatar">${m.name.slice(0,2).toUpperCase()}</div>
+      <div class="msg-body">
+        <span class="msg-name">${m.name}</span><span class="msg-time">${m.time}</span>
+        <div class="msg-text">${m.text}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('chatMessages').scrollTop = 999999;
+}
+function sendChatMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  CHANNELS[activeChannel].messages.push({ name:"You", time:"Just now", text });
+  input.value = '';
+  renderChatMessages();
+}
+
+function applyBusiness(biz){
+  activeBiz = biz;
+  activeOrderTab = "All";
+  const cfg = BUSINESSES[biz];
+
+  document.querySelectorAll('.biz-item').forEach(el => el.classList.toggle('active', el.dataset.biz === biz));
+
+  document.getElementById('navItemsLabel').textContent = cfg.itemsNav;
+  document.getElementById('navOrdersLabel').textContent = cfg.ordersNav;
+  document.getElementById('navCustomersLabel').textContent = cfg.customersNav;
+  document.getElementById('searchPlaceholder').textContent = cfg.searchPh;
+  document.getElementById('settingsBizName').value = cfg.label;
+
+  renderDashboard(cfg);
+  renderItems(cfg);
+  renderOrders(cfg);
+  renderCustomers(cfg);
+  renderFinance(cfg);
+  renderReports(cfg);
+  renderActionQueue(cfg);
+  renderPerformance(cfg);
+}
+
+document.querySelectorAll('.biz-item').forEach(el => {
+  el.addEventListener('click', () => applyBusiness(el.dataset.biz));
+});
+
+document.querySelectorAll('.nav-item').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+
+    const targetView = document.getElementById(
+      'view-' + el.dataset.view
+    );
+
+    if(targetView){
+      targetView.classList.add('active');
+    }
+
+    if(el.dataset.view === 'inquiries'){
+      renderInquiries();
+    }
+  });
+});
+
+document.querySelectorAll('.switch').forEach(el => {
+  el.addEventListener('click', () => el.classList.toggle('on'));
+});
+
+document.querySelectorAll('#perfTabs .tab').forEach(t => {
+  t.addEventListener('click', () => {
+    activePerfPeriod = t.dataset.period;
+    renderPerformance(BUSINESSES[activeBiz]);
+  });
+});
+document.getElementById('perfCustomDate').addEventListener('change', () => {
+  renderPerformance(BUSINESSES[activeBiz]);
+});
+
+document.getElementById('chatSendBtn').addEventListener('click', sendChatMessage);
+document.getElementById('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChatMessage(); });
+
+renderProjects();
+renderChatChannels();
+renderChatMessages();
+applyBusiness('jewellery');
+renderInquiries();
+
+const refreshInquiriesBtn =
+  document.getElementById('refreshInquiriesBtn');
+
+if(refreshInquiriesBtn){
+  refreshInquiriesBtn.addEventListener(
+    'click',
+    renderInquiries
+  );
+}
+
+// CORIELUX PRODUCT EDIT FUNCTION START
+
+async function editProduct(productId) {
+  try {
+    const response = await fetch(
+      '/admin-console/api/products/',
+      {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: {
+          'Accept': 'application/json'
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(
+        data.message || 'Unable to load products.'
+      );
+    }
+
+    const product = (data.products || []).find(
+      item => Number(item.id) === Number(productId)
+    );
+
+    if (!product) {
+      throw new Error('Product not found.');
+    }
+
+    document.getElementById('productId').value = product.id;
+    document.getElementById('productName').value = product.name || '';
+    document.getElementById('productSku').value = product.sku || '';
+    document.getElementById('productCategory').value =
+      product.category || 'OTHER';
+    document.getElementById('productPrice').value =
+      product.price || '';
+    document.getElementById('productStock').value =
+      product.stock ?? 0;
+    document.getElementById('productDescription').value =
+      product.description || '';
+    document.getElementById('productActive').checked =
+      Boolean(product.is_active);
+
+    document.getElementById('productModalTitle').textContent =
+      'Edit product';
+
+    document.getElementById('productSaveBtn').textContent =
+      'Update product';
+
+    const message =
+      document.getElementById('productFormMessage');
+
+    message.style.display = 'none';
+    message.textContent = '';
+
+    const modal =
+      document.getElementById('productModal');
+
+    modal.style.display = 'flex';
+
+  } catch (error) {
+    console.error('Edit product error:', error);
+
+    alert(
+      error.message || 'Unable to load product.'
+    );
+  }
+}
+
+// CORIELUX PRODUCT EDIT FUNCTION END
+
+</script>
+
+<!-- CORIELUX PRODUCT FORM START -->
+<div id="productModal" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.45);
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+">
+  <div style="
+    width:min(620px,100%);
+    max-height:90vh;
+    overflow:auto;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 24px 70px rgba(0,0,0,.25);
+    padding:28px;
+  ">
+    <div style="
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:22px;
+    ">
+      <div>
+        <div style="font-size:22px;font-weight:700;" id="productModalTitle">
+          Add product
+        </div>
+        <div style="margin-top:5px;color:#666;font-size:14px;">
+          Add a product to the CorieLux catalogue.
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="productModalClose"
+        style="
+          border:0;
+          background:transparent;
+          font-size:26px;
+          cursor:pointer;
+          line-height:1;
+        "
+        aria-label="Close"
+      >&times;</button>
+    </div>
+
+    <form id="productForm" enctype="multipart/form-data">
+
+      <input type="hidden" id="productId" name="id" value="">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+        <div style="grid-column:1 / -1;">
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            Product name *
+          </label>
+          <input
+            type="text"
+            id="productName"
+            name="name"
+            required
+            placeholder="e.g. CorieLux Gold Necklace"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:11px 12px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              font:inherit;
+            "
+          >
+        </div>
+
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            SKU
+          </label>
+          <input
+            type="text"
+            id="productSku"
+            name="sku"
+            placeholder="e.g. CL-GN-001"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:11px 12px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              font:inherit;
+            "
+          >
+        </div>
+
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            Category *
+          </label>
+          <select
+            id="productCategory"
+            name="category"
+            required
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:11px 12px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              background:#fff;
+              font:inherit;
+            "
+          >
+            <option value="NECKLACE">Necklace</option>
+            <option value="EARRINGS">Earrings</option>
+            <option value="BRACELET">Bracelet</option>
+            <option value="RING">Ring</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            Price (USD) *
+          </label>
+          <input
+            type="number"
+            id="productPrice"
+            name="price"
+            required
+            min="0"
+            step="0.01"
+            placeholder="100.00"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:11px 12px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              font:inherit;
+            "
+          >
+        </div>
+
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            Stock *
+          </label>
+          <input
+            type="number"
+            id="productStock"
+            name="stock"
+            required
+            min="0"
+            step="1"
+            placeholder="10"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:11px 12px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              font:inherit;
+            "
+          >
+        </div>
+
+        <div style="grid-column:1 / -1;">
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            Description
+          </label>
+          <textarea
+            id="productDescription"
+            name="description"
+            rows="5"
+            placeholder="Describe the product..."
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:11px 12px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              font:inherit;
+              resize:vertical;
+            "
+          ></textarea>
+        </div>
+
+        <div style="grid-column:1 / -1;">
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:7px;">
+            Product image
+          </label>
+          <input
+            type="file"
+            id="productImage"
+            name="image"
+            accept="image/*"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:9px;
+              border:1px solid #ddd;
+              border-radius:8px;
+              font:inherit;
+            "
+          >
+          <div style="margin-top:6px;font-size:12px;color:#777;">
+            JPG, PNG, WEBP and other supported image formats.
+          </div>
+        </div>
+
+        <div style="grid-column:1 / -1;">
+          <label style="
+            display:flex;
+            align-items:center;
+            gap:9px;
+            cursor:pointer;
+            font-size:14px;
+          ">
+            <input
+              type="checkbox"
+              id="productActive"
+              name="is_active"
+              checked
+            >
+            Product is active
+          </label>
+        </div>
+
+      </div>
+
+      <div
+        id="productFormMessage"
+        style="
+          display:none;
+          margin-top:18px;
+          padding:11px 13px;
+          border-radius:8px;
+          font-size:14px;
+        "
+      ></div>
+
+      <div style="
+        display:flex;
+        justify-content:flex-end;
+        gap:10px;
+        margin-top:24px;
+      ">
+        <button
+          type="button"
+          id="productCancelBtn"
+          style="
+            padding:11px 18px;
+            border:1px solid #ddd;
+            background:#fff;
+            border-radius:8px;
+            cursor:pointer;
+            font:inherit;
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          id="productSaveBtn"
+          class="btn"
+        >
+          Save product
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+<!-- CORIELUX PRODUCT FORM END -->
+
+<script>
+
+// CORIELUX PRODUCT FORM SCRIPT START
+
+function getCsrfToken() {
+  const cookie = document.cookie
+    .split('; ')
+    .find(row => row.startsWith('csrftoken='));
+
+  if (cookie) {
+    return decodeURIComponent(cookie.split('=')[1]);
+  }
+
+  const meta = document.querySelector('meta[name="csrf-token"]');
+
+  if (meta) {
+    return meta.getAttribute('content');
+  }
+
+  return '';
+}
+
+
+function showProductForm() {
+  const modal = document.getElementById('productModal');
+  const form = document.getElementById('productForm');
+
+  form.reset();
+
+  document.getElementById('productId').value = '';
+  document.getElementById('productActive').checked = true;
+  document.getElementById('productModalTitle').textContent = 'Add product';
+  document.getElementById('productSaveBtn').textContent = 'Save product';
+
+  const message = document.getElementById('productFormMessage');
+  message.style.display = 'none';
+  message.textContent = '';
+
+  modal.style.display = 'flex';
+}
+
+
+function hideProductForm() {
+  document.getElementById('productModal').style.display = 'none';
+}
+
+
+function showProductFormMessage(message, success) {
+  const box = document.getElementById('productFormMessage');
+
+  box.textContent = message;
+  box.style.display = 'block';
+
+  if (success) {
+    box.style.background = '#eaf7f1';
+    box.style.color = '#176b4d';
+  } else {
+    box.style.background = '#fff0f0';
+    box.style.color = '#a22';
+  }
+}
+
+
+async function saveProduct(event) {
+  event.preventDefault();
+
+  const form = document.getElementById('productForm');
+  const saveButton = document.getElementById('productSaveBtn');
+
+  const formData = new FormData(form);
+
+  formData.set(
+    'is_active',
+    document.getElementById('productActive').checked
+      ? 'true'
+      : 'false'
+  );
+
+  saveButton.disabled = true;
+  saveButton.textContent = 'Saving...';
+
+  try {
+    const response = await fetch(
+      '/admin-console/api/products/save/',
+      {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'X-CSRFToken': getCsrfToken(),
+          'Accept': 'application/json'
+        },
+        body: formData
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.message || `HTTP ${response.status}`
+      );
+    }
+
+    showProductFormMessage(
+      data.message || 'Product saved successfully.',
+      true
+    );
+
+    await renderItems(BUSINESSES[activeBiz]);
+
+    setTimeout(() => {
+      hideProductForm();
+    }, 500);
+
+  } catch (error) {
+    console.error('Save product error:', error);
+
+    showProductFormMessage(
+      error.message || 'Unable to save product.',
+      false
+    );
+
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = 'Save product';
+  }
+}
+
+
+document
+  .getElementById('itemsAddBtn')
+  .addEventListener('click', showProductForm);
+
+document
+  .getElementById('productModalClose')
+  .addEventListener('click', hideProductForm);
+
+document
+  .getElementById('productCancelBtn')
+  .addEventListener('click', hideProductForm);
+
+document
+  .getElementById('productForm')
+  .addEventListener('submit', saveProduct);
+
+document
+  .getElementById('productModal')
+  .addEventListener('click', (event) => {
+    if (event.target.id === 'productModal') {
+      hideProductForm();
+    }
+  });
+
+// CORIELUX PRODUCT FORM SCRIPT END
+
+</script>
+</body>
+</html>
+
+
+

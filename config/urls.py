@@ -1,52 +1,177 @@
+﻿from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
 from django.shortcuts import render
+from django.views.decorators.csrf import ensure_csrf_cookie
+from django.urls import include, path
+
+from accounts.views import account_view
+from orders.console_page import console_page
+from orders.console_views import contact_inquiry_create_api
+from orders.referral_views import referral_redirect, referral_view
 
 
 def landing_page(request):
     return render(request, "1. LANDING PAGE.html")
 
 
+@ensure_csrf_cookie
+def contact_page(request):
+    return render(request, "5. CONTACT PAGE.html")
+
+
 urlpatterns = [
-    path("", landing_page, name="landing"),
+    # ============================================================
+    # CUSTOMER PAGES
+    # ============================================================
 
-    path("admin/", admin.site.urls),
+    path(
+        "",
+        landing_page,
+        name="landing",
+    ),
 
-    path("accounts/", include("accounts.urls")),
+    path(
+        "shop/",
+        include("orders.urls"),
+    ),
 
-    path("api/referrals/", include("accounts.api_urls")),
+    path(
+        "about/",
+        lambda request: render(
+            request,
+            "4. ABOUT PAGE.html",
+        ),
+        name="about",
+    ),
 
-    path("api/wallet/", include("wallet.urls")),
+    path(
+        "contact/",
+        contact_page,
+        name="contact",
+    ),
 
-    path("shop/", include("orders.urls")),
+    path(
+        "referral/",
+        referral_view,
+        name="referral",
+    ),
+
+    path(
+        "r/<str:referral_code>/",
+        referral_redirect,
+        name="referral_redirect",
+    ),
 
     path(
         "faq/",
-        lambda request: render(request, "FAQ.html"),
+        lambda request: render(
+            request,
+            "FAQ.html",
+        ),
         name="faq",
     ),
 
     path(
         "privacy-policy/",
-        lambda request: render(request, "privacy-policy.html"),
+        lambda request: render(
+            request,
+            "privacy-policy.html",
+        ),
         name="privacy_policy",
     ),
 
     path(
         "return-policy/",
-        lambda request: render(request, "return-policy.html"),
+        lambda request: render(
+            request,
+            "return-policy.html",
+        ),
         name="return_policy",
     ),
 
     path(
         "terms/",
-        lambda request: render(request, "terms.html"),
+        lambda request: render(
+            request,
+            "terms.html",
+        ),
         name="terms",
     ),
 
     path(
         "shipping/",
-        lambda request: render(request, "shipping.html"),
+        lambda request: render(
+            request,
+            "shipping.html",
+        ),
         name="shipping",
     ),
+
+    # ============================================================
+    # CUSTOMER ACCOUNT
+    # ============================================================
+
+    path(
+        "account/",
+        account_view,
+        name="account",
+    ),
+
+    # ============================================================
+    # ACCOUNTS / CUSTOMER APIs
+    # ============================================================
+
+    path(
+        "accounts/",
+        include("accounts.urls"),
+    ),
+
+    path(
+        "api/referrals/",
+        include("accounts.api_urls"),
+    ),
+
+    path(
+        "api/wallet/",
+        include("wallet.urls"),
+    ),
+
+    # Contact Us submission API
+    path(
+        "api/contact/",
+        contact_inquiry_create_api,
+        name="contact_inquiry_create",
+    ),
+
+    # ============================================================
+    # DJANGO ADMIN
+    # ============================================================
+
+    path(
+        "admin/",
+        admin.site.urls,
+    ),
+
+    # ============================================================
+    # CORIELUX ADMIN CONSOLE
+    # ============================================================
+
+    path(
+        "admin-console/",
+        console_page,
+        name="admin_console",
+    ),
+
+    path(
+        "admin-console/api/",
+        include("orders.console_urls"),
+    ),
 ]
+
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT,
+    )

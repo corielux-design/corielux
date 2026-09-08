@@ -12,6 +12,7 @@ class ProductAdmin(admin.ModelAdmin):
         "price",
         "stock",
         "is_active",
+        "image",
         "created_at",
     )
 

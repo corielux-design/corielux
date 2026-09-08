@@ -1,4 +1,4 @@
-from decimal import Decimal
+﻿from decimal import Decimal
 import json
 
 from django.contrib.auth.decorators import login_required
@@ -40,10 +40,18 @@ def store(request):
         is_active=True
     ).order_by("id")
 
+    selected_category = request.GET.get("category", "").strip().upper()
+
+    if selected_category:
+        products = products.filter(category=selected_category)
+
     return render(
         request,
         "2. SHOP PAGE.html",
-        {"products": products},
+        {
+            "products": products,
+            "selected_category": selected_category,
+        },
     )
 
 @login_required
@@ -60,6 +68,22 @@ def add_to_cart(request, product_id):
             status=400,
         )
 
+    try:
+        quantity = int(
+            request.POST.get("quantity", "1")
+        )
+    except (TypeError, ValueError):
+        quantity = 1
+
+    if quantity < 1:
+        quantity = 1
+
+    if quantity > product.stock:
+        return HttpResponse(
+            "Not enough stock.",
+            status=400,
+        )
+
     cart, _ = Cart.objects.get_or_create(
         user=request.user
     )
@@ -67,17 +91,19 @@ def add_to_cart(request, product_id):
     item, created = CartItem.objects.get_or_create(
         cart=cart,
         product=product,
-        defaults={"quantity": 1},
+        defaults={"quantity": quantity},
     )
 
     if not created:
-        if item.quantity >= product.stock:
+        new_quantity = item.quantity + quantity
+
+        if new_quantity > product.stock:
             return HttpResponse(
                 "Not enough stock.",
                 status=400,
             )
 
-        item.quantity += 1
+        item.quantity = new_quantity
 
         item.save(
             update_fields=["quantity"]
@@ -85,6 +111,153 @@ def add_to_cart(request, product_id):
 
     return redirect("orders:cart")
 
+@login_required
+
+def cart_data_api(request):
+    cart, _ = Cart.objects.get_or_create(
+        user=request.user
+    )
+
+    items = (
+        cart.items
+        .select_related("product")
+        .order_by("id")
+    )
+
+    data = []
+
+    for item in items:
+        product = item.product
+
+        data.append(
+            {
+                "id": item.id,
+                "product_id": product.id,
+                "name": product.name,
+                "price": str(product.price),
+                "quantity": item.quantity,
+                "stock": product.stock,
+                "image": (
+                    request.build_absolute_uri(
+                        product.image.url
+                    )
+                    if product.image
+                    else None
+                ),
+                "is_active": product.is_active,
+            }
+        )
+
+    return JsonResponse(
+        {
+            "success": True,
+            "items": data,
+        }
+    )
+
+
+@login_required
+@require_POST
+def cart_update_api(request, item_id):
+    try:
+        item = (
+            CartItem.objects
+            .select_related("product")
+            .get(
+                id=item_id,
+                cart__user=request.user,
+            )
+        )
+
+    except CartItem.DoesNotExist:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Cart item not found.",
+            },
+            status=404,
+        )
+
+    try:
+        quantity = int(
+            request.POST.get("quantity", "1")
+        )
+
+    except (TypeError, ValueError):
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Invalid quantity.",
+            },
+            status=400,
+        )
+
+    if quantity < 1:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Quantity must be at least 1.",
+            },
+            status=400,
+        )
+
+    if not item.product.is_active:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "This product is no longer available.",
+            },
+            status=400,
+        )
+
+    if quantity > item.product.stock:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Not enough stock.",
+            },
+            status=400,
+        )
+
+    item.quantity = quantity
+
+    item.save(
+        update_fields=["quantity"]
+    )
+
+    return JsonResponse(
+        {
+            "success": True,
+            "quantity": item.quantity,
+        }
+    )
+
+
+@login_required
+@require_POST
+def cart_remove_api(request, item_id):
+    try:
+        item = CartItem.objects.get(
+            id=item_id,
+            cart__user=request.user,
+        )
+
+    except CartItem.DoesNotExist:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Cart item not found.",
+            },
+            status=404,
+        )
+
+    item.delete()
+
+    return JsonResponse(
+        {
+            "success": True,
+        }
+    )
 
 @login_required
 def cart_view(request):
@@ -1173,5 +1346,35 @@ def paypal_webhook(request):
         },
         status=200,
     )
+
+
+
+@login_required
+def product_detail(request, product_id):
+    product = get_object_or_404(
+        Product,
+        id=product_id,
+        is_active=True,
+    )
+
+    related_products = (
+        Product.objects
+        .filter(
+            is_active=True,
+            category=product.category,
+        )
+        .exclude(id=product.id)
+        .order_by("-id")[:4]
+    )
+
+    return render(
+        request,
+        "3. PRODUCT PAGE.html",
+        {
+            "product": product,
+            "related_products": related_products,
+        },
+    )
+
 
 

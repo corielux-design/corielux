@@ -223,15 +223,160 @@
             }
         }
     </style>
+
+<style id="corielux-global-scroll-animation">
+.corielux-reveal,
+.corielux-reveal-left,
+.corielux-reveal-right,
+.corielux-reveal-scale,
+.corielux-image-reveal,
+.corielux-text-reveal,
+.corielux-hero-reveal {
+    opacity: 0;
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.22,1,.36,1);
+    will-change: opacity, transform;
+}
+
+.corielux-reveal {
+    transform: translateY(45px);
+}
+
+.corielux-reveal-left {
+    transform: translateX(-60px);
+}
+
+.corielux-reveal-right {
+    transform: translateX(60px);
+}
+
+.corielux-reveal-scale {
+    transform: scale(.92);
+}
+
+.corielux-image-reveal {
+    transform: scale(.94) translateY(25px);
+}
+
+.corielux-text-reveal {
+    transform: translateY(30px);
+}
+
+.corielux-hero-reveal {
+    transform: translateY(35px);
+}
+
+.corielux-reveal.is-visible,
+.corielux-reveal-left.is-visible,
+.corielux-reveal-right.is-visible,
+.corielux-reveal-scale.is-visible,
+.corielux-image-reveal.is-visible,
+.corielux-text-reveal.is-visible,
+.corielux-hero-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.corielux-stagger > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.22,1,.36,1);
+}
+
+.corielux-stagger.is-visible > * {
+    opacity: 1;
+    transform: none;
+}
+
+.corielux-stagger.is-visible > *:nth-child(1) { transition-delay: .05s; }
+.corielux-stagger.is-visible > *:nth-child(2) { transition-delay: .12s; }
+.corielux-stagger.is-visible > *:nth-child(3) { transition-delay: .19s; }
+.corielux-stagger.is-visible > *:nth-child(4) { transition-delay: .26s; }
+.corielux-stagger.is-visible > *:nth-child(5) { transition-delay: .33s; }
+.corielux-stagger.is-visible > *:nth-child(6) { transition-delay: .40s; }
+.corielux-stagger.is-visible > *:nth-child(7) { transition-delay: .47s; }
+.corielux-stagger.is-visible > *:nth-child(8) { transition-delay: .54s; }
+
+.corielux-image-hover {
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+
+.corielux-image-hover:hover {
+    transform: scale(1.035);
+}
+
+.corielux-product-hover {
+    transition:
+        transform .45s cubic-bezier(.22,1,.36,1),
+        box-shadow .45s ease;
+}
+
+.corielux-product-hover:hover {
+    transform: translateY(-8px);
+}
+
+.corielux-button-hover {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.corielux-button-hover:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .corielux-reveal,
+    .corielux-reveal-left,
+    .corielux-reveal-right,
+    .corielux-reveal-scale,
+    .corielux-image-reveal,
+    .corielux-text-reveal,
+    .corielux-hero-reveal,
+    .corielux-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="container nav">
-        <a href="/" class="logo">CORIELUX</a>
-        <a href="/" class="back-link">Back to Home</a>
+  <div class="container nav">
+    <a href="/" class="logo">CORIELUX</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/shop/">Shop</a></li>
+        <li><a href="{% url 'referral' %}">Referral</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <input type="text" placeholder="Search">
+      </div>
+      <button class="icon-btn" aria-label="Bag" id="bagIconBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 13H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist" id="wishlistIconBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
+      </button>
+      {% include "includes/account_menu.html" %}
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
+  </div>
 </header>
 
 <div class="hero">
@@ -434,42 +579,208 @@
     </div>
 </main>
 
-<footer>
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <div>
-                <div class="footer-brand">CORIELUX</div>
-            </div>
-
-            <div class="footer-col">
-                <h4>Information</h4>
-                <ul>
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/shop/">Shop</a></li>
-                    <li><a href="/faq/">FAQ</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h4>Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                    <li><a href="/return-policy/">Return Policy</a></li>
-                    <li><a href="/terms/">Terms &amp; Conditions</a></li>
-                    <li><a href="/shipping/">Shipping Policy</a></li>
-                </ul>
-            </div>
-
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="/contact/">Help Center</a></li>
+          <li><a href="/shipping/">Shipping &amp; Delivery</a></li>
+          <li><a href="/return-policy/">Returns &amp; Refunds</a></li>
+          <li><a href="/account/">Track My Order</a></li>
+          <li><a href="/shipping/">Payment Methods</a></li>
+          <li><a href="/contact/">Contact Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>My Account</h4>
+        <ul>
+          <li><a href="/account/">My Account</a></li>
+          <li><a href="/account/">My Orders</a></li>
+          <li><a href="#" onclick="openDrawer('bag'); return false;">Bag and Wishlist</a></li>
+          <li><a href="/account/">Wallet</a></li>
+          <li><a href="{% url 'referral' %}">Referral</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/return-policy/">Return Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/shipping/">Shipping Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="logo">CORIELUX</span>
+          <span class="footer-member-tag">Member</span>
         </div>
-
-        <div class="copyright">
-            © 2026 CorieLux. All rights reserved.
-        </div>
-
+        <ul style="margin-top:6px;">
+          <li class="brand-mark">Brand 1</li>
+          <li class="brand-mark">Brand 2</li>
+          <li class="brand-mark">Brand 3</li>
+          <li class="brand-mark">Brand 4</li>
+        </ul>
+      </div>
     </div>
+
+    <div class="footer-bottom">
+      <div class="payments">
+        <span>Secure Payments</span>
+        <div class="payment-icons">
+          <div class="chip">VISA</div>
+          <div class="chip">MC</div>
+          <div class="chip">AMEX</div>
+          <div class="chip">DIN</div>
+          <div class="chip">DISC</div>
+        </div>
+      </div>
+      <div class="legal-links">
+        <a href="/privacy-policy/">Privacy Policy</a>|<a href="/terms/">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
+      </div>
+      <p class="copyright">© 2026 Corielux. All Rights Reserved.</p>
+    </div>
+  </div>
 </footer>
 
+
+<script id="corielux-global-scroll-animation-js">
+(function () {
+    "use strict";
+
+    function initCorieLuxAnimations() {
+        const selectors = [
+            "main > section",
+            "main > div",
+            "main article",
+            ".hero",
+            ".hero-section",
+            ".section",
+            ".about-section",
+            ".contact-section",
+            ".referral-section",
+            ".faq-section",
+            ".policy-section",
+            ".product-card",
+            ".product-item",
+            ".shop-card",
+            ".category-card",
+            ".feature",
+            ".feature-card"
+        ];
+
+        const elements = [];
+
+        selectors.forEach(function (selector) {
+            document.querySelectorAll(selector).forEach(function (element) {
+                if (!elements.includes(element)) {
+                    elements.push(element);
+                }
+            });
+        });
+
+        document.querySelectorAll("main img").forEach(function (img) {
+            if (
+                !img.closest("nav") &&
+                !img.closest("header") &&
+                !img.closest("footer")
+            ) {
+                img.classList.add("corielux-image-reveal");
+            }
+        });
+
+        document.querySelectorAll("main h1, main h2, main h3, main h4").forEach(function (element) {
+            element.classList.add("corielux-text-reveal");
+        });
+
+        document.querySelectorAll("main p").forEach(function (element) {
+            if (element.textContent.trim().length > 20) {
+                element.classList.add("corielux-text-reveal");
+            }
+        });
+
+        document.querySelectorAll("main a, main button").forEach(function (element) {
+            element.classList.add("corielux-button-hover");
+        });
+
+        elements.forEach(function (element, index) {
+            if (
+                !element.classList.contains("corielux-reveal") &&
+                !element.classList.contains("corielux-reveal-left") &&
+                !element.classList.contains("corielux-reveal-right") &&
+                !element.classList.contains("corielux-reveal-scale") &&
+                !element.classList.contains("corielux-stagger")
+            ) {
+                element.classList.add(
+                    index % 3 === 1
+                        ? "corielux-reveal-scale"
+                        : "corielux-reveal"
+                );
+            }
+        });
+
+        const animated = document.querySelectorAll(
+            ".corielux-reveal, " +
+            ".corielux-reveal-left, " +
+            ".corielux-reveal-right, " +
+            ".corielux-reveal-scale, " +
+            ".corielux-image-reveal, " +
+            ".corielux-text-reveal, " +
+            ".corielux-hero-reveal, " +
+            ".corielux-stagger"
+        );
+
+        if (!animated.length) {
+            return;
+        }
+
+        if (!("IntersectionObserver" in window)) {
+            animated.forEach(function (element) {
+                element.classList.add("is-visible");
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -60px 0px"
+            }
+        );
+
+        animated.forEach(function (element) {
+            observer.observe(element);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCorieLuxAnimations);
+    } else {
+        initCorieLuxAnimations();
+    }
+})();
+</script>
 </body>
 </html>
+
+
+
+

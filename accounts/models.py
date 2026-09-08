@@ -98,6 +98,9 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     REQUIRED_FIELDS = []
 
+    def get_full_name(self):
+        full_name = f"{self.first_name} {self.last_name}".strip()
+        return full_name or self.email
     def generate_referral_code(self):
         return "CORIE" + secrets.token_hex(4).upper()
 
