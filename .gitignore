@@ -5,10 +5,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
-media/
 staticfiles/
 *.log
 .DS_Store
 .vscode/
 .idea/
 config/settings.py.bak
+
+
