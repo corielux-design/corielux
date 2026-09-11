@@ -1,0 +1,3842 @@
+[
+  {
+    "productId": "BRC-GLD-001",
+    "sku": "BRC-GLD-001",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "001",
+    "sourceName": "Double Layer Chain Star and Moon Bracelet",
+    "workingName": "Double Layer Chain Star and Moon Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-002",
+    "sku": "BRC-GLD-002",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": "Beaded Chain Three DD & Two Stone Set Bracelet",
+    "workingName": "Beaded Chain Three DD & Two Stone Set Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-003",
+    "sku": "BRC-GLD-003",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": "Blade Chain & 3 Turqoise Bracelet",
+    "workingName": "Blade Chain & 3 Turqoise Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-004",
+    "sku": "BRC-GLD-004",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "004",
+    "sourceName": "Blade Chain & 3 Green Diamond Bracelet",
+    "workingName": "Blade Chain & 3 Green Diamond Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-SVR-005",
+    "sku": "BRC-SVR-005",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "SVR",
+    "number": "005",
+    "sourceName": "Silver Cauliflower Chain Bracelet",
+    "workingName": "Silver Cauliflower Chain Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-SVR-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-006",
+    "sku": "BRC-GLD-006",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": "Gold Cauliflower Chain Bracelet",
+    "workingName": "Gold Cauliflower Chain Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-007",
+    "sku": "BRC-GLD-007",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": "Double Layer Beaded Bracelet",
+    "workingName": "Double Layer Beaded Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-008",
+    "sku": "BRC-GLD-008",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": "Double Chain & 5 Piece Rhinestone Roman Round Bracelet",
+    "workingName": "Double Chain & 5 Piece Rhinestone Roman Round Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-009",
+    "sku": "BRC-GLD-009",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": "Cross Blade Chain Bracelet (Three Colors)",
+    "workingName": "Cross Blade Chain Bracelet (Three Colors)",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-010",
+    "sku": "BRC-GLD-010",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "010",
+    "sourceName": "6 Stone Set Bracelet",
+    "workingName": "6 Stone Set Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-011",
+    "sku": "BRC-GLD-011",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": "3 Layer Beaded Chain Bracelet",
+    "workingName": "3 Layer Beaded Chain Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-012",
+    "sku": "BRC-GLD-012",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": "Beaded Chain Bow Bracelet",
+    "workingName": "Beaded Chain Bow Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-SVR-013",
+    "sku": "BRC-SVR-013",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "SVR",
+    "number": "013",
+    "sourceName": "L-O-V-E Bracelet",
+    "workingName": "L-O-V-E Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-SVR-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-014",
+    "sku": "BRC-GLD-014",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": "Red String White Diamond Bracelet",
+    "workingName": "Red String White Diamond Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-015",
+    "sku": "BRC-GLD-015",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": "Beaded Bracelet",
+    "workingName": "Beaded Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-016",
+    "sku": "BRC-GLD-016",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": "Baby's Breath Bracelet",
+    "workingName": "Baby's Breath Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-017",
+    "sku": "BRC-GLD-017",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": "Blade Chain Bracelet",
+    "workingName": "Blade Chain Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-018",
+    "sku": "BRC-GLD-018",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "018",
+    "sourceName": "Beaded Snake Chain Bracelet",
+    "workingName": "Beaded Snake Chain Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-019",
+    "sku": "BRC-GLD-019",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": "Woven Chain Bracelet",
+    "workingName": "Woven Chain Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-020",
+    "sku": "BRC-GLD-020",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": "Snake Chain Pull Bracelet",
+    "workingName": "Snake Chain Pull Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-021",
+    "sku": "BRC-GLD-021",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": "Solo Diamond Bracelet",
+    "workingName": "Solo Diamond Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-022",
+    "sku": "BRC-GLD-022",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "022",
+    "sourceName": "Blade Chain & 5 Green Diamond Bracelet",
+    "workingName": "Blade Chain & 5 Green Diamond Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-023",
+    "sku": "BRC-GLD-023",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "023",
+    "sourceName": "Letter PullOut Curve Tube Bracelet",
+    "workingName": "Letter PullOut Curve Tube Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-024",
+    "sku": "BRC-GLD-024",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": "Laser Golden Four Leaf Clover Bracelet",
+    "workingName": "Laser Golden Four Leaf Clover Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-SVR-025",
+    "sku": "BRC-SVR-025",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "SVR",
+    "number": "025",
+    "sourceName": "Laser Silver Four Leaf Clover Bracelet",
+    "workingName": "Laser Silver Four Leaf Clover Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-SVR-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-026",
+    "sku": "BRC-GLD-026",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": "Double D Bracelet",
+    "workingName": "Double D Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-027",
+    "sku": "BRC-GLD-027",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": "Five White Diamond Bracelet",
+    "workingName": "Five White Diamond Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-028",
+    "sku": "BRC-GLD-028",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": "7 Four Leaf Clover Bracelet",
+    "workingName": "7 Four Leaf Clover Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-029",
+    "sku": "BRC-GLD-029",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": "Mud Drilled Small Waist Flower Bracelet",
+    "workingName": "Mud Drilled Small Waist Flower Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-030",
+    "sku": "BRC-GLD-030",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": "Beaded Heart Bracelet",
+    "workingName": "Beaded Heart Bracelet",
+    "finalName": null,
+    "image": "whitebg/BRC-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-SVR-001",
+    "sku": "ERG-SVR-001",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "SVR",
+    "number": "001",
+    "sourceName": null,
+    "workingName": "Earring 001",
+    "finalName": null,
+    "image": "whitebg/ERG-SVR-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-002",
+    "sku": "ERG-GLD-002",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": null,
+    "workingName": "Earring 002",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-003",
+    "sku": "ERG-GLD-003",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": null,
+    "workingName": "Earring 003",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-004",
+    "sku": "ERG-GLD-004",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "004",
+    "sourceName": null,
+    "workingName": "Earring 004",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-005",
+    "sku": "ERG-GLD-005",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "005",
+    "sourceName": null,
+    "workingName": "Earring 005",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-006",
+    "sku": "ERG-GLD-006",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": null,
+    "workingName": "Earring 006",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-007",
+    "sku": "ERG-GLD-007",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": null,
+    "workingName": "Earring 007",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-008",
+    "sku": "ERG-GLD-008",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": null,
+    "workingName": "Earring 008",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-009",
+    "sku": "ERG-GLD-009",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": null,
+    "workingName": "Earring 009",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-SVR-010",
+    "sku": "ERG-SVR-010",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "SVR",
+    "number": "010",
+    "sourceName": null,
+    "workingName": "Earring 010",
+    "finalName": null,
+    "image": "whitebg/ERG-SVR-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-011",
+    "sku": "ERG-GLD-011",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": null,
+    "workingName": "Earring 011",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-012",
+    "sku": "ERG-GLD-012",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": null,
+    "workingName": "Earring 012",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-013",
+    "sku": "ERG-GLD-013",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "013",
+    "sourceName": null,
+    "workingName": "Earring 013",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-014",
+    "sku": "ERG-GLD-014",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": null,
+    "workingName": "Earring 014",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-015",
+    "sku": "ERG-GLD-015",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": null,
+    "workingName": "Earring 015",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-016",
+    "sku": "ERG-GLD-016",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": null,
+    "workingName": "Earring 016",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-017",
+    "sku": "ERG-GLD-017",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": null,
+    "workingName": "Earring 017",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-018",
+    "sku": "ERG-GLD-018",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "018",
+    "sourceName": null,
+    "workingName": "Earring 018",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-019",
+    "sku": "ERG-GLD-019",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": null,
+    "workingName": "Earring 019",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-020",
+    "sku": "ERG-GLD-020",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": null,
+    "workingName": "Earring 020",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-021",
+    "sku": "ERG-GLD-021",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": null,
+    "workingName": "Earring 021",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-022",
+    "sku": "ERG-GLD-022",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "022",
+    "sourceName": null,
+    "workingName": "Earring 022",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-023",
+    "sku": "ERG-GLD-023",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "023",
+    "sourceName": null,
+    "workingName": "Earring 023",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-024",
+    "sku": "ERG-GLD-024",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": null,
+    "workingName": "Earring 024",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-025",
+    "sku": "ERG-GLD-025",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "025",
+    "sourceName": null,
+    "workingName": "Earring 025",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-026",
+    "sku": "ERG-GLD-026",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": null,
+    "workingName": "Earring 026",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-027",
+    "sku": "ERG-GLD-027",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": null,
+    "workingName": "Earring 027",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-028",
+    "sku": "ERG-GLD-028",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": null,
+    "workingName": "Earring 028",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-029",
+    "sku": "ERG-GLD-029",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": null,
+    "workingName": "Earring 029",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-030",
+    "sku": "ERG-GLD-030",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": null,
+    "workingName": "Earring 030",
+    "finalName": null,
+    "image": "whitebg/ERG-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-001",
+    "sku": "NCK-GLD-001",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "001",
+    "sourceName": "Snake Chain & Twenty-Four Squares Necklace",
+    "workingName": "Snake Chain & Twenty-Four Squares Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-002",
+    "sku": "NCK-GLD-002",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": "Snake Chain & Letter H Necklace",
+    "workingName": "Snake Chain & Letter H Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-003",
+    "sku": "NCK-GLD-003",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": "Double Layer Square Snake Chain & Large Pearl Tassel Necklace",
+    "workingName": "Double Layer Square Snake Chain & Large Pearl Tassel Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-SVR-004",
+    "sku": "NCK-SVR-004",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "SVR",
+    "number": "004",
+    "sourceName": "Box Chain & White Sugar Cube Necklace",
+    "workingName": "Box Chain & White Sugar Cube Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-SVR-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-005",
+    "sku": "NCK-GLD-005",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "005",
+    "sourceName": "Lip Necklace With White Diamonds & Slim Waist",
+    "workingName": "Lip Necklace With White Diamonds & Slim Waist",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-006",
+    "sku": "NCK-GLD-006",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": "Blade Chain Necklace",
+    "workingName": "Blade Chain Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-007",
+    "sku": "NCK-GLD-007",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": "12 Four Leaf Clover Necklace",
+    "workingName": "12 Four Leaf Clover Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-008",
+    "sku": "NCK-GLD-008",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": "V Shaped Tassels Necklace",
+    "workingName": "V Shaped Tassels Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-009",
+    "sku": "NCK-GLD-009",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": "Lip Chain & Roman Double Ring Necklace",
+    "workingName": "Lip Chain & Roman Double Ring Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-010",
+    "sku": "NCK-GLD-010",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "010",
+    "sourceName": "Square Double Ring Necklace",
+    "workingName": "Square Double Ring Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-011",
+    "sku": "NCK-GLD-011",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": "Golden Large Curved Strip Necklace",
+    "workingName": "Golden Large Curved Strip Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-012",
+    "sku": "NCK-GLD-012",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": "White Dress Necklace",
+    "workingName": "White Dress Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-013",
+    "sku": "NCK-GLD-013",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "013",
+    "sourceName": "Two Water Droplets Necklace",
+    "workingName": "Two Water Droplets Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-014",
+    "sku": "NCK-GLD-014",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": "Red Diamond Slim Waist Necklace",
+    "workingName": "Red Diamond Slim Waist Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-015",
+    "sku": "NCK-GLD-015",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": "Chunky Double D Necklace",
+    "workingName": "Chunky Double D Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-016",
+    "sku": "NCK-GLD-016",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": "White Shell Roman Double Ring Necklace",
+    "workingName": "White Shell Roman Double Ring Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-017",
+    "sku": "NCK-GLD-017",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": "Oil Dripping H Black Necklace",
+    "workingName": "Oil Dripping H Black Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-018",
+    "sku": "NCK-GLD-018",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "018",
+    "sourceName": "Mud Drill Small Curve Strip Necklace",
+    "workingName": "Mud Drill Small Curve Strip Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-019",
+    "sku": "NCK-GLD-019",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": "D Shaped Tassel Necklace",
+    "workingName": "D Shaped Tassel Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-020",
+    "sku": "NCK-GLD-020",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": "Double Chain Three Golden Blocks Necklace",
+    "workingName": "Double Chain Three Golden Blocks Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-021",
+    "sku": "NCK-GLD-021",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": "13 Sun-Shaped Sweater Chain Necklace",
+    "workingName": "13 Sun-Shaped Sweater Chain Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-022",
+    "sku": "NCK-GLD-022",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "022",
+    "sourceName": "Double-layer blade chain H Necklace",
+    "workingName": "Double-layer blade chain H Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-SVR-023",
+    "sku": "NCK-SVR-023",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "SVR",
+    "number": "023",
+    "sourceName": "Double-layered chain blade chain snake chain Necklace",
+    "workingName": "Double-layered chain blade chain snake chain Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-SVR-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-024",
+    "sku": "NCK-GLD-024",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": "18 large four-leaf clover with tassels",
+    "workingName": "18 large four-leaf clover with tassels",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-025",
+    "sku": "NCK-GLD-025",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "025",
+    "sourceName": "Side chain with 3 Roman circles",
+    "workingName": "Side chain with 3 Roman circles",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-026",
+    "sku": "NCK-GLD-026",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": "Snake chain monogram bend",
+    "workingName": "Snake chain monogram bend",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-027",
+    "sku": "NCK-GLD-027",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": "Blade chain five turquoise",
+    "workingName": "Blade chain five turquoise",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-028",
+    "sku": "NCK-GLD-028",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": "Double-layer chain 7-diamond necklace in gold",
+    "workingName": "Double-layer chain 7-diamond necklace in gold",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-029",
+    "sku": "NCK-GLD-029",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": "Blade chain with 7 prongs and white diamonds",
+    "workingName": "Blade chain with 7 prongs and white diamonds",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-030",
+    "sku": "NCK-GLD-030",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": "Three-color chain Necklace",
+    "workingName": "Three-color chain Necklace",
+    "finalName": null,
+    "image": "whitebg/NCK-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-001",
+    "sku": "PDT-GLD-001",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "001",
+    "sourceName": "18 large Roman circumference blade chain",
+    "workingName": "18 large Roman circumference blade chain",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-002",
+    "sku": "PDT-GLD-002",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": "Blade chain pearl circle",
+    "workingName": "Blade chain pearl circle",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-003",
+    "sku": "PDT-GLD-003",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": "Blade Chain Green Diamond",
+    "workingName": "Blade Chain Green Diamond",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-004",
+    "sku": "PDT-GLD-004",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "004",
+    "sourceName": "Blade chain four-leaf clover necklace",
+    "workingName": "Blade chain four-leaf clover necklace",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-005",
+    "sku": "PDT-GLD-005",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "005",
+    "sourceName": "Snake Chain CD",
+    "workingName": "Snake Chain CD",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-006",
+    "sku": "PDT-GLD-006",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": "Snake chain single turquoise",
+    "workingName": "Snake chain single turquoise",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-007",
+    "sku": "PDT-GLD-007",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": "16-square heart",
+    "workingName": "16-square heart",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-008",
+    "sku": "PDT-GLD-008",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": "Snake chain 16 square black diamond necklace",
+    "workingName": "Snake chain 16 square black diamond necklace",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-009",
+    "sku": "PDT-GLD-009",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": "Four claws",
+    "workingName": "Four claws",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-010",
+    "sku": "PDT-GLD-010",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "010",
+    "sourceName": "Fine-chain single round zircon",
+    "workingName": "Fine-chain single round zircon",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-011",
+    "sku": "PDT-GLD-011",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": "Blade Chain Green Diamond",
+    "workingName": "Blade Chain Green Diamond",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-012",
+    "sku": "PDT-GLD-012",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": "Box Chain Black Label",
+    "workingName": "Box Chain Black Label",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-013",
+    "sku": "PDT-GLD-013",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "013",
+    "sourceName": "black dress",
+    "workingName": "black dress",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-014",
+    "sku": "PDT-GLD-014",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": "Roman double row diamonds",
+    "workingName": "Roman double row diamonds",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-015",
+    "sku": "PDT-GLD-015",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": "Roman Six Diamonds",
+    "workingName": "Roman Six Diamonds",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-016",
+    "sku": "PDT-GLD-016",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": "Braided Sunflower Chain",
+    "workingName": "Braided Sunflower Chain",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-017",
+    "sku": "PDT-GLD-017",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": "White square necklace with beaded chain",
+    "workingName": "White square necklace with beaded chain",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-SVR-018",
+    "sku": "PDT-SVR-018",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "SVR",
+    "number": "018",
+    "sourceName": "Black ceramic steel color",
+    "workingName": "Black ceramic steel color",
+    "finalName": null,
+    "image": "whitebg/PDT-SVR-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-019",
+    "sku": "PDT-GLD-019",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": "Three-lobed heart-shaped four-leaf clover",
+    "workingName": "Three-lobed heart-shaped four-leaf clover",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-020",
+    "sku": "PDT-GLD-020",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": "cat paw",
+    "workingName": "cat paw",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-021",
+    "sku": "PDT-GLD-021",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": "Seven accessories Roman circle",
+    "workingName": "Seven accessories Roman circle",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-SVR-022",
+    "sku": "PDT-SVR-022",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "SVR",
+    "number": "022",
+    "sourceName": "White Fritillaria cirrhosa with a crooked peach-shaped heart shape",
+    "workingName": "White Fritillaria cirrhosa with a crooked peach-shaped heart shape",
+    "finalName": null,
+    "image": "whitebg/PDT-SVR-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-023",
+    "sku": "PDT-GLD-023",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "023",
+    "sourceName": "Three-beaded diamond four-leaf clover rose",
+    "workingName": "Three-beaded diamond four-leaf clover rose",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-024",
+    "sku": "PDT-GLD-024",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": "Side chain green diamond",
+    "workingName": "Side chain green diamond",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-025",
+    "sku": "PDT-GLD-025",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "025",
+    "sourceName": "Snake Chain Magic Mirror",
+    "workingName": "Snake Chain Magic Mirror",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-026",
+    "sku": "PDT-GLD-026",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": "Three Pearls Peanut Copper",
+    "workingName": "Three Pearls Peanut Copper",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-027",
+    "sku": "PDT-GLD-027",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": "Turning the tide white diamond",
+    "workingName": "Turning the tide white diamond",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-028",
+    "sku": "PDT-GLD-028",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": "12 blocks, 18 large four-leaf clovers",
+    "workingName": "12 blocks, 18 large four-leaf clovers",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-029",
+    "sku": "PDT-GLD-029",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": "Double-layered square snake chain pearl",
+    "workingName": "Double-layered square snake chain pearl",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-030",
+    "sku": "PDT-GLD-030",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": "Rotating windmill",
+    "workingName": "Rotating windmill",
+    "finalName": null,
+    "image": "whitebg/PDT-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 0.00,
+      "quantity": 0,
+      "description": null
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  }
+]
