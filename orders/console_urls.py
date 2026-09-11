@@ -32,4 +32,20 @@ urlpatterns = [
         console_views.inquiry_mark_read_api,
         name="inquiry_mark_read",
     ),
+    path(
+        "products/import/preview/",
+        console_views.product_import_preview_api,
+        name="product_import_preview",
+    ),
+
+    path(
+        "products/import/commit/",
+        console_views.product_import_commit_api,
+        name="product_import_commit",
+    ),
+    path(
+    "products/images/bulk-attach/",
+    console_views.product_image_bulk_attach_api,
+    name="product_image_bulk_attach",
+    ),
 ]

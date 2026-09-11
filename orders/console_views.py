@@ -8,6 +8,14 @@ from django.views.decorators.http import require_http_methods
 
 from .models import ContactInquiry, Product
 
+from .product_import_service import (
+    preview_product_import,
+    commit_product_import,
+)
+
+from .product_image_service import (
+    attach_product_images_from_folder,
+)
 
 @staff_member_required
 @require_http_methods(["GET"])
@@ -44,6 +52,118 @@ def product_list_api(request):
         }
     )
 
+@staff_member_required
+@require_http_methods(["POST"])
+def product_import_preview_api(request):
+
+    uploaded_file = request.FILES.get("file")
+
+    if not uploaded_file:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Please upload a JSON file.",
+            },
+            status=400,
+        )
+
+    try:
+        results = preview_product_import(
+            uploaded_file
+        )
+
+    except ValueError as exc:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": str(exc),
+            },
+            status=400,
+        )
+
+    valid = [
+        row for row in results
+        if row["valid"]
+    ]
+
+    new_count = sum(
+        1 for row in valid
+        if row["action"] == "create"
+    )
+
+    update_count = sum(
+        1 for row in valid
+        if row["action"] == "update"
+    )
+
+    error_count = sum(
+        1 for row in results
+        if not row["valid"]
+    )
+
+    return JsonResponse({
+        "success": True,
+        "total": len(results),
+        "new": new_count,
+        "updates": update_count,
+        "errors": error_count,
+        "products": results,
+    })
+
+
+@staff_member_required
+@require_http_methods(["POST"])
+def product_import_commit_api(request):
+
+    uploaded_file = request.FILES.get("file")
+
+    if not uploaded_file:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Please upload a JSON file.",
+            },
+            status=400,
+        )
+
+    behavior = request.POST.get(
+        "existing_behavior",
+        "update",
+    )
+
+    if behavior not in {
+        "update",
+        "skip",
+        "error",
+    }:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Invalid duplicate behavior.",
+            },
+            status=400,
+        )
+
+    try:
+        result = commit_product_import(
+            uploaded_file,
+            existing_behavior=behavior,
+        )
+
+    except ValueError as exc:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": str(exc),
+            },
+            status=400,
+        )
+
+    return JsonResponse({
+        "success": True,
+        "message": "Product import completed.",
+        **result,
+    })
 
 @staff_member_required
 @require_http_methods(["POST"])
@@ -411,3 +531,40 @@ def inquiry_mark_read_api(request, inquiry_id):
             "message": "Inquiry marked as read.",
         }
     )
+
+@staff_member_required
+@require_http_methods(["POST"])
+def product_image_bulk_attach_api(request):
+    folder_path = request.POST.get(
+        "folder_path",
+        "",
+    ).strip()
+
+    if not folder_path:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": "Image folder path is required.",
+            },
+            status=400,
+        )
+
+    try:
+        result = attach_product_images_from_folder(
+            folder_path
+        )
+
+    except ValueError as exc:
+        return JsonResponse(
+            {
+                "success": False,
+                "message": str(exc),
+            },
+            status=400,
+        )
+
+    return JsonResponse({
+        "success": True,
+        "message": "Bulk image attachment completed.",
+        **result,
+    })

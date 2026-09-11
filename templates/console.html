@@ -362,6 +362,88 @@
     .chat-layout{flex-direction:column;height:auto;}
     .chat-channels{width:100%;border-right:none;border-bottom:1px solid var(--line);}
   }
+
+  /* ---------- import catalogue modal ---------- */
+
+  #importCatalogueModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  #importCatalogueModal .modal-content {
+    width: min(1100px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    padding: 28px;
+  }
+
+  #importCatalogueModal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  #importCatalogueModal .modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  #importCatalogueModal .modal-close {
+    border: 0;
+    background: transparent;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  #importCatalogueModal .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  #importCatalogueModal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  #importCatalogueModal .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  #importCatalogueModal input[type="file"],
+  #importCatalogueModal select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+  }
+
+  #importCatalogueModal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  #importCatalogueModal .data-table {
+    min-width: 900px;
+  }
 </style>
 <meta name="csrf-token" content="{{ csrf_token }}">
 </head>
@@ -516,6 +598,13 @@
             <div class="page-sub" id="itemsSub">Everything live in your catalogue</div>
           </div>
           <button class="btn" id="itemsAddBtn">+ Add product</button>
+          <button
+              type="button"
+              class="btn-ghost"
+              onclick="openImportCatalogueModal()"
+          >
+              Import Catalogue
+          </button>
         </div>
         <div class="card">
           <table id="itemsTable">
@@ -1594,6 +1683,15 @@ if(refreshInquiriesBtn){
   );
 }
 
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
 // CORIELUX PRODUCT EDIT FUNCTION START
 
 async function editProduct(productId) {
@@ -1723,6 +1821,7 @@ async function editProduct(productId) {
       >&times;</button>
     </div>
 
+
     <form id="productForm" enctype="multipart/form-data">
 
       <input type="hidden" id="productId" name="id" value="">
@@ -1791,7 +1890,7 @@ async function editProduct(productId) {
             <option value="NECKLACE">Necklace</option>
             <option value="EARRINGS">Earrings</option>
             <option value="BRACELET">Bracelet</option>
-            <option value="RING">Ring</option>
+            <option value="RING">Pendants</option>
             <option value="OTHER">Other</option>
           </select>
         </div>
@@ -1952,6 +2051,146 @@ async function editProduct(productId) {
 </div>
 <!-- CORIELUX PRODUCT FORM END -->
 
+<!-- ========================================= -->
+<!-- IMPORT CATALOGUE MODAL -->
+<!-- ========================================= -->
+
+<div id="importCatalogueModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Import Product Catalogue</h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                onclick="closeImportCatalogueModal()"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="form-group">
+                <label for="catalogueFile">
+                    Catalogue JSON
+                </label>
+
+                <input
+                    type="file"
+                    id="catalogueFile"
+                    accept=".json,application/json"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Existing SKU behavior
+                </label>
+
+                <select id="existingSkuBehavior">
+                    <option value="update" selected>
+                        Update existing products
+                    </option>
+
+                    <option value="skip">
+                        Skip existing products
+                    </option>
+
+                    <option value="error">
+                        Treat existing SKUs as errors
+                    </option>
+                </select>
+            </div>
+
+            <div id="importPreviewSummary" style="display:none;">
+                <h3>Preview</h3>
+
+                <div>
+                    Total:
+                    <strong id="previewTotal">0</strong>
+                </div>
+
+                <div>
+                    New:
+                    <strong id="previewNew">0</strong>
+                </div>
+
+                <div>
+                    Updates:
+                    <strong id="previewUpdates">0</strong>
+                </div>
+
+                <div>
+                    Errors:
+                    <strong id="previewErrors">0</strong>
+                </div>
+            </div>
+
+            <div
+                id="importPreviewTableWrapper"
+                style="display:none; max-height:400px; overflow:auto;"
+            >
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Row</th>
+                            <th>SKU</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                            <th>Error</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="importPreviewTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div
+                id="importStatusMessage"
+                style="margin-top:16px;"
+            >
+            </div>
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="closeImportCatalogueModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="previewCatalogueImport()"
+            >
+                Preview Import
+            </button>
+
+            <button
+                type="button"
+                id="commitImportButton"
+                class="btn btn-primary"
+                onclick="commitCatalogueImport()"
+                disabled
+            >
+                Import Products
+            </button>
+
+        </div>
+
+    </div>
+</div>
+    
 <script>
 
 // CORIELUX PRODUCT FORM SCRIPT START
@@ -2104,6 +2343,229 @@ document
       hideProductForm();
     }
   });
+
+let selectedCatalogueFile = null;
+let currentImportPreview = null;
+
+
+function openImportCatalogueModal() {
+    const modal = document.getElementById("importCatalogueModal");
+
+    document.getElementById("catalogueFile").value = "";
+    document.getElementById("importPreviewSummary").style.display = "none";
+    document.getElementById("importPreviewTableWrapper").style.display = "none";
+    document.getElementById("importPreviewTableBody").innerHTML = "";
+    document.getElementById("importStatusMessage").textContent = "";
+    document.getElementById("commitImportButton").disabled = true;
+
+    selectedCatalogueFile = null;
+    currentImportPreview = null;
+
+    modal.style.display = "flex";
+}
+
+
+function closeImportCatalogueModal() {
+    const modal = document.getElementById("importCatalogueModal");
+
+    modal.style.display = "none";
+
+    selectedCatalogueFile = null;
+    currentImportPreview = null;
+}
+
+
+async function previewCatalogueImport() {
+    const fileInput = document.getElementById("catalogueFile");
+    const statusMessage = document.getElementById("importStatusMessage");
+    const commitButton = document.getElementById("commitImportButton");
+
+    if (!fileInput.files.length) {
+        statusMessage.textContent = "Please select a catalogue JSON file.";
+        return;
+    }
+
+    selectedCatalogueFile = fileInput.files[0];
+
+    const formData = new FormData();
+    formData.append("file", selectedCatalogueFile);
+
+    statusMessage.textContent = "Checking catalogue...";
+    commitButton.disabled = true;
+
+    try {
+        const response = await fetch(
+            "/admin-console/api/products/import/preview/",
+            {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Could not preview catalogue."
+            );
+        }
+
+        currentImportPreview = data;
+
+        document.getElementById("previewTotal").textContent =
+            data.total;
+
+        document.getElementById("previewNew").textContent =
+            data.new;
+
+        document.getElementById("previewUpdates").textContent =
+            data.updates;
+
+        document.getElementById("previewErrors").textContent =
+            data.errors;
+
+        document.getElementById(
+            "importPreviewSummary"
+        ).style.display = "block";
+
+        document.getElementById(
+            "importPreviewTableWrapper"
+        ).style.display = "block";
+
+        renderImportPreview(data.products);
+
+        if (data.errors === 0) {
+            commitButton.disabled = false;
+            statusMessage.textContent =
+                "Catalogue is ready to import.";
+        } else {
+            commitButton.disabled = true;
+            statusMessage.textContent =
+                `${data.errors} product(s) contain errors.`;
+        }
+
+    } catch (error) {
+        console.error(error);
+
+        statusMessage.textContent =
+            error.message || "Import preview failed.";
+    }
+}
+
+
+function renderImportPreview(products) {
+    const tbody = document.getElementById(
+        "importPreviewTableBody"
+    );
+
+    tbody.innerHTML = "";
+
+    products.forEach(product => {
+        const row = document.createElement("tr");
+
+        const actionText = product.valid
+            ? product.action.toUpperCase()
+            : "ERROR";
+
+        row.innerHTML = `
+            <td>${escapeHtml(product.row)}</td>
+            <td>${escapeHtml(product.sku || "")}</td>
+            <td>${escapeHtml(product.name || "")}</td>
+            <td>${escapeHtml(product.category || "")}</td>
+            <td>${escapeHtml(product.price || "")}</td>
+            <td>${escapeHtml(
+                product.stock !== undefined
+                    ? product.stock
+                    : ""
+            )}</td>
+            <td>${escapeHtml(actionText)}</td>
+            <td>${escapeHtml(product.error || "")}</td>
+        `;
+
+        tbody.appendChild(row);
+    });
+}
+
+
+async function commitCatalogueImport() {
+    const statusMessage = document.getElementById(
+        "importStatusMessage"
+    );
+
+    const commitButton = document.getElementById(
+        "commitImportButton"
+    );
+
+    if (!selectedCatalogueFile) {
+        statusMessage.textContent =
+            "Please preview the catalogue first.";
+        return;
+    }
+
+    const existingBehavior = document.getElementById(
+        "existingSkuBehavior"
+    ).value;
+
+    const formData = new FormData();
+
+    formData.append(
+        "file",
+        selectedCatalogueFile
+    );
+
+    formData.append(
+        "existing_behavior",
+        existingBehavior
+    );
+
+    commitButton.disabled = true;
+    statusMessage.textContent = "Importing products...";
+
+    try {
+        const response = await fetch(
+            "/admin-console/api/products/import/commit/",
+            {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Product import failed."
+            );
+        }
+
+        statusMessage.textContent =
+            `Import complete. ` +
+            `Created: ${data.created}, ` +
+            `Updated: ${data.updated}, ` +
+            `Skipped: ${data.skipped}, ` +
+            `Failed: ${data.failed}.`;
+
+        await renderItems(BUSINESSES[activeBiz]);
+
+        setTimeout(() => {
+            closeImportCatalogueModal();
+        }, 1200);
+
+    } catch (error) {
+        console.error(error);
+
+        statusMessage.textContent =
+            error.message || "Product import failed.";
+
+        commitButton.disabled = false;
+    }
+}
 
 // CORIELUX PRODUCT FORM SCRIPT END
 
