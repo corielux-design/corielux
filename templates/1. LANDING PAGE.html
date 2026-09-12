@@ -650,22 +650,21 @@
     <h2 class="section-title">Best Sellers</h2>
     <p class="section-sub">The pieces our customers keep coming back for.</p>
     <div class="products-grid" id="productGrid">
-      <!-- Product cards injected/duplicated via markup for MVP -->
+      {% for product in products %}
+      <a href="{% url 'product_detail' product.id %}" class="product-card" style="text-decoration:none;color:inherit;">
+        <div class="asset">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% endif %}
+        </div>
+        <h3>{{ product.name }}</h3>
+        <p class="price">${{ product.price }}</p>
+      </a>
+      {% empty %}
       <div class="product-card">
-        <div class="asset"><img src="/static/images/stone/Gemini_Generated_Image_z2qd6mz2qd6mz2qd.png"><span class="asset__tag">product-1.jpg</span></div>
-        <h3>"Brand" Gold Necklace</h3>
-        <p class="price">$1230</p>
+        <h3>No products available</h3>
       </div>
-      <div class="product-card">
-        <div class="asset"><img src="/static/images/stone/Gemini_Generated_Image_hv5brxhv5brxhv5b.png"><span class="asset__tag"><span class="asset__tag">product-2.jpg</span></div>
-        <h3>"Brand" Gold Earring</h3>
-        <p class="price">$1230</p>
-      </div>
-      <div class="product-card">
-        <div class="asset"><img src="/static/images/stone/Gemini_Generated_Image_y14t1y14t1y14t1y.png"><span class="asset__tag">product-3.jpg</span></div>
-        <h3>"Brand" Gold Bracelet</h3>
-        <p class="price">$1230</p>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>

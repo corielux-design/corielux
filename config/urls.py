@@ -13,7 +13,19 @@ from orders.referral_views import referral_redirect, referral_view
 
 
 def landing_page(request):
-    return render(request, "1. LANDING PAGE.html")
+    from orders.models import Product
+
+    products = Product.objects.filter(
+        is_active=True
+    ).order_by("-id")[:6]
+
+    return render(
+        request,
+        "1. LANDING PAGE.html",
+        {
+            "products": products,
+        },
+    )
 
 
 @ensure_csrf_cookie
