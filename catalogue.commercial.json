@@ -1,0 +1,4082 @@
+[
+  {
+    "productId": "BRC-GLD-001",
+    "sku": "BRC-GLD-001",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "001",
+    "sourceName": "Double Layer Chain Star and Moon Bracelet",
+    "workingName": "Double Layer Chain Star and Moon Bracelet",
+    "finalName": "Double Layer Chain Star and Moon Bracelet",
+    "image": "whitebg/BRC-GLD-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double Layer Chain Star and Moon Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double Layer Chain Star and Moon Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-002",
+    "sku": "BRC-GLD-002",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": "Beaded Chain Three DD & Two Stone Set Bracelet",
+    "workingName": "Beaded Chain Three DD & Two Stone Set Bracelet",
+    "finalName": "Beaded Chain Three DD & Two Stone Set Bracelet",
+    "image": "whitebg/BRC-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Beaded Chain Three DD & Two Stone Set Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Beaded Chain Three DD & Two Stone Set Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-003",
+    "sku": "BRC-GLD-003",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": "Blade Chain & 3 Turqoise Bracelet",
+    "workingName": "Blade Chain & 3 Turqoise Bracelet",
+    "finalName": "Blade Chain & 3 Turqoise Bracelet",
+    "image": "whitebg/BRC-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain & 3 Turqoise Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain & 3 Turqoise Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-004",
+    "sku": "BRC-GLD-004",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "004",
+    "sourceName": "Blade Chain & 3 Green Diamond Bracelet",
+    "workingName": "Blade Chain & 3 Green Diamond Bracelet",
+    "finalName": "Blade Chain & 3 Green Diamond Bracelet",
+    "image": "whitebg/BRC-GLD-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain & 3 Green Diamond Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain & 3 Green Diamond Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-SVR-005",
+    "sku": "BRC-SVR-005",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "SVR",
+    "number": "005",
+    "sourceName": "Silver Cauliflower Chain Bracelet",
+    "workingName": "Silver Cauliflower Chain Bracelet",
+    "finalName": "Silver Cauliflower Chain Bracelet",
+    "image": "whitebg/BRC-SVR-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Silver Cauliflower Chain Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Silver Cauliflower Chain Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-006",
+    "sku": "BRC-GLD-006",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": "Gold Cauliflower Chain Bracelet",
+    "workingName": "Gold Cauliflower Chain Bracelet",
+    "finalName": "Gold Cauliflower Chain Bracelet",
+    "image": "whitebg/BRC-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Gold Cauliflower Chain Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Gold Cauliflower Chain Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-007",
+    "sku": "BRC-GLD-007",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": "Double Layer Beaded Bracelet",
+    "workingName": "Double Layer Beaded Bracelet",
+    "finalName": "Double Layer Beaded Bracelet",
+    "image": "whitebg/BRC-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double Layer Beaded Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double Layer Beaded Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-008",
+    "sku": "BRC-GLD-008",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": "Double Chain & 5 Piece Rhinestone Roman Round Bracelet",
+    "workingName": "Double Chain & 5 Piece Rhinestone Roman Round Bracelet",
+    "finalName": "Double Chain & 5 Piece Rhinestone Roman Round Bracelet",
+    "image": "whitebg/BRC-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double Chain & 5 Piece Rhinestone Roman Round Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double Chain & 5 Piece Rhinestone Roman Round Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-009",
+    "sku": "BRC-GLD-009",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": "Cross Blade Chain Bracelet (Three Colors)",
+    "workingName": "Cross Blade Chain Bracelet (Three Colors)",
+    "finalName": "Cross Blade Chain Bracelet (Three Colors)",
+    "image": "whitebg/BRC-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Cross Blade Chain Bracelet (Three Colors) designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Cross Blade Chain Bracelet (Three Colors)"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-010",
+    "sku": "BRC-GLD-010",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "010",
+    "sourceName": "6 Stone Set Bracelet",
+    "workingName": "6 Stone Set Bracelet",
+    "finalName": "6 Stone Set Bracelet",
+    "image": "whitebg/BRC-GLD-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 6 Stone Set Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "6 Stone Set Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-011",
+    "sku": "BRC-GLD-011",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": "3 Layer Beaded Chain Bracelet",
+    "workingName": "3 Layer Beaded Chain Bracelet",
+    "finalName": "3 Layer Beaded Chain Bracelet",
+    "image": "whitebg/BRC-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 3 Layer Beaded Chain Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "3 Layer Beaded Chain Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-012",
+    "sku": "BRC-GLD-012",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": "Beaded Chain Bow Bracelet",
+    "workingName": "Beaded Chain Bow Bracelet",
+    "finalName": "Beaded Chain Bow Bracelet",
+    "image": "whitebg/BRC-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Beaded Chain Bow Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Beaded Chain Bow Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-SVR-013",
+    "sku": "BRC-SVR-013",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "SVR",
+    "number": "013",
+    "sourceName": "L-O-V-E Bracelet",
+    "workingName": "L-O-V-E Bracelet",
+    "finalName": "L-O-V-E Bracelet",
+    "image": "whitebg/BRC-SVR-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish L-O-V-E Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "L-O-V-E Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-014",
+    "sku": "BRC-GLD-014",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": "Red String White Diamond Bracelet",
+    "workingName": "Red String White Diamond Bracelet",
+    "finalName": "Red String White Diamond Bracelet",
+    "image": "whitebg/BRC-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Red String White Diamond Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Red String White Diamond Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-015",
+    "sku": "BRC-GLD-015",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": "Beaded Bracelet",
+    "workingName": "Beaded Bracelet",
+    "finalName": "Beaded Bracelet",
+    "image": "whitebg/BRC-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Beaded Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Beaded Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-016",
+    "sku": "BRC-GLD-016",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": "Baby's Breath Bracelet",
+    "workingName": "Baby's Breath Bracelet",
+    "finalName": "Baby's Breath Bracelet",
+    "image": "whitebg/BRC-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Baby's Breath Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Baby's Breath Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-017",
+    "sku": "BRC-GLD-017",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": "Blade Chain Bracelet",
+    "workingName": "Blade Chain Bracelet",
+    "finalName": "Blade Chain Bracelet",
+    "image": "whitebg/BRC-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-018",
+    "sku": "BRC-GLD-018",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "018",
+    "sourceName": "Beaded Snake Chain Bracelet",
+    "workingName": "Beaded Snake Chain Bracelet",
+    "finalName": "Beaded Snake Chain Bracelet",
+    "image": "whitebg/BRC-GLD-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Beaded Snake Chain Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Beaded Snake Chain Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-019",
+    "sku": "BRC-GLD-019",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": "Woven Chain Bracelet",
+    "workingName": "Woven Chain Bracelet",
+    "finalName": "Woven Chain Bracelet",
+    "image": "whitebg/BRC-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Woven Chain Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Woven Chain Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-020",
+    "sku": "BRC-GLD-020",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": "Snake Chain Pull Bracelet",
+    "workingName": "Snake Chain Pull Bracelet",
+    "finalName": "Snake Chain Pull Bracelet",
+    "image": "whitebg/BRC-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake Chain Pull Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake Chain Pull Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-021",
+    "sku": "BRC-GLD-021",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": "Solo Diamond Bracelet",
+    "workingName": "Solo Diamond Bracelet",
+    "finalName": "Solo Diamond Bracelet",
+    "image": "whitebg/BRC-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Solo Diamond Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Solo Diamond Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-022",
+    "sku": "BRC-GLD-022",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "022",
+    "sourceName": "Blade Chain & 5 Green Diamond Bracelet",
+    "workingName": "Blade Chain & 5 Green Diamond Bracelet",
+    "finalName": "Blade Chain & 5 Green Diamond Bracelet",
+    "image": "whitebg/BRC-GLD-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain & 5 Green Diamond Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain & 5 Green Diamond Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-023",
+    "sku": "BRC-GLD-023",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "023",
+    "sourceName": "Letter PullOut Curve Tube Bracelet",
+    "workingName": "Letter PullOut Curve Tube Bracelet",
+    "finalName": "Letter PullOut Curve Tube Bracelet",
+    "image": "whitebg/BRC-GLD-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Letter PullOut Curve Tube Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Letter PullOut Curve Tube Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-024",
+    "sku": "BRC-GLD-024",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": "Laser Golden Four Leaf Clover Bracelet",
+    "workingName": "Laser Golden Four Leaf Clover Bracelet",
+    "finalName": "Laser Golden Four Leaf Clover Bracelet",
+    "image": "whitebg/BRC-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Laser Golden Four Leaf Clover Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Laser Golden Four Leaf Clover Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-SVR-025",
+    "sku": "BRC-SVR-025",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "SVR",
+    "number": "025",
+    "sourceName": "Laser Silver Four Leaf Clover Bracelet",
+    "workingName": "Laser Silver Four Leaf Clover Bracelet",
+    "finalName": "Laser Silver Four Leaf Clover Bracelet",
+    "image": "whitebg/BRC-SVR-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Laser Silver Four Leaf Clover Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Laser Silver Four Leaf Clover Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-026",
+    "sku": "BRC-GLD-026",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": "Double D Bracelet",
+    "workingName": "Double D Bracelet",
+    "finalName": "Double D Bracelet",
+    "image": "whitebg/BRC-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double D Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double D Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-027",
+    "sku": "BRC-GLD-027",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": "Five White Diamond Bracelet",
+    "workingName": "Five White Diamond Bracelet",
+    "finalName": "Five White Diamond Bracelet",
+    "image": "whitebg/BRC-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Five White Diamond Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Five White Diamond Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-028",
+    "sku": "BRC-GLD-028",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": "7 Four Leaf Clover Bracelet",
+    "workingName": "7 Four Leaf Clover Bracelet",
+    "finalName": "7 Four Leaf Clover Bracelet",
+    "image": "whitebg/BRC-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 7 Four Leaf Clover Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "7 Four Leaf Clover Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-029",
+    "sku": "BRC-GLD-029",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": "Mud Drilled Small Waist Flower Bracelet",
+    "workingName": "Mud Drilled Small Waist Flower Bracelet",
+    "finalName": "Mud Drilled Small Waist Flower Bracelet",
+    "image": "whitebg/BRC-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Mud Drilled Small Waist Flower Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Mud Drilled Small Waist Flower Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "BRC-GLD-030",
+    "sku": "BRC-GLD-030",
+    "status": "Inactive",
+    "category": "Bracelet",
+    "categoryCode": "BRC",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": "Beaded Heart Bracelet",
+    "workingName": "Beaded Heart Bracelet",
+    "finalName": "Beaded Heart Bracelet",
+    "image": "whitebg/BRC-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Beaded Heart Bracelet designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Beaded Heart Bracelet"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-SVR-001",
+    "sku": "ERG-SVR-001",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "SVR",
+    "number": "001",
+    "sourceName": null,
+    "workingName": "Earring 001",
+    "finalName": "Earring 001",
+    "image": "whitebg/ERG-SVR-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 001 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 001"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-002",
+    "sku": "ERG-GLD-002",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": null,
+    "workingName": "Earring 002",
+    "finalName": "Earring 002",
+    "image": "whitebg/ERG-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 002 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 002"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-003",
+    "sku": "ERG-GLD-003",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": null,
+    "workingName": "Earring 003",
+    "finalName": "Earring 003",
+    "image": "whitebg/ERG-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 003 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 003"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-004",
+    "sku": "ERG-GLD-004",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "004",
+    "sourceName": null,
+    "workingName": "Earring 004",
+    "finalName": "Earring 004",
+    "image": "whitebg/ERG-GLD-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 004 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 004"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-005",
+    "sku": "ERG-GLD-005",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "005",
+    "sourceName": null,
+    "workingName": "Earring 005",
+    "finalName": "Earring 005",
+    "image": "whitebg/ERG-GLD-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 005 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 005"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-006",
+    "sku": "ERG-GLD-006",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": null,
+    "workingName": "Earring 006",
+    "finalName": "Earring 006",
+    "image": "whitebg/ERG-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 006 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 006"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-007",
+    "sku": "ERG-GLD-007",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": null,
+    "workingName": "Earring 007",
+    "finalName": "Earring 007",
+    "image": "whitebg/ERG-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 007 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 007"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-008",
+    "sku": "ERG-GLD-008",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": null,
+    "workingName": "Earring 008",
+    "finalName": "Earring 008",
+    "image": "whitebg/ERG-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 008 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 008"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-009",
+    "sku": "ERG-GLD-009",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": null,
+    "workingName": "Earring 009",
+    "finalName": "Earring 009",
+    "image": "whitebg/ERG-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 009 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 009"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-SVR-010",
+    "sku": "ERG-SVR-010",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "SVR",
+    "number": "010",
+    "sourceName": null,
+    "workingName": "Earring 010",
+    "finalName": "Earring 010",
+    "image": "whitebg/ERG-SVR-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 010 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 010"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-011",
+    "sku": "ERG-GLD-011",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": null,
+    "workingName": "Earring 011",
+    "finalName": "Earring 011",
+    "image": "whitebg/ERG-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 011 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 011"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-012",
+    "sku": "ERG-GLD-012",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": null,
+    "workingName": "Earring 012",
+    "finalName": "Earring 012",
+    "image": "whitebg/ERG-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 012 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 012"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-013",
+    "sku": "ERG-GLD-013",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "013",
+    "sourceName": null,
+    "workingName": "Earring 013",
+    "finalName": "Earring 013",
+    "image": "whitebg/ERG-GLD-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 013 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 013"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-014",
+    "sku": "ERG-GLD-014",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": null,
+    "workingName": "Earring 014",
+    "finalName": "Earring 014",
+    "image": "whitebg/ERG-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 014 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 014"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-015",
+    "sku": "ERG-GLD-015",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": null,
+    "workingName": "Earring 015",
+    "finalName": "Earring 015",
+    "image": "whitebg/ERG-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 015 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 015"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-016",
+    "sku": "ERG-GLD-016",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": null,
+    "workingName": "Earring 016",
+    "finalName": "Earring 016",
+    "image": "whitebg/ERG-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 016 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 016"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-017",
+    "sku": "ERG-GLD-017",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": null,
+    "workingName": "Earring 017",
+    "finalName": "Earring 017",
+    "image": "whitebg/ERG-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 017 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 017"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-018",
+    "sku": "ERG-GLD-018",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "018",
+    "sourceName": null,
+    "workingName": "Earring 018",
+    "finalName": "Earring 018",
+    "image": "whitebg/ERG-GLD-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 018 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 018"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-019",
+    "sku": "ERG-GLD-019",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": null,
+    "workingName": "Earring 019",
+    "finalName": "Earring 019",
+    "image": "whitebg/ERG-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 019 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 019"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-020",
+    "sku": "ERG-GLD-020",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": null,
+    "workingName": "Earring 020",
+    "finalName": "Earring 020",
+    "image": "whitebg/ERG-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 020 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 020"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-021",
+    "sku": "ERG-GLD-021",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": null,
+    "workingName": "Earring 021",
+    "finalName": "Earring 021",
+    "image": "whitebg/ERG-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 021 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 021"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-022",
+    "sku": "ERG-GLD-022",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "022",
+    "sourceName": null,
+    "workingName": "Earring 022",
+    "finalName": "Earring 022",
+    "image": "whitebg/ERG-GLD-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 022 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 022"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-023",
+    "sku": "ERG-GLD-023",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "023",
+    "sourceName": null,
+    "workingName": "Earring 023",
+    "finalName": "Earring 023",
+    "image": "whitebg/ERG-GLD-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 023 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 023"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-024",
+    "sku": "ERG-GLD-024",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": null,
+    "workingName": "Earring 024",
+    "finalName": "Earring 024",
+    "image": "whitebg/ERG-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 024 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 024"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-025",
+    "sku": "ERG-GLD-025",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "025",
+    "sourceName": null,
+    "workingName": "Earring 025",
+    "finalName": "Earring 025",
+    "image": "whitebg/ERG-GLD-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 025 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 025"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-026",
+    "sku": "ERG-GLD-026",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": null,
+    "workingName": "Earring 026",
+    "finalName": "Earring 026",
+    "image": "whitebg/ERG-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 026 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 026"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-027",
+    "sku": "ERG-GLD-027",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": null,
+    "workingName": "Earring 027",
+    "finalName": "Earring 027",
+    "image": "whitebg/ERG-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 027 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 027"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-028",
+    "sku": "ERG-GLD-028",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": null,
+    "workingName": "Earring 028",
+    "finalName": "Earring 028",
+    "image": "whitebg/ERG-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 028 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 028"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-029",
+    "sku": "ERG-GLD-029",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": null,
+    "workingName": "Earring 029",
+    "finalName": "Earring 029",
+    "image": "whitebg/ERG-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 029 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 029"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "ERG-GLD-030",
+    "sku": "ERG-GLD-030",
+    "status": "Inactive",
+    "category": "Earring",
+    "categoryCode": "ERG",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": null,
+    "workingName": "Earring 030",
+    "finalName": "Earring 030",
+    "image": "whitebg/ERG-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Earring 030 designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Earring 030"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-001",
+    "sku": "NCK-GLD-001",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "001",
+    "sourceName": "Snake Chain & Twenty-Four Squares Necklace",
+    "workingName": "Snake Chain & Twenty-Four Squares Necklace",
+    "finalName": "Snake Chain & Twenty-Four Squares Necklace",
+    "image": "whitebg/NCK-GLD-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake Chain & Twenty-Four Squares Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake Chain & Twenty-Four Squares Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-002",
+    "sku": "NCK-GLD-002",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": "Snake Chain & Letter H Necklace",
+    "workingName": "Snake Chain & Letter H Necklace",
+    "finalName": "Snake Chain & Letter H Necklace",
+    "image": "whitebg/NCK-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake Chain & Letter H Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake Chain & Letter H Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-003",
+    "sku": "NCK-GLD-003",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": "Double Layer Square Snake Chain & Large Pearl Tassel Necklace",
+    "workingName": "Double Layer Square Snake Chain & Large Pearl Tassel Necklace",
+    "finalName": "Double Layer Square Snake Chain & Large Pearl Tassel Necklace",
+    "image": "whitebg/NCK-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double Layer Square Snake Chain & Large Pearl Tassel Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double Layer Square Snake Chain & Large Pearl Tassel Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-SVR-004",
+    "sku": "NCK-SVR-004",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "SVR",
+    "number": "004",
+    "sourceName": "Box Chain & White Sugar Cube Necklace",
+    "workingName": "Box Chain & White Sugar Cube Necklace",
+    "finalName": "Box Chain & White Sugar Cube Necklace",
+    "image": "whitebg/NCK-SVR-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Box Chain & White Sugar Cube Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Box Chain & White Sugar Cube Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-005",
+    "sku": "NCK-GLD-005",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "005",
+    "sourceName": "Lip Necklace With White Diamonds & Slim Waist",
+    "workingName": "Lip Necklace With White Diamonds & Slim Waist",
+    "finalName": "Lip Necklace With White Diamonds & Slim Waist",
+    "image": "whitebg/NCK-GLD-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Lip Necklace With White Diamonds & Slim Waist designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Lip Necklace With White Diamonds & Slim Waist"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-006",
+    "sku": "NCK-GLD-006",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": "Blade Chain Necklace",
+    "workingName": "Blade Chain Necklace",
+    "finalName": "Blade Chain Necklace",
+    "image": "whitebg/NCK-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-007",
+    "sku": "NCK-GLD-007",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": "12 Four Leaf Clover Necklace",
+    "workingName": "12 Four Leaf Clover Necklace",
+    "finalName": "12 Four Leaf Clover Necklace",
+    "image": "whitebg/NCK-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 12 Four Leaf Clover Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "12 Four Leaf Clover Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-008",
+    "sku": "NCK-GLD-008",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": "V Shaped Tassels Necklace",
+    "workingName": "V Shaped Tassels Necklace",
+    "finalName": "V Shaped Tassels Necklace",
+    "image": "whitebg/NCK-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish V Shaped Tassels Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "V Shaped Tassels Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-009",
+    "sku": "NCK-GLD-009",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": "Lip Chain & Roman Double Ring Necklace",
+    "workingName": "Lip Chain & Roman Double Ring Necklace",
+    "finalName": "Lip Chain & Roman Double Ring Necklace",
+    "image": "whitebg/NCK-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Lip Chain & Roman Double Ring Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Lip Chain & Roman Double Ring Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-010",
+    "sku": "NCK-GLD-010",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "010",
+    "sourceName": "Square Double Ring Necklace",
+    "workingName": "Square Double Ring Necklace",
+    "finalName": "Square Double Ring Necklace",
+    "image": "whitebg/NCK-GLD-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Square Double Ring Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Square Double Ring Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-011",
+    "sku": "NCK-GLD-011",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": "Golden Large Curved Strip Necklace",
+    "workingName": "Golden Large Curved Strip Necklace",
+    "finalName": "Golden Large Curved Strip Necklace",
+    "image": "whitebg/NCK-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Golden Large Curved Strip Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Golden Large Curved Strip Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-012",
+    "sku": "NCK-GLD-012",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": "White Dress Necklace",
+    "workingName": "White Dress Necklace",
+    "finalName": "White Dress Necklace",
+    "image": "whitebg/NCK-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish White Dress Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "White Dress Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-013",
+    "sku": "NCK-GLD-013",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "013",
+    "sourceName": "Two Water Droplets Necklace",
+    "workingName": "Two Water Droplets Necklace",
+    "finalName": "Two Water Droplets Necklace",
+    "image": "whitebg/NCK-GLD-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Two Water Droplets Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Two Water Droplets Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-014",
+    "sku": "NCK-GLD-014",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": "Red Diamond Slim Waist Necklace",
+    "workingName": "Red Diamond Slim Waist Necklace",
+    "finalName": "Red Diamond Slim Waist Necklace",
+    "image": "whitebg/NCK-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Red Diamond Slim Waist Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Red Diamond Slim Waist Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-015",
+    "sku": "NCK-GLD-015",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": "Chunky Double D Necklace",
+    "workingName": "Chunky Double D Necklace",
+    "finalName": "Chunky Double D Necklace",
+    "image": "whitebg/NCK-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Chunky Double D Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Chunky Double D Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-016",
+    "sku": "NCK-GLD-016",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": "White Shell Roman Double Ring Necklace",
+    "workingName": "White Shell Roman Double Ring Necklace",
+    "finalName": "White Shell Roman Double Ring Necklace",
+    "image": "whitebg/NCK-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish White Shell Roman Double Ring Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "White Shell Roman Double Ring Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-017",
+    "sku": "NCK-GLD-017",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": "Oil Dripping H Black Necklace",
+    "workingName": "Oil Dripping H Black Necklace",
+    "finalName": "Oil Dripping H Black Necklace",
+    "image": "whitebg/NCK-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Oil Dripping H Black Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Oil Dripping H Black Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-018",
+    "sku": "NCK-GLD-018",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "018",
+    "sourceName": "Mud Drill Small Curve Strip Necklace",
+    "workingName": "Mud Drill Small Curve Strip Necklace",
+    "finalName": "Mud Drill Small Curve Strip Necklace",
+    "image": "whitebg/NCK-GLD-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Mud Drill Small Curve Strip Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Mud Drill Small Curve Strip Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-019",
+    "sku": "NCK-GLD-019",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": "D Shaped Tassel Necklace",
+    "workingName": "D Shaped Tassel Necklace",
+    "finalName": "D Shaped Tassel Necklace",
+    "image": "whitebg/NCK-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish D Shaped Tassel Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "D Shaped Tassel Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-020",
+    "sku": "NCK-GLD-020",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": "Double Chain Three Golden Blocks Necklace",
+    "workingName": "Double Chain Three Golden Blocks Necklace",
+    "finalName": "Double Chain Three Golden Blocks Necklace",
+    "image": "whitebg/NCK-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double Chain Three Golden Blocks Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double Chain Three Golden Blocks Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-021",
+    "sku": "NCK-GLD-021",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": "13 Sun-Shaped Sweater Chain Necklace",
+    "workingName": "13 Sun-Shaped Sweater Chain Necklace",
+    "finalName": "13 Sun-Shaped Sweater Chain Necklace",
+    "image": "whitebg/NCK-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 13 Sun-Shaped Sweater Chain Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "13 Sun-Shaped Sweater Chain Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-022",
+    "sku": "NCK-GLD-022",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "022",
+    "sourceName": "Double-layer blade chain H Necklace",
+    "workingName": "Double-layer blade chain H Necklace",
+    "finalName": "Double-layer blade chain H Necklace",
+    "image": "whitebg/NCK-GLD-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double-layer blade chain H Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double-layer blade chain H Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-SVR-023",
+    "sku": "NCK-SVR-023",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "SVR",
+    "number": "023",
+    "sourceName": "Double-layered chain blade chain snake chain Necklace",
+    "workingName": "Double-layered chain blade chain snake chain Necklace",
+    "finalName": "Double-layered chain blade chain snake chain Necklace",
+    "image": "whitebg/NCK-SVR-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double-layered chain blade chain snake chain Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double-layered chain blade chain snake chain Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-024",
+    "sku": "NCK-GLD-024",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": "18 large four-leaf clover with tassels",
+    "workingName": "18 large four-leaf clover with tassels",
+    "finalName": "18 large four-leaf clover with tassels",
+    "image": "whitebg/NCK-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 18 large four-leaf clover with tassels designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "18 large four-leaf clover with tassels"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-025",
+    "sku": "NCK-GLD-025",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "025",
+    "sourceName": "Side chain with 3 Roman circles",
+    "workingName": "Side chain with 3 Roman circles",
+    "finalName": "Side chain with 3 Roman circles",
+    "image": "whitebg/NCK-GLD-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Side chain with 3 Roman circles designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Side chain with 3 Roman circles"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-026",
+    "sku": "NCK-GLD-026",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": "Snake chain monogram bend",
+    "workingName": "Snake chain monogram bend",
+    "finalName": "Snake chain monogram bend",
+    "image": "whitebg/NCK-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake chain monogram bend designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake chain monogram bend"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-027",
+    "sku": "NCK-GLD-027",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": "Blade chain five turquoise",
+    "workingName": "Blade chain five turquoise",
+    "finalName": "Blade chain five turquoise",
+    "image": "whitebg/NCK-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade chain five turquoise designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade chain five turquoise"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-028",
+    "sku": "NCK-GLD-028",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": "Double-layer chain 7-diamond necklace in gold",
+    "workingName": "Double-layer chain 7-diamond necklace in gold",
+    "finalName": "Double-layer chain 7-diamond necklace in gold",
+    "image": "whitebg/NCK-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double-layer chain 7-diamond necklace in gold designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double-layer chain 7-diamond necklace in gold"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-029",
+    "sku": "NCK-GLD-029",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": "Blade chain with 7 prongs and white diamonds",
+    "workingName": "Blade chain with 7 prongs and white diamonds",
+    "finalName": "Blade chain with 7 prongs and white diamonds",
+    "image": "whitebg/NCK-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade chain with 7 prongs and white diamonds designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade chain with 7 prongs and white diamonds"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "NCK-GLD-030",
+    "sku": "NCK-GLD-030",
+    "status": "Inactive",
+    "category": "Necklace",
+    "categoryCode": "NCK",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": "Three-color chain Necklace",
+    "workingName": "Three-color chain Necklace",
+    "finalName": "Three-color chain Necklace",
+    "image": "whitebg/NCK-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Three-color chain Necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Three-color chain Necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-001",
+    "sku": "PDT-GLD-001",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "001",
+    "sourceName": "18 large Roman circumference blade chain",
+    "workingName": "18 large Roman circumference blade chain",
+    "finalName": "18 large Roman circumference blade chain",
+    "image": "whitebg/PDT-GLD-001.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 18 large Roman circumference blade chain designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "18 large Roman circumference blade chain"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-002",
+    "sku": "PDT-GLD-002",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "002",
+    "sourceName": "Blade chain pearl circle",
+    "workingName": "Blade chain pearl circle",
+    "finalName": "Blade chain pearl circle",
+    "image": "whitebg/PDT-GLD-002.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade chain pearl circle designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade chain pearl circle"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-003",
+    "sku": "PDT-GLD-003",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "003",
+    "sourceName": "Blade Chain Green Diamond",
+    "workingName": "Blade Chain Green Diamond",
+    "finalName": "Blade Chain Green Diamond",
+    "image": "whitebg/PDT-GLD-003.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain Green Diamond designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain Green Diamond"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-004",
+    "sku": "PDT-GLD-004",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "004",
+    "sourceName": "Blade chain four-leaf clover necklace",
+    "workingName": "Blade chain four-leaf clover necklace",
+    "finalName": "Blade chain four-leaf clover necklace",
+    "image": "whitebg/PDT-GLD-004.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade chain four-leaf clover necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade chain four-leaf clover necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-005",
+    "sku": "PDT-GLD-005",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "005",
+    "sourceName": "Snake Chain CD",
+    "workingName": "Snake Chain CD",
+    "finalName": "Snake Chain CD",
+    "image": "whitebg/PDT-GLD-005.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake Chain CD designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake Chain CD"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-006",
+    "sku": "PDT-GLD-006",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "006",
+    "sourceName": "Snake chain single turquoise",
+    "workingName": "Snake chain single turquoise",
+    "finalName": "Snake chain single turquoise",
+    "image": "whitebg/PDT-GLD-006.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake chain single turquoise designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake chain single turquoise"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-007",
+    "sku": "PDT-GLD-007",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "007",
+    "sourceName": "16-square heart",
+    "workingName": "16-square heart",
+    "finalName": "16-square heart",
+    "image": "whitebg/PDT-GLD-007.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 16-square heart designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "16-square heart"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-008",
+    "sku": "PDT-GLD-008",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "008",
+    "sourceName": "Snake chain 16 square black diamond necklace",
+    "workingName": "Snake chain 16 square black diamond necklace",
+    "finalName": "Snake chain 16 square black diamond necklace",
+    "image": "whitebg/PDT-GLD-008.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake chain 16 square black diamond necklace designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake chain 16 square black diamond necklace"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-009",
+    "sku": "PDT-GLD-009",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "009",
+    "sourceName": "Four claws",
+    "workingName": "Four claws",
+    "finalName": "Four claws",
+    "image": "whitebg/PDT-GLD-009.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Four claws designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Four claws"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-010",
+    "sku": "PDT-GLD-010",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "010",
+    "sourceName": "Fine-chain single round zircon",
+    "workingName": "Fine-chain single round zircon",
+    "finalName": "Fine-chain single round zircon",
+    "image": "whitebg/PDT-GLD-010.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Fine-chain single round zircon designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Fine-chain single round zircon"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-011",
+    "sku": "PDT-GLD-011",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "011",
+    "sourceName": "Blade Chain Green Diamond",
+    "workingName": "Blade Chain Green Diamond",
+    "finalName": "Blade Chain Green Diamond",
+    "image": "whitebg/PDT-GLD-011.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Blade Chain Green Diamond designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Blade Chain Green Diamond"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-012",
+    "sku": "PDT-GLD-012",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "012",
+    "sourceName": "Box Chain Black Label",
+    "workingName": "Box Chain Black Label",
+    "finalName": "Box Chain Black Label",
+    "image": "whitebg/PDT-GLD-012.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Box Chain Black Label designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Box Chain Black Label"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-013",
+    "sku": "PDT-GLD-013",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "013",
+    "sourceName": "black dress",
+    "workingName": "black dress",
+    "finalName": "black dress",
+    "image": "whitebg/PDT-GLD-013.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish black dress designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "black dress"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-014",
+    "sku": "PDT-GLD-014",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "014",
+    "sourceName": "Roman double row diamonds",
+    "workingName": "Roman double row diamonds",
+    "finalName": "Roman double row diamonds",
+    "image": "whitebg/PDT-GLD-014.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Roman double row diamonds designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Roman double row diamonds"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-015",
+    "sku": "PDT-GLD-015",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "015",
+    "sourceName": "Roman Six Diamonds",
+    "workingName": "Roman Six Diamonds",
+    "finalName": "Roman Six Diamonds",
+    "image": "whitebg/PDT-GLD-015.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Roman Six Diamonds designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Roman Six Diamonds"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-016",
+    "sku": "PDT-GLD-016",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "016",
+    "sourceName": "Braided Sunflower Chain",
+    "workingName": "Braided Sunflower Chain",
+    "finalName": "Braided Sunflower Chain",
+    "image": "whitebg/PDT-GLD-016.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Braided Sunflower Chain designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Braided Sunflower Chain"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-017",
+    "sku": "PDT-GLD-017",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "017",
+    "sourceName": "White square necklace with beaded chain",
+    "workingName": "White square necklace with beaded chain",
+    "finalName": "White square necklace with beaded chain",
+    "image": "whitebg/PDT-GLD-017.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish White square necklace with beaded chain designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "White square necklace with beaded chain"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-SVR-018",
+    "sku": "PDT-SVR-018",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "SVR",
+    "number": "018",
+    "sourceName": "Black ceramic steel color",
+    "workingName": "Black ceramic steel color",
+    "finalName": "Black ceramic steel color",
+    "image": "whitebg/PDT-SVR-018.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Black ceramic steel color designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Black ceramic steel color"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-019",
+    "sku": "PDT-GLD-019",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "019",
+    "sourceName": "Three-lobed heart-shaped four-leaf clover",
+    "workingName": "Three-lobed heart-shaped four-leaf clover",
+    "finalName": "Three-lobed heart-shaped four-leaf clover",
+    "image": "whitebg/PDT-GLD-019.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Three-lobed heart-shaped four-leaf clover designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Three-lobed heart-shaped four-leaf clover"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-020",
+    "sku": "PDT-GLD-020",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "020",
+    "sourceName": "cat paw",
+    "workingName": "cat paw",
+    "finalName": "cat paw",
+    "image": "whitebg/PDT-GLD-020.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish cat paw designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "cat paw"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-021",
+    "sku": "PDT-GLD-021",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "021",
+    "sourceName": "Seven accessories Roman circle",
+    "workingName": "Seven accessories Roman circle",
+    "finalName": "Seven accessories Roman circle",
+    "image": "whitebg/PDT-GLD-021.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Seven accessories Roman circle designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Seven accessories Roman circle"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-SVR-022",
+    "sku": "PDT-SVR-022",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "SVR",
+    "number": "022",
+    "sourceName": "White Fritillaria cirrhosa with a crooked peach-shaped heart shape",
+    "workingName": "White Fritillaria cirrhosa with a crooked peach-shaped heart shape",
+    "finalName": "White Fritillaria cirrhosa with a crooked peach-shaped heart shape",
+    "image": "whitebg/PDT-SVR-022.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish White Fritillaria cirrhosa with a crooked peach-shaped heart shape designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "White Fritillaria cirrhosa with a crooked peach-shaped heart shape"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-023",
+    "sku": "PDT-GLD-023",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "023",
+    "sourceName": "Three-beaded diamond four-leaf clover rose",
+    "workingName": "Three-beaded diamond four-leaf clover rose",
+    "finalName": "Three-beaded diamond four-leaf clover rose",
+    "image": "whitebg/PDT-GLD-023.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Three-beaded diamond four-leaf clover rose designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Three-beaded diamond four-leaf clover rose"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-024",
+    "sku": "PDT-GLD-024",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "024",
+    "sourceName": "Side chain green diamond",
+    "workingName": "Side chain green diamond",
+    "finalName": "Side chain green diamond",
+    "image": "whitebg/PDT-GLD-024.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Side chain green diamond designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Side chain green diamond"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-025",
+    "sku": "PDT-GLD-025",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "025",
+    "sourceName": "Snake Chain Magic Mirror",
+    "workingName": "Snake Chain Magic Mirror",
+    "finalName": "Snake Chain Magic Mirror",
+    "image": "whitebg/PDT-GLD-025.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Snake Chain Magic Mirror designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Snake Chain Magic Mirror"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-026",
+    "sku": "PDT-GLD-026",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "026",
+    "sourceName": "Three Pearls Peanut Copper",
+    "workingName": "Three Pearls Peanut Copper",
+    "finalName": "Three Pearls Peanut Copper",
+    "image": "whitebg/PDT-GLD-026.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Three Pearls Peanut Copper designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Three Pearls Peanut Copper"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-027",
+    "sku": "PDT-GLD-027",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "027",
+    "sourceName": "Turning the tide white diamond",
+    "workingName": "Turning the tide white diamond",
+    "finalName": "Turning the tide white diamond",
+    "image": "whitebg/PDT-GLD-027.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Turning the tide white diamond designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Turning the tide white diamond"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-028",
+    "sku": "PDT-GLD-028",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "028",
+    "sourceName": "12 blocks, 18 large four-leaf clovers",
+    "workingName": "12 blocks, 18 large four-leaf clovers",
+    "finalName": "12 blocks, 18 large four-leaf clovers",
+    "image": "whitebg/PDT-GLD-028.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish 12 blocks, 18 large four-leaf clovers designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "12 blocks, 18 large four-leaf clovers"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-029",
+    "sku": "PDT-GLD-029",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "029",
+    "sourceName": "Double-layered square snake chain pearl",
+    "workingName": "Double-layered square snake chain pearl",
+    "finalName": "Double-layered square snake chain pearl",
+    "image": "whitebg/PDT-GLD-029.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Double-layered square snake chain pearl designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Double-layered square snake chain pearl"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  },
+  {
+    "productId": "PDT-GLD-030",
+    "sku": "PDT-GLD-030",
+    "status": "Inactive",
+    "category": "Pendant",
+    "categoryCode": "PDT",
+    "colorCode": "GLD",
+    "number": "030",
+    "sourceName": "Rotating windmill",
+    "workingName": "Rotating windmill",
+    "finalName": "Rotating windmill",
+    "image": "whitebg/PDT-GLD-030.png",
+    "verifiedFacts": {
+      "material": null,
+      "stone": null,
+      "dimensions": null,
+      "weight": null,
+      "price": 45,
+      "quantity": 50,
+      "description": "A stylish Rotating windmill designed to complement everyday and special-occasion looks. Versatile, elegant, and easy to style.",
+      "originalPrice": 100,
+      "finalName": "Rotating windmill"
+    },
+    "visualAnalysis": null,
+    "marketing": {
+      "collection": null,
+      "tags": [],
+      "approvedClaims": []
+    },
+    "source": {
+      "catalogue": "Corielux.xlsx - Product",
+      "sourceType": "PDF/Excel catalogue"
+    }
+  }
+]

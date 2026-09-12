@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 
@@ -8,7 +8,7 @@
 <!-- Django CSRF token for cart/payment POST requests -->
 <meta name="csrf-token" content="{{ csrf_token }}">
 
-<title>Product — CORIELUX</title>
+<title>Product â€” CORIELUX</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1507,6 +1507,9 @@ footer{
         </h1>
 
         <p class="product-price">
+          {% if product.original_price and product.original_price > product.price %}
+            <span style="text-decoration:line-through; opacity:.55; font-size:.75em; margin-right:10px;">$ {{ product.original_price|floatformat:2 }}</span>
+          {% endif %}
           $ {{ product.price|floatformat:2 }}
         </p>
 
@@ -1514,7 +1517,7 @@ footer{
         {% if product.stock > 0 %}
 
           <p class="product-stock">
-            In Stock — Ships within 2 business days
+            In Stock â€” Ships within 2 business days
           </p>
 
         {% else %}
@@ -2061,7 +2064,7 @@ footer{
 
 
       <p class="copyright">
-        © 2026 Corielux. All Rights Reserved.
+        Â© 2026 Corielux. All Rights Reserved.
       </p>
 
     </div>
@@ -2823,7 +2826,7 @@ function createCartItem(item){
   );
 
   minus.textContent =
-    "–";
+    "â€“";
 
 
   const qty =

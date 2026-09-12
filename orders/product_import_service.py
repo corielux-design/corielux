@@ -32,8 +32,8 @@ def normalize_product(record):
     SKU_CATEGORY_MAP = {
         "BRC": "BRACELET",
         "ERG": "EARRINGS",
-        "NKL": "NECKLACE",
-        "PND": "PENDANTS",
+        "NCK": "NECKLACE",
+        "PDT": "PENDANTS",
     }
 
     category = SKU_CATEGORY_MAP.get(
@@ -42,6 +42,18 @@ def normalize_product(record):
     )
 
     description = facts.get("description") or ""
+
+    original_price_raw = facts.get("originalPrice")
+    if original_price_raw in (None, ""):
+        original_price = None
+    else:
+        try:
+            original_price = Decimal(str(original_price_raw)).quantize(Decimal("0.01"))
+        except (InvalidOperation, ValueError):
+            raise ValueError("Invalid original price.")
+
+    if original_price is not None and original_price < Decimal("0.00"):
+        raise ValueError("Original price cannot be negative.")
 
     price_raw = facts.get("price")
 
@@ -85,6 +97,7 @@ def normalize_product(record):
         "category": category,
         "description": description,
         "price": price,
+        "original_price": original_price,
         "stock": stock,
         "is_active": is_active,
         "image_path": record.get("image") or "",
@@ -239,6 +252,7 @@ def commit_product_import(uploaded_file, existing_behavior="update"):
                 existing.category = product_data["category"]
                 existing.description = product_data["description"]
                 existing.price = product_data["price"]
+                existing.original_price = product_data["original_price"]
                 existing.stock = product_data["stock"]
                 existing.is_active = product_data["is_active"]
 
@@ -253,6 +267,7 @@ def commit_product_import(uploaded_file, existing_behavior="update"):
                     category=product_data["category"],
                     description=product_data["description"],
                     price=product_data["price"],
+                    original_price=product_data["original_price"],
                     stock=product_data["stock"],
                     is_active=product_data["is_active"],
                 )
