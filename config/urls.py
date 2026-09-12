@@ -17,17 +17,32 @@ def landing_page(request):
 
     products = Product.objects.filter(
         is_active=True
-    ).order_by("-id")[:6]
+    ).order_by("id")
+
+    category_definitions = [
+        ("NECKLACE", "Necklace", "/media/categories/necklace.png"),
+        ("BRACELET", "Bracelet", "/media/categories/bracelet.png"),
+        ("EARRINGS", "Earrings", "/media/categories/earrings.png"),
+        ("PENDANTS", "Pendants", "/media/categories/pendants.png"),
+    ]
+
+    categories = []
+    for code, name, image in category_definitions:
+        if products.filter(category=code).exists():
+            categories.append({
+                "code": code,
+                "name": name,
+                "image": image,
+            })
 
     return render(
         request,
         "1. LANDING PAGE.html",
         {
-            "products": products,
+            "products": products[:3],
+            "categories": categories,
         },
     )
-
-
 @ensure_csrf_cookie
 def contact_page(request):
     return render(request, "5. CONTACT PAGE.html")
