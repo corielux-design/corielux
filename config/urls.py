@@ -3,7 +3,8 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
-from django.urls import include, path
+from django.views.static import serve
+from django.urls import include, path, re_path
 
 from accounts.views import account_view
 from orders.console_page import console_page
@@ -170,8 +171,11 @@ urlpatterns = [
 ]
 
 
-urlpatterns += static(
-    settings.MEDIA_URL,
-    document_root=settings.MEDIA_ROOT,
-)
+urlpatterns += [
+    re_path(
+        r"^media/(?P<path>.*)$",
+        serve,
+        {"document_root": settings.MEDIA_ROOT},
+    ),
+]
 
