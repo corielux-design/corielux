@@ -651,7 +651,7 @@
     <p class="section-sub">The pieces our customers keep coming back for.</p>
     <div class="products-grid" id="productGrid">
       {% for product in products %}
-      <a href="{% url 'product_detail' product.id %}" class="product-card" style="text-decoration:none;color:inherit;">
+      <a href="{% url 'orders:product_detail' product.id %}" class="product-card" style="text-decoration:none;color:inherit;">
         <div class="asset">
           {% if product.image %}
           <img src="{{ product.image.url }}" alt="{{ product.name }}">
