@@ -593,7 +593,7 @@
 <section class="hero" id="top">
   <div class="asset">
     <!-- ASSET: hero/hero-main.jpg — full-bleed lifestyle/product shot, 1920x1200 min -->
-    <img src="/static/images/model2.jpeg" alt="New Season Collection"/>
+    <img src="/media/about/model2.jpeg" alt="New Season Collection"/>
   </div>
 
   <div class="hero-content">
@@ -624,22 +624,25 @@
     <h2 class="section-title">Featured Collections</h2>
     <p class="section-sub">Timeless collection curated here.</p>
     <div class="collections-grid">
-      <div class="collection-card">
-        <div class="asset"><img src="/static/images/black/Gemini_Generated_Image_50wqw150wqw150wq.png"><span class="asset__tag">category-1.jpg</span></div>
+      <a href="{% url 'orders:store' %}?category=NECKLACE" class="collection-card" style="text-decoration:none;color:inherit;">
+        <div class="asset"><img src="/media/categories/necklace.png"></div>
         <h3>Necklace</h3>
-      </div>
-      <div class="collection-card">
-        <div class="asset"><img src="/static/images/black/Gemini_Generated_Image_lux3r5lux3r5lux3.png"><span class="asset__tag">category-2.jpg</span></div>
+      </a>
+
+      <a href="{% url 'orders:store' %}?category=BRACELET" class="collection-card" style="text-decoration:none;color:inherit;">
+        <div class="asset"><img src="/media/categories/bracelet.png"></div>
         <h3>Bracelet</h3>
-      </div>
-      <div class="collection-card">
-        <div class="asset"><img src="/static/images/black/Gemini_Generated_Image_a6brica6brica6br.png"><span class="asset__tag">category-3.jpg</span></div>
-        <h3>Earring</h3>
-      </div>
-      <div class="collection-card">
-        <div class="asset"><img src="/static/images/black/Gemini_Generated_Image_pe18h3pe18h3pe18.png"><span class="asset__tag">category-4.jpg</span></div>
-        <h3>Pendant</h3>
-      </div>
+      </a>
+
+      <a href="{% url 'orders:store' %}?category=EARRINGS" class="collection-card" style="text-decoration:none;color:inherit;">
+        <div class="asset"><img src="/media/categories/earrings.png"></div>
+        <h3>Earrings</h3>
+      </a>
+
+      <a href="{% url 'orders:store' %}?category=PENDANTS" class="collection-card" style="text-decoration:none;color:inherit;">
+        <div class="asset"><img src="/media/categories/pendants.png"></div>
+        <h3>Pendants</h3>
+      </a>
     </div>
   </div>
 </section>
@@ -672,7 +675,7 @@
 <!-- ============ PROMO BANNER ============ -->
 <section class="promo" id="about">
   <div class="asset">
-    <img src="/static/images/banner.jpg">
+    <img src="/media/about/banner.jpg">
     <div class="promo-inner">
       <p class="eyebrow" style="color:var(--brass-soft);">Our Story</p>
       <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);">Made To Outlast The Season</h2>
