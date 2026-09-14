@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -618,8 +618,8 @@
         </form>
 
         <div class="form-foot">
-          <span>New to CorieLux?</span>
-          <a href="/">Explore the Store</a>
+          <span>Don't have an account?</span>
+          <a href="{% url 'accounts:signup' %}">Sign Up Here</a>
         </div>
 
       </section>
@@ -629,7 +629,7 @@
   </main>
 
   <footer class="login-footer">
-    © 2026 CorieLux · Refined Luxury
+    Â© 2026 CorieLux Â· Refined Luxury
   </footer>
 
   <script>
@@ -652,5 +652,116 @@
     }
   </script>
 
+{% if messages %}
+  <div class="corielux-toast-container" aria-live="polite">
+    {% for message in messages %}
+      <div class="corielux-toast {{ message.tags }}">
+        <div class="corielux-toast-icon">✓</div>
+        <div class="corielux-toast-content">
+          <strong>Sign Up Successful</strong>
+          <span>{{ message }}</span>
+        </div>
+        <button type="button" class="corielux-toast-close" onclick="this.parentElement.remove()" aria-label="Close">×</button>
+      </div>
+    {% endfor %}
+  </div>
+
+  <style>
+    .corielux-toast-container {
+      position: fixed;
+      top: 28px;
+      right: 28px;
+      z-index: 9999;
+      width: min(420px, calc(100vw - 40px));
+      pointer-events: none;
+    }
+
+    .corielux-toast {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 17px 18px;
+      background: #f8f5ee;
+      border: 1px solid rgba(15, 107, 92, 0.28);
+      border-left: 4px solid #0F6B5C;
+      box-shadow: 0 18px 45px rgba(30, 25, 18, 0.16);
+      color: #27231e;
+      font-family: "Jost", sans-serif;
+      animation: corieluxToastIn 0.45s ease forwards;
+      pointer-events: auto;
+    }
+
+    .corielux-toast-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #0F6B5C;
+      color: #fff;
+      font-size: 17px;
+    }
+
+    .corielux-toast-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .corielux-toast-content strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .corielux-toast-content span {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #665f55;
+    }
+
+    .corielux-toast-close {
+      border: 0;
+      background: transparent;
+      color: #8a8176;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .corielux-toast-close:hover {
+      color: #27231e;
+    }
+
+    @keyframes corieluxToastIn {
+      from {
+        opacity: 0;
+        transform: translateY(-14px) translateX(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .corielux-toast-container {
+        top: 16px;
+        right: 20px;
+        left: 20px;
+        width: auto;
+      }
+    }
+  </style>
+{% endif %}
 </body>
 </html>
+
+
+
+

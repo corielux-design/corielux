@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sign Up | CorieLux</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#15130f;
+      --ink-soft:#4a463d;
+      --paper:#faf7f1;
+      --panel:#f1ecdf;
+      --line:#d9d0bb;
+      --brass:#8a6a34;
+      --brass-soft:#c9a969;
+      --black:#0d0c0a;
+      --white:#ffffff;
+      --serif:'Cormorant Garamond', serif;
+      --sans:'Jost', sans-serif;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:var(--paper);
+      display:flex;
+      flex-direction:column;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,
+    input{
+      font-family:inherit;
+    }
+
+    button{
+      cursor:pointer;
+    }
+
+    .signup-header{
+      width:100%;
+      border-bottom:1px solid var(--line);
+      background:rgba(250,247,241,.94);
+    }
+
+    .header-inner{
+      max-width:1240px;
+      margin:0 auto;
+      padding:0 32px;
+      height:88px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      font-family:var(--serif);
+      font-size:30px;
+      font-weight:500;
+      letter-spacing:.12em;
+    }
+
+    .back-store{
+      position:relative;
+      font-size:12px;
+      font-weight:500;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--ink-soft);
+      padding:8px 0;
+    }
+
+    .back-store:hover{
+      color:var(--brass);
+    }
+
+    .signup-main{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:60px 24px 80px;
+    }
+
+    .signup-layout{
+      width:100%;
+      max-width:1080px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      background:var(--white);
+      border:1px solid var(--line);
+      box-shadow:0 24px 70px rgba(21,19,15,.08);
+    }
+
+    .brand-panel{
+      background:
+        linear-gradient(
+          135deg,
+          rgba(241,236,223,.95),
+          rgba(250,247,241,.98)
+        );
+      border-right:1px solid var(--line);
+      padding:65px 64px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .eyebrow{
+      color:var(--brass);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      margin-bottom:20px;
+    }
+
+    .brand-panel h1{
+      margin:0;
+      font-family:var(--serif);
+      font-size:62px;
+      line-height:.95;
+      font-weight:500;
+    }
+
+    .brand-panel h1 span{
+      display:block;
+      color:var(--brass);
+    }
+
+    .brand-copy{
+      margin:28px 0 0;
+      max-width:380px;
+      color:var(--ink-soft);
+      font-size:14px;
+      line-height:1.9;
+      font-weight:300;
+    }
+
+    .brand-line{
+      width:55px;
+      height:1px;
+      background:var(--brass-soft);
+      margin-top:38px;
+    }
+
+    .brand-caption{
+      margin-top:18px;
+      font-size:10px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:#817967;
+    }
+
+    .form-panel{
+      padding:55px 68px 60px;
+    }
+
+    .form-heading{
+      margin-bottom:28px;
+    }
+
+    .form-heading h2{
+      margin:0;
+      font-family:var(--serif);
+      font-size:42px;
+      line-height:1;
+      font-weight:500;
+    }
+
+    .form-heading p{
+      margin:12px 0 0;
+      color:var(--ink-soft);
+      font-size:13px;
+      font-weight:300;
+    }
+
+    .error{
+      border:1px solid rgba(138,106,52,.35);
+      background:#fbf7ed;
+      color:#6b522b;
+      padding:13px 15px;
+      margin-bottom:20px;
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    .field{
+      margin-bottom:17px;
+    }
+
+    .field label{
+      display:block;
+      margin-bottom:8px;
+      color:var(--ink);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .field input{
+      width:100%;
+      height:46px;
+      padding:0 15px;
+      border:1px solid var(--line);
+      background:var(--paper);
+      color:var(--ink);
+      outline:none;
+      font-size:14px;
+      font-weight:300;
+      transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+
+    .field input:focus{
+      border-color:var(--brass);
+      background:var(--white);
+      box-shadow:0 0 0 3px rgba(138,106,52,.08);
+    }
+
+    .field-errors{
+      margin-top:7px;
+      color:#6b522b;
+      font-size:11px;
+      line-height:1.5;
+    }
+
+    .signup-button{
+      width:100%;
+      height:54px;
+      margin-top:5px;
+      border:1px solid var(--black);
+      background:var(--black);
+      color:var(--white);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      transition:background .3s ease, border-color .3s ease;
+    }
+
+    .signup-button:hover{
+      background:var(--brass);
+      border-color:var(--brass);
+    }
+
+    .form-foot{
+      margin-top:25px;
+      padding-top:20px;
+      border-top:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .form-foot span{
+      color:#817967;
+      font-size:11px;
+      font-weight:300;
+    }
+
+    .form-foot a{
+      color:var(--brass);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .form-foot a:hover{
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+
+    .signup-footer{
+      border-top:1px solid var(--line);
+      padding:22px 32px;
+      text-align:center;
+      color:#817967;
+      font-size:10px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    @media(max-width:900px){
+      .signup-layout{
+        max-width:620px;
+        grid-template-columns:1fr;
+      }
+
+      .brand-panel{
+        min-height:300px;
+        padding:48px;
+        border-right:0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .brand-panel h1{
+        font-size:52px;
+      }
+
+      .brand-line,
+      .brand-caption{
+        display:none;
+      }
+
+      .form-panel{
+        padding:48px;
+      }
+    }
+
+    @media(max-width:600px){
+      .header-inner{
+        height:72px;
+        padding:0 20px;
+      }
+
+      .logo{
+        font-size:25px;
+      }
+
+      .back-store{
+        font-size:10px;
+      }
+
+      .signup-main{
+        padding:40px 16px 60px;
+      }
+
+      .brand-panel{
+        padding:40px 30px;
+      }
+
+      .brand-panel h1{
+        font-size:45px;
+      }
+
+      .form-panel{
+        padding:40px 28px 48px;
+      }
+
+      .form-heading h2{
+        font-size:36px;
+      }
+
+      .form-foot{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="signup-header">
+  <div class="header-inner">
+    <a href="/" class="logo">CORIELUX</a>
+    <a href="/" class="back-store">Back to Store</a>
+  </div>
+</header>
+
+<main class="signup-main">
+
+  <div class="signup-layout">
+
+    <section class="brand-panel">
+      <div class="eyebrow">The CorieLux Experience</div>
+
+      <h1>
+        Create Your
+        <span>Account.</span>
+      </h1>
+
+      <p class="brand-copy">
+        Join CorieLux and begin your journey.
+        Manage your orders, explore your rewards,
+        and experience luxury made personal.
+      </p>
+
+      <div class="brand-line"></div>
+
+      <div class="brand-caption">
+        Curated. Refined. Yours.
+      </div>
+    </section>
+
+    <section class="form-panel">
+
+      <div class="form-heading">
+        <h2>Sign Up</h2>
+        <p>Create your CorieLux account.</p>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="error">
+          {% for error in form.non_field_errors %}
+            {{ error }}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="{{ form.first_name.id_for_label }}">First Name</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}
+            <div class="field-errors">
+              {% for error in form.first_name.errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+          {{ form.last_name }}
+          {% if form.last_name.errors %}
+            <div class="field-errors">
+              {% for error in form.last_name.errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.email.id_for_label }}">Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+            <div class="field-errors">
+              {% for error in form.email.errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password1.id_for_label }}">Password</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}
+            <div class="field-errors">
+              {% for error in form.password1.errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}
+            <div class="field-errors">
+              {% for error in form.password2.errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="signup-button">
+          Create Account
+        </button>
+      </form>
+
+      <div class="form-foot">
+        <span>Already have an account?</span>
+        <a href="{% url 'accounts:login' %}">Sign In</a>
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="signup-footer">
+  © 2026 CorieLux · Refined Luxury
+</footer>
+
+</body>
+</html>

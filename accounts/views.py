@@ -1,7 +1,11 @@
-﻿from django.contrib.auth import login, logout
+﻿from django.contrib import messages
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
+from django.db.models import Sum
 from django.shortcuts import redirect, render
+
+from .forms import SignupForm
 
 
 def login_view(request):
@@ -24,6 +28,30 @@ def login_view(request):
     )
 
 
+def signup_view(request):
+    if request.user.is_authenticated:
+        return redirect("accounts:account")
+
+    if request.method == "POST":
+        form = SignupForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Sign Up Successful - your account has been created. Please log in.",
+            )
+            return redirect("accounts:login")
+    else:
+        form = SignupForm()
+
+    return render(
+        request,
+        "accounts/signup.html",
+        {"form": form},
+    )
+
+
 def logout_view(request):
     logout(request)
     return redirect("orders:store")
@@ -38,19 +66,84 @@ def policy_view(request):
 
 @login_required
 def account_view(request):
-    from orders.models import Order
+    from orders.models import Order, RefundRequest
+    from wallet.models import CoinTransaction, Commission, Wallet
 
-    orders = Order.objects.filter(
-        user=request.user
-    ).prefetch_related(
-        "items__product"
-    ).order_by("-created_at")
+    user = request.user
+
+    wallet, _ = Wallet.objects.get_or_create(user=user)
+
+    orders = (
+        Order.objects.filter(user=user)
+        .prefetch_related("items__product")
+        .order_by("-created_at")
+    )
+
+    recent_order = orders.first()
+    order_count = orders.count()
+
+    direct_referrals = user.referrals.all()
+    direct_referral_count = direct_referrals.count()
+
+    second_level_referral_count = user.__class__.objects.filter(
+        referred_by__in=direct_referrals
+    ).count()
+
+    pending_referral_coins = (
+        Commission.objects.filter(
+            recipient=user,
+            status="PENDING",
+        )
+        .aggregate(total=Sum("coin_amount"))["total"]
+        or 0
+    )
+
+    transactions = (
+        CoinTransaction.objects.filter(wallet=wallet)
+        .select_related("order", "commission")
+        .order_by("-created_at")
+    )
+
+    return_requests = (
+        RefundRequest.objects.filter(user=user)
+        .select_related("order")
+        .prefetch_related("order__items__product")
+        .order_by("-requested_at")
+    )
+
+    active_returns = return_requests.filter(
+        status__in=["PENDING", "APPROVED"]
+    )
+
+    return_history = return_requests.filter(
+        status__in=["REJECTED", "COMPLETED"]
+    )
+
+    # Store Credit does not have a backend model yet.
+    # Keep this at zero until the Store Credit system is implemented.
+    store_credit = 0
 
     return render(
         request,
         "7. ACCOUNT PAGE.html",
         {
             "orders": orders,
+            "recent_order": recent_order,
+            "order_count": order_count,
+
+            "wallet": wallet,
+            "available_coins": wallet.available_coins,
+            "pending_coins": wallet.pending_coins,
+            "store_credit": store_credit,
+            "transactions": transactions,
+
+            "direct_referral_count": direct_referral_count,
+            "second_level_referral_count": second_level_referral_count,
+            "pending_referral_coins": pending_referral_coins,
+
+            "return_requests": return_requests,
+            "active_returns": active_returns,
+            "return_history": return_history,
         },
     )
 

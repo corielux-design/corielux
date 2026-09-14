@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -191,7 +191,7 @@
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#efe9da;
     display:inline-flex;align-items:center;gap:48px;
   }
-  .marquee-track span::after{content:'â—†';color:var(--brass-soft);font-size:8px;margin-left:48px;}
+  .marquee-track span::after{content:'Ã¢â€”â€ ';color:var(--brass-soft);font-size:8px;margin-left:48px;}
   @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
   /* ---------- Section spacing ---------- */
@@ -1333,7 +1333,7 @@
         <div class="account-page-header">
             <span class="eyebrow">MEMBER AREA</span>
             <h1>My Account</h1>
-            <p>Welcome back, Ashton.</p>
+            <p>Welcome back, {{ user.get_full_name }}.</p>
         </div>
 
 
@@ -1343,40 +1343,40 @@
 
             <div class="account-summary-card">
                 <span class="account-summary-label">WALLET</span>
-                <strong>120.00 COINS</strong>
+                <strong>{{ available_coins|floatformat:2 }} COINS</strong>
                 <p>Available balance</p>
                 <button class="account-inline-btn" data-target="wallet">
-                    VIEW WALLET â†’
+                                        VIEW WALLET &rarr;
                 </button>
             </div>
 
 
             <div class="account-summary-card">
                 <span class="account-summary-label">STORE CREDIT</span>
-                <strong>$75.00</strong>
+                <strong>${{ store_credit|floatformat:2 }}</strong>
                 <p>Available store credit</p>
                 <button class="account-inline-btn" data-target="wallet">
-                    VIEW WALLET â†’
+                                        VIEW WALLET &rarr;
                 </button>
             </div>
 
 
             <div class="account-summary-card">
                 <span class="account-summary-label">ORDERS</span>
-                <strong>3</strong>
+                <strong>{{ order_count }}</strong>
                 <p>Lifetime orders</p>
                 <button class="account-inline-btn" data-target="orders">
-                    VIEW ORDERS â†’
+                                        VIEW ORDERS &rarr;
                 </button>
             </div>
 
 
             <div class="account-summary-card">
                 <span class="account-summary-label">REFERRALS</span>
-                <strong>35 COINS</strong>
+                <strong>{{ pending_referral_coins|floatformat:2 }} COINS</strong>
                 <p>Pending referral rewards</p>
                 <button class="account-inline-btn" data-target="referrals">
-                    VIEW REFERRALS â†’
+                                        VIEW REFERRALS &rarr;
                 </button>
             </div>
 
@@ -1390,38 +1390,82 @@
             <div class="account-block-header">
                 <div>
                     <span class="account-summary-label">RECENT ORDER</span>
-                    <h2>#COR-10283</h2>
+
+                    {% if recent_order %}
+                        <h2>#COR-{{ recent_order.id }}</h2>
+                    {% else %}
+                        <h2>No orders yet</h2>
+                    {% endif %}
                 </div>
 
                 <button class="account-text-btn" data-target="orders">
-                    VIEW ALL ORDERS â†’
+                    VIEW ALL ORDERS &rarr;
                 </button>
             </div>
 
+            {% if recent_order %}
 
-            <div class="account-order-preview">
+                <div class="account-order-preview">
 
-                <div>
-                    <span class="account-muted">PRODUCT</span>
-                    <strong>Luxury Automatic Watch</strong>
+                    <div>
+                        <span class="account-muted">PRODUCT</span>
+                        <strong>
+                            {% with item=recent_order.items.all|first %}
+                                {% if item %}
+                                    {{ item.product_name }}
+                                {% else %}
+                                    Order
+                                {% endif %}
+                            {% endwith %}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span class="account-muted">DATE</span>
+                        <strong>{{ recent_order.created_at|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div>
+                        <span class="account-muted">TOTAL</span>
+                        <strong>${{ recent_order.total|floatformat:2 }}</strong>
+                    </div>
+
+                    <div>
+                        <span class="account-muted">STATUS</span>
+                        <strong class="status-{{ recent_order.status|lower }}">
+                            {{ recent_order.get_status_display|upper }}
+                        </strong>
+                    </div>
+
                 </div>
 
-                <div>
-                    <span class="account-muted">DATE</span>
-                    <strong>18 AUG 2026</strong>
+            {% else %}
+
+                <div class="account-order-preview">
+
+                    <div>
+                        <span class="account-muted">PRODUCT</span>
+                        <strong>No orders yet</strong>
+                    </div>
+
+                    <div>
+                        <span class="account-muted">DATE</span>
+                        <strong>&mdash;</strong>
+                    </div>
+
+                    <div>
+                        <span class="account-muted">TOTAL</span>
+                        <strong>&mdash;</strong>
+                    </div>
+
+                    <div>
+                        <span class="account-muted">STATUS</span>
+                        <strong>&mdash;</strong>
+                    </div>
+
                 </div>
 
-                <div>
-                    <span class="account-muted">TOTAL</span>
-                    <strong>$100.00</strong>
-                </div>
-
-                <div>
-                    <span class="account-muted">STATUS</span>
-                    <strong class="status-shipped">SHIPPED</strong>
-                </div>
-
-            </div>
+            {% endif %}
 
         </div>
 
@@ -1543,21 +1587,21 @@
 
             <div class="wallet-card wallet-card-main">
                 <span>AVAILABLE COINS</span>
-                <strong>120.00</strong>
-                <small>â‰ˆ $120.00 USD</small>
+                <strong>{{ available_coins|floatformat:2 }}</strong>
+                <small>&asymp; ${{ available_coins|floatformat:2 }} USD</small>
             </div>
 
 
             <div class="wallet-card">
                 <span>PENDING COINS</span>
-                <strong>35.00</strong>
+                <strong>{{ pending_coins|floatformat:2 }}</strong>
                 <small>Currently in holding period</small>
             </div>
 
 
             <div class="wallet-card">
                 <span>STORE CREDIT</span>
-                <strong>$75.00</strong>
+                <strong>${{ store_credit|floatformat:2 }}</strong>
                 <small>Available for purchases</small>
             </div>
 
@@ -1589,50 +1633,48 @@
 
             <div class="transaction-list">
 
-                <div class="transaction-item">
-                    <div>
-                        <strong>+20 COINS</strong>
-                        <span>Referral reward â€” Tier 1</span>
+                {% for transaction in transactions %}
+                    <div class="transaction-item">
+                        <div>
+                            <strong>
+                                {% if transaction.transaction_type == "SPEND" or transaction.transaction_type == "CANCEL" %}
+                                    -{{ transaction.amount|floatformat:2 }} COINS
+                                {% else %}
+                                    +{{ transaction.amount|floatformat:2 }} COINS
+                                {% endif %}
+                            </strong>
+
+                            <span>
+                                {% if transaction.description %}
+                                    {{ transaction.description }}
+                                {% else %}
+                                    {{ transaction.get_transaction_type_display }}
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="transaction-status {{ transaction.status|lower }}">
+                                {{ transaction.get_status_display|upper }}
+                            </span>
+                        </div>
                     </div>
+                {% empty %}
+                    <div class="transaction-item">
+                        <div>
+                            <strong>No transactions yet</strong>
+                            <span>Your wallet activity will appear here.</span>
+                        </div>
 
-                    <div>
-                        <span class="transaction-status pending">
-                            PENDING
-                        </span>
+                        <div>
+                            <span class="transaction-status">
+                                EMPTY
+                            </span>
+                        </div>
                     </div>
-                </div>
-
-
-                <div class="transaction-item">
-                    <div>
-                        <strong>+10 COINS</strong>
-                        <span>Referral reward â€” Tier 2</span>
-                    </div>
-
-                    <div>
-                        <span class="transaction-status available">
-                            AVAILABLE
-                        </span>
-                    </div>
-                </div>
-
-
-                <div class="transaction-item">
-                    <div>
-                        <strong>-$50.00</strong>
-                        <span>Store credit purchase</span>
-                    </div>
-
-                    <div>
-                        <span class="transaction-status completed">
-                            COMPLETED
-                        </span>
-                    </div>
-                </div>
+                {% endfor %}
 
             </div>
-
-        </div>
 
     </section>
 
@@ -1759,58 +1801,180 @@
 
 
         <div class="return-tabs">
-            <button class="return-tab active">
+            <button class="return-tab active" type="button" data-return-tab="active">
                 ACTIVE RETURNS
             </button>
 
-            <button class="return-tab">
+            <button class="return-tab" type="button" data-return-tab="history">
                 RETURN HISTORY
             </button>
         </div>
 
 
-        <div class="return-card">
+        <div class="return-list" data-return-panel="active">
 
-            <div class="return-card-header">
+            {% for return_request in active_returns %}
 
-                <div>
-                    <span class="account-muted">ORDER</span>
-                    <strong>#COR-10261</strong>
+                <div class="return-card">
+
+                    <div class="return-card-header">
+
+                        <div>
+                            <span class="account-muted">ORDER</span>
+                            <strong>#COR-{{ return_request.order.id }}</strong>
+                        </div>
+
+                        <span class="return-status">
+                            {{ return_request.get_status_display|upper }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="return-card-body">
+
+                        <div>
+                            <span class="account-muted">PRODUCT</span>
+                            <strong>
+                                {% with item=return_request.order.items.all|first %}
+                                    {% if item %}
+                                        {{ item.product_name }}
+                                    {% else %}
+                                        Order
+                                    {% endif %}
+                                {% endwith %}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="account-muted">REQUESTED</span>
+                            <strong>{{ return_request.requested_at|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div>
+                            <span class="account-muted">REASON</span>
+                            <strong>
+                                {% if return_request.reason %}
+                                    {{ return_request.reason }}
+                                {% else %}
+                                    No reason provided
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <button class="account-outline-btn" type="button">
+                        VIEW RETURN
+                    </button>
+
                 </div>
 
-                <span class="return-status">
-                    UNDER REVIEW
-                </span>
+            {% empty %}
 
-            </div>
+                <div class="return-card">
+                    <div class="return-card-header">
+                        <div>
+                            <span class="account-muted">ACTIVE RETURNS</span>
+                            <strong>No active returns</strong>
+                        </div>
+                    </div>
 
-
-            <div class="return-card-body">
-
-                <div>
-                    <span class="account-muted">PRODUCT</span>
-                    <strong>Classic Gold Bracelet</strong>
+                    <div class="return-card-body">
+                        <div>
+                            <span class="account-muted">STATUS</span>
+                            <strong>No active return requests</strong>
+                        </div>
+                    </div>
                 </div>
 
-                <div>
-                    <span class="account-muted">REQUESTED</span>
-                    <strong>15 AUG 2026</strong>
-                </div>
-
-                <div>
-                    <span class="account-muted">REASON</span>
-                    <strong>Item damaged</strong>
-                </div>
-
-            </div>
-
-
-            <button class="account-outline-btn">
-                VIEW RETURN
-            </button>
+            {% endfor %}
 
         </div>
 
+
+        <div class="return-list" data-return-panel="history" style="display:none;">
+
+            {% for return_request in return_history %}
+
+                <div class="return-card">
+
+                    <div class="return-card-header">
+
+                        <div>
+                            <span class="account-muted">ORDER</span>
+                            <strong>#COR-{{ return_request.order.id }}</strong>
+                        </div>
+
+                        <span class="return-status">
+                            {{ return_request.get_status_display|upper }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="return-card-body">
+
+                        <div>
+                            <span class="account-muted">PRODUCT</span>
+                            <strong>
+                                {% with item=return_request.order.items.all|first %}
+                                    {% if item %}
+                                        {{ item.product_name }}
+                                    {% else %}
+                                        Order
+                                    {% endif %}
+                                {% endwith %}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="account-muted">REQUESTED</span>
+                            <strong>{{ return_request.requested_at|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div>
+                            <span class="account-muted">REASON</span>
+                            <strong>
+                                {% if return_request.reason %}
+                                    {{ return_request.reason }}
+                                {% else %}
+                                    No reason provided
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <button class="account-outline-btn" type="button">
+                        VIEW RETURN
+                    </button>
+
+                </div>
+
+            {% empty %}
+
+                <div class="return-card">
+                    <div class="return-card-header">
+                        <div>
+                            <span class="account-muted">RETURN HISTORY</span>
+                            <strong>No return history</strong>
+                        </div>
+                    </div>
+
+                    <div class="return-card-body">
+                        <div>
+                            <span class="account-muted">STATUS</span>
+                            <strong>No previous return requests</strong>
+                        </div>
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        </div>
 
         <div class="account-block return-request-block">
 
@@ -1906,7 +2070,7 @@
       <div class="legal-links">
         <a href="/privacy-policy/">Privacy Policy</a>|<a href="/terms/">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
       </div>
-      <p class="copyright">Â© 2026 Corielux. All Rights Reserved.</p>
+      <p class="copyright">&copy; 2026 Corielux. All Rights Reserved.</p>
     </div>
   </div>
 </footer>
@@ -1933,7 +2097,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1950,7 +2114,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1967,7 +2131,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -2227,7 +2391,7 @@ if (loginLink) {
     }
   });
 
-  // "You may also like" â€” add to bag / save to wishlist
+  // "You may also like" Ã¢â‚¬â€ add to bag / save to wishlist
   document.getElementById('recommendList').addEventListener('click', (e) => {
     const card = e.target.closest('.recommend-item');
     if(!card) return;
@@ -2245,7 +2409,7 @@ if (loginLink) {
             <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
             <p class="cart-item-stock">In Stock</p>
             <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+              <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
               <span class="qty-val">1</span>
               <button class="qty-plus" aria-label="Increase quantity">+</button>
             </div>
@@ -2280,7 +2444,7 @@ if (loginLink) {
   });
 
   document.getElementById('checkoutBtn').addEventListener('click', () => {
-    alert('Demo only â€” connect this to your checkout flow.');
+    alert('Demo only Ã¢â‚¬â€ connect this to your checkout flow.');
   });
 
   recalcTotals();
@@ -2433,7 +2597,7 @@ document.querySelector(".account-save-btn").addEventListener("click", function (
 popup.innerHTML = `
     <div class="corielux-popup-overlay">
         <div class="corielux-popup">
-            <div class="corielux-popup-icon">âœ“</div>
+            <div class="corielux-popup-icon">Ã¢Å“â€œ</div>
             <h3>Information Saved</h3>
             <p>Your profile information has been updated successfully.</p>
             <button type="button" class="corielux-popup-btn">OK</button>
@@ -2454,6 +2618,27 @@ popup.querySelector(".corielux-popup-btn").addEventListener("click", () => {
     alert("Unable to save information. Please try again.");
 });
 });
+
+// ---------------- Returns tabs ----------------
+const returnTabs = document.querySelectorAll("[data-return-tab]");
+const returnPanels = document.querySelectorAll("[data-return-panel]");
+
+if (returnTabs.length && returnPanels.length) {
+    returnTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const target = tab.dataset.returnTab;
+
+            returnTabs.forEach((item) => {
+                item.classList.toggle("active", item === tab);
+            });
+
+            returnPanels.forEach((panel) => {
+                panel.style.display =
+                    panel.dataset.returnPanel === target ? "" : "none";
+            });
+        });
+    });
+}
 </script>
 
 
@@ -2583,6 +2768,11 @@ popup.querySelector(".corielux-popup-btn").addEventListener("click", () => {
 </script>
 </body>
 </html>
+
+
+
+
+
 
 
 
