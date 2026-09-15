@@ -1182,7 +1182,7 @@ async function renderItems(cfg){
 
     const escapeHtml = (value) => {
       const div = document.createElement('div');
-      div.textContent = value ?? '';
+      div.textContent = value ? '';
       return div.innerHTML;
     };
 
@@ -1341,7 +1341,7 @@ async function renderInquiries(){
 
     const escapeHtml = (value) => {
       const div = document.createElement('div');
-      div.textContent = value ?? '';
+      div.textContent = value ? '';
       return div.innerHTML;
     };
 
@@ -1684,7 +1684,7 @@ if(refreshInquiriesBtn){
 }
 
 function escapeHtml(value) {
-    return String(value ?? "")
+    return String(value ? "")
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
@@ -1735,7 +1735,7 @@ async function editProduct(productId) {
     document.getElementById('productPrice').value =
       product.price || '';
     document.getElementById('productStock').value =
-      product.stock ?? 0;
+      product.stock ? 0;
     document.getElementById('productDescription').value =
       product.description || '';
     document.getElementById('productActive').checked =

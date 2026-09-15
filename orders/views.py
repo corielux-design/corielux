@@ -352,160 +352,25 @@ def checkout_view(request):
     )
 
     if request.method == "GET":
-        csrf_token = get_token(request)
+        checkout_items = [
+            {
+                "product": item.product,
+                "quantity": item.quantity,
+                "line_total": item.product.price * item.quantity,
+            }
+            for item in items
+        ]
 
-        html = f"""
-        <h1>Checkout</h1>
-
-        <h2>Shipping Information</h2>
-
-        <form method="post">
-            <input type="hidden"
-                   name="csrfmiddlewaretoken"
-                   value="{csrf_token}">
-
-            <p>
-                <label>
-                    Full Name<br>
-                    <input type="text"
-                           name="full_name"
-                           required>
-                </label>
-            </p>
-
-            <p>
-                <label>
-                    Phone<br>
-                    <input type="text"
-                           name="phone"
-                           required>
-                </label>
-            </p>
-
-            <p>
-                <label>
-                    Address<br>
-                    <textarea name="address"
-                              rows="4"
-                              required></textarea>
-                </label>
-            </p>
-
-            <p>
-                <label>
-                    City<br>
-                    <input type="text"
-                           name="city"
-                           required>
-                </label>
-            </p>
-
-            <p>
-                <label>
-                    Province<br>
-                    <input type="text"
-                           name="province"
-                           required>
-                </label>
-            </p>
-
-            <p>
-                <label>
-                    Postal Code<br>
-                    <input type="text"
-                           name="postal_code"
-                           required>
-                </label>
-            </p>
-
-            <h2>Order Summary</h2>
-        """
-
-        for item in items:
-            html += f"""
-            <p>
-                {item.product.name}
-                x {item.quantity}
-                - ${item.product.price * item.quantity}
-            </p>
-            """
-
-        html += f"""
-            <hr>
-
-            <h2>Subtotal: ${subtotal}</h2>
-            <h2>Shipping: $0.00</h2>
-            <h2>Total: ${subtotal}</h2>
-
-            <h3>Wallet</h3>
-
-            <p>
-                Available coins:
-                <strong>{available_coins}</strong>
-            </p>
-
-            <p>
-                <label>
-                    Coins to use<br>
-                    <input type="number"
-                           name="coins_used"
-                           value="0.00"
-                           min="0"
-                           max="{min(available_coins, subtotal)}"
-                           step="0.01">
-                </label>
-            </p>
-
-            <p>
-                1 coin = $1.00
-            </p>
-
-            <p>
-                Use 0 coins to pay entirely with PayPal or Xendit.
-                Use the full order total to pay entirely with coins.
-            </p>
-
-            <h3>Payment Method</h3>
-
-            <label>
-                <input type="radio"
-                       name="payment_method"
-                       value="PAYPAL"
-                       checked>
-                PayPal
-            </label>
-
-            <br>
-
-            <label>
-                <input type="radio"
-                       name="payment_method"
-                       value="XENDIT">
-                Xendit
-            </label>
-
-            <br>
-
-            <label>
-                <input type="radio"
-                       name="payment_method"
-                       value="COINS">
-                Coins
-            </label>
-
-            <br><br>
-
-            <button type="submit">
-                Place Order
-            </button>
-        </form>
-
-        <p>
-            <a href="/cart/">Back to Cart</a>
-        </p>
-        """
-
-        return HttpResponse(html)
+        return render(
+            request,
+            "checkout.html",
+            {
+                "items": checkout_items,
+                "subtotal": subtotal,
+                "available_coins": available_coins,
+                "max_coins": min(available_coins, subtotal),
+            },
+        )
 
     payment_method = request.POST.get(
         "payment_method"
@@ -1367,12 +1232,30 @@ def product_detail(request, product_id):
         .order_by("-id")[:4]
     )
 
+    cart, _ = Cart.objects.get_or_create(
+        user=request.user
+    )
+
+    cart_product_ids = cart.items.values_list(
+        "product_id",
+        flat=True,
+    )
+
+    cart_recommendations = (
+        Product.objects
+        .filter(is_active=True)
+        .exclude(id=product.id)
+        .exclude(id__in=cart_product_ids)
+        .order_by("-id")[:3]
+    )
+
     return render(
         request,
         "3. PRODUCT PAGE.html",
         {
             "product": product,
             "related_products": related_products,
+            "cart_recommendations": cart_recommendations,
         },
     )
 

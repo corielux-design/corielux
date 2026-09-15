@@ -191,7 +191,7 @@
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#efe9da;
     display:inline-flex;align-items:center;gap:48px;
   }
-  .marquee-track span::after{content:'Ã¢â€”â€ ';color:var(--brass-soft);font-size:8px;margin-left:48px;}
+  .marquee-track span::after{content:'◆';color:var(--brass-soft);font-size:8px;margin-left:48px;}
   @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
   /* ---------- Section spacing ---------- */
@@ -1164,7 +1164,7 @@
       </div>
 
       <a href="#" class="referral-text-link">
-        VIEW WALLET Ã¢â€ â€™
+        VIEW WALLET →
       </a>
     </div>
 
@@ -1341,7 +1341,7 @@
       </div>
 
       <a href="#" class="referral-text-link">
-        VIEW ALL Ã¢â€ â€™
+        VIEW ALL →
       </a>
 
     </div>
@@ -1377,7 +1377,7 @@
           {% if commission.status == "AVAILABLE" %}
             ?
           {% elif commission.status == "CANCELLED" %}
-            Ã—
+            ×
           {% else %}
             +
           {% endif %}
@@ -1429,7 +1429,7 @@
           </span>
         </div>
 
-        <time>â€”</time>
+        <time>—</time>
 
       </div>
 
@@ -1637,7 +1637,7 @@
       <div class="legal-links">
         <a href="/privacy-policy/">Privacy Policy</a>|<a href="/terms/">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
       </div>
-      <p class="copyright">Ã‚Â© 2026 Corielux. All Rights Reserved.</p>
+      <p class="copyright">© 2026 Corielux. All Rights Reserved.</p>
     </div>
   </div>
 </footer>
@@ -1664,7 +1664,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1681,7 +1681,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1698,7 +1698,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1806,8 +1806,8 @@
       msg.textContent = 'Password must be at least 8 characters.';
       return;
     }
-    // Placeholder success state Ã¢â‚¬â€ replace with real API call.
-    msg.textContent = `Welcome to Corielux, ${email}. (Demo only Ã¢â‚¬â€ connect this form to your backend.)`;
+    // Placeholder success state — replace with real API call.
+    msg.textContent = `Welcome to Corielux, ${email}. (Demo only — connect this form to your backend.)`;
     form.reset();
   });
 
@@ -1926,7 +1926,7 @@
     }
   });
 
-  // "You may also like" Ã¢â‚¬â€ add to bag / save to wishlist
+  // "You may also like" — add to bag / save to wishlist
   document.getElementById('recommendList').addEventListener('click', (e) => {
     const card = e.target.closest('.recommend-item');
     if(!card) return;
@@ -1944,7 +1944,7 @@
             <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
             <p class="cart-item-stock">In Stock</p>
             <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+              <button class="qty-minus" aria-label="Decrease quantity">-</button>
               <span class="qty-val">1</span>
               <button class="qty-plus" aria-label="Increase quantity">+</button>
             </div>
@@ -1979,7 +1979,7 @@
   });
 
   document.getElementById('checkoutBtn').addEventListener('click', () => {
-    alert('Demo only Ã¢â‚¬â€ connect this to your checkout flow.');
+    alert('Demo only — connect this to your checkout flow.');
   });
 
   recalcTotals();
@@ -1998,7 +1998,7 @@
     buttons.forEach(button => {
       const originalText = button.innerText;
 
-      button.innerText = "COPIED Ã¢Å“â€œ";
+      button.innerText = "COPIED ✓";
 
       setTimeout(() => {
         button.innerText = originalText;

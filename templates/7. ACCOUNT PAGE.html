@@ -191,7 +191,7 @@
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#efe9da;
     display:inline-flex;align-items:center;gap:48px;
   }
-  .marquee-track span::after{content:'Ã¢â€”â€ ';color:var(--brass-soft);font-size:8px;margin-left:48px;}
+  .marquee-track span::after{content:'◆';color:var(--brass-soft);font-size:8px;margin-left:48px;}
   @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
   /* ---------- Section spacing ---------- */
@@ -1346,7 +1346,7 @@
                 <strong>{{ available_coins|floatformat:2 }} COINS</strong>
                 <p>Available balance</p>
                 <button class="account-inline-btn" data-target="wallet">
-                                        VIEW WALLET &rarr;
+                                        VIEW WALLET →
                 </button>
             </div>
 
@@ -1356,7 +1356,7 @@
                 <strong>${{ store_credit|floatformat:2 }}</strong>
                 <p>Available store credit</p>
                 <button class="account-inline-btn" data-target="wallet">
-                                        VIEW WALLET &rarr;
+                                        VIEW WALLET →
                 </button>
             </div>
 
@@ -1399,7 +1399,7 @@
                 </div>
 
                 <button class="account-text-btn" data-target="orders">
-                    VIEW ALL ORDERS &rarr;
+                    VIEW ALL →
                 </button>
             </div>
 
@@ -2097,7 +2097,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -2114,7 +2114,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -2131,7 +2131,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -2391,7 +2391,7 @@ if (loginLink) {
     }
   });
 
-  // "You may also like" Ã¢â‚¬â€ add to bag / save to wishlist
+  // "You may also like" — add to bag / save to wishlist
   document.getElementById('recommendList').addEventListener('click', (e) => {
     const card = e.target.closest('.recommend-item');
     if(!card) return;
@@ -2409,7 +2409,7 @@ if (loginLink) {
             <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
             <p class="cart-item-stock">In Stock</p>
             <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">Ã¢â‚¬â€œ</button>
+              <button class="qty-minus" aria-label="Decrease quantity">-</button>
               <span class="qty-val">1</span>
               <button class="qty-plus" aria-label="Increase quantity">+</button>
             </div>
@@ -2444,7 +2444,7 @@ if (loginLink) {
   });
 
   document.getElementById('checkoutBtn').addEventListener('click', () => {
-    alert('Demo only Ã¢â‚¬â€ connect this to your checkout flow.');
+    alert('Demo only — connect this to your checkout flow.');
   });
 
   recalcTotals();
@@ -2597,7 +2597,7 @@ document.querySelector(".account-save-btn").addEventListener("click", function (
 popup.innerHTML = `
     <div class="corielux-popup-overlay">
         <div class="corielux-popup">
-            <div class="corielux-popup-icon">Ã¢Å“â€œ</div>
+            <div class="corielux-popup-icon">✓</div>
             <h3>Information Saved</h3>
             <p>Your profile information has been updated successfully.</p>
             <button type="button" class="corielux-popup-btn">OK</button>

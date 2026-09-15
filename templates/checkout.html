@@ -1,0 +1,606 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — CorieLux</title>
+
+    <style>
+        :root {
+            --ink: #171717;
+            --muted: #777;
+            --line: #deded9;
+            --soft: #f7f7f4;
+            --brass: #9a7b42;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .checkout-header {
+            height: 82px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5vw;
+        }
+
+        .brand {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 25px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .secure {
+            font-size: 10px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .checkout-page {
+            width: min(1180px, 90%);
+            margin: 55px auto 90px;
+        }
+
+        .page-heading {
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--brass);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            font-size: clamp(38px, 5vw, 58px);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(340px, .75fr);
+            gap: 70px;
+            align-items: start;
+        }
+
+        .section {
+            margin-bottom: 42px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 13px;
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            font-size: 10px;
+            color: var(--brass);
+            letter-spacing: .12em;
+        }
+
+        h2 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 25px;
+            font-weight: 400;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .required {
+            color: var(--brass);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #cfcfca;
+            background: #fff;
+            color: var(--ink);
+            border-radius: 0;
+            padding: 14px 13px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--ink);
+        }
+
+        textarea {
+            min-height: 112px;
+            resize: vertical;
+        }
+
+        .summary-card {
+            background: var(--soft);
+            padding: 28px;
+            position: sticky;
+            top: 25px;
+        }
+
+        .summary-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 400;
+            margin: 0 0 25px;
+        }
+
+        .product-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .product-row {
+            display: flex;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .product-image {
+            width: 72px;
+            height: 84px;
+            flex: none;
+            background: #eaeae6;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            font-size: 8px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-name {
+            margin: 2px 0 7px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-weight: 400;
+        }
+
+        .product-meta {
+            margin: 0;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .product-price {
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            font-size: 13px;
+        }
+
+        .totals {
+            margin-top: 23px;
+        }
+
+        .total-row.grand {
+            border-top: 1px solid var(--ink);
+            margin-top: 12px;
+            padding-top: 18px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+        }
+
+        .wallet-box {
+            border: 1px solid var(--line);
+            padding: 22px;
+            background: var(--soft);
+        }
+
+        .wallet-balance {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+        }
+
+        .wallet-label {
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .wallet-value {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+        }
+
+        .wallet-note {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .payment-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border: 1px solid var(--line);
+            padding: 17px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .payment-option input {
+            width: auto;
+        }
+
+        .payment-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .payment-name {
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .payment-description {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .place-order {
+            width: 100%;
+            border: 0;
+            background: var(--ink);
+            color: #fff;
+            padding: 17px 20px;
+            margin-top: 25px;
+            font-size: 11px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .place-order:hover {
+            background: var(--brass);
+        }
+
+        .back-cart {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 10px;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 3px;
+        }
+
+        @media (max-width: 850px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .checkout-header {
+                height: 70px;
+                padding: 0 5%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .secure {
+                font-size: 8px;
+            }
+
+            .checkout-page {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .summary-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="checkout-header">
+    <a href="/" class="brand">CorieLux</a>
+    <span class="secure">Secure Checkout</span>
+</header>
+
+<main class="checkout-page">
+
+    <div class="page-heading">
+        <div class="eyebrow">CorieLux Collection</div>
+        <h1>Checkout</h1>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="checkout-grid">
+
+            <div>
+
+                <section class="section">
+                    <div class="section-title">
+                        <span class="section-number">01</span>
+                        <h2>Shipping Information</h2>
+                    </div>
+
+                    <div class="field-grid">
+
+                        <div class="field full">
+                            <label>Full Name <span class="required">*</span></label>
+                            <input type="text" name="full_name" autocomplete="name" required>
+                        </div>
+
+                        <div class="field full">
+                            <label>Phone <span class="required">*</span></label>
+                            <input type="tel" name="phone" autocomplete="tel" required>
+                        </div>
+
+                        <div class="field full">
+                            <label>Address <span class="required">*</span></label>
+                            <textarea name="address" autocomplete="street-address" required></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label>City <span class="required">*</span></label>
+                            <input type="text" name="city" autocomplete="address-level2" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Province / State <span class="required">*</span></label>
+                            <input type="text" name="province" autocomplete="address-level1" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Postal Code <span class="required">*</span></label>
+                            <input type="text" name="postal_code" autocomplete="postal-code" required>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-title">
+                        <span class="section-number">02</span>
+                        <h2>Wallet</h2>
+                    </div>
+
+                    <div class="wallet-box">
+
+                        <div class="wallet-balance">
+                            <span class="wallet-label">Available Coins</span>
+                            <span class="wallet-value">{{ available_coins }}</span>
+                        </div>
+
+                        <div class="field">
+                            <label>Coins to Use</label>
+                            <input
+                                type="number"
+                                name="coins_used"
+                                value="0.00"
+                                min="0"
+                                max="{{ max_coins }}"
+                                step="0.01"
+                            >
+                        </div>
+
+                        <p class="wallet-note">
+                            1 coin = $1.00. Use 0 coins to pay entirely
+                            with an external payment method. To pay
+                            entirely with coins, use the full order total.
+                        </p>
+
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-title">
+                        <span class="section-number">03</span>
+                        <h2>Payment</h2>
+                    </div>
+
+                    <div class="payment-list">
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="PAYPAL" checked>
+                            <span class="payment-copy">
+                                <span class="payment-name">PayPal</span>
+                                <span class="payment-description">
+                                    Secure international payment
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="XENDIT">
+                            <span class="payment-copy">
+                                <span class="payment-name">Xendit</span>
+                                <span class="payment-description">
+                                    Local payment option
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="COINS">
+                            <span class="payment-copy">
+                                <span class="payment-name">CorieLux Coins</span>
+                                <span class="payment-description">
+                                    Pay using your available wallet balance
+                                </span>
+                            </span>
+                        </label>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <aside>
+                <div class="summary-card">
+
+                    <h2 class="summary-title">Your Order</h2>
+
+                    <div class="product-list">
+
+                        {% for item in items %}
+                        <div class="product-row">
+
+                            <div class="product-image">
+                                {% if item.product.image %}
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product.name }}"
+                                    >
+                                {% else %}
+                                    <div class="no-image">No image</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="product-info">
+                                <p class="product-name">
+                                    {{ item.product.name }}
+                                </p>
+
+                                <p class="product-meta">
+                                    Quantity {{ item.quantity }}
+                                </p>
+                            </div>
+
+                            <div class="product-price">
+                                ${{ item.line_total|floatformat:2 }}
+                            </div>
+
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="totals">
+
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span>${{ subtotal|floatformat:2 }}</span>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Shipping</span>
+                            <span>$0.00</span>
+                        </div>
+
+                        <div class="total-row grand">
+                            <span>Total</span>
+                            <span>${{ subtotal|floatformat:2 }}</span>
+                        </div>
+
+                    </div>
+
+                    <button class="place-order" type="submit">
+                        Place Order
+                    </button>
+
+                    <a class="back-cart" href="/cart/">
+                        ← Back to Cart
+                    </a>
+
+                </div>
+            </aside>
+
+        </div>
+    </form>
+
+</main>
+
+</body>
+</html>

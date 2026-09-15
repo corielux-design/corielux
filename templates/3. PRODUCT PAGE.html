@@ -8,7 +8,7 @@
 <!-- Django CSRF token for cart/payment POST requests -->
 <meta name="csrf-token" content="{{ csrf_token }}">
 
-<title>Product â€” CORIELUX</title>
+<title>Product — CORIELUX</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1517,7 +1517,7 @@ footer{
         {% if product.stock > 0 %}
 
           <p class="product-stock">
-            In Stock â€” Ships within 2 business days
+            In Stock — Ships within 2 business days
           </p>
 
         {% else %}
@@ -2064,7 +2064,7 @@ footer{
 
 
       <p class="copyright">
-        Â© 2026 Corielux. All Rights Reserved.
+        © 2026 Corielux. All Rights Reserved.
       </p>
 
     </div>
@@ -2242,147 +2242,109 @@ footer{
 
     <div id="recommendList">
 
-      <div
-        class="recommend-item"
-        data-name="Cashmere Scarf"
-        data-price="123"
-      >
+  {% for recommendation in cart_recommendations %}
 
-        <div class="asset"></div>
+    <div
+      class="recommend-item"
+      data-product-id="{{ recommendation.id }}"
+      data-name="{{ recommendation.name }}"
+      data-price="{{ recommendation.price }}"
+    >
 
-        <div class="recommend-body">
+      <div class="asset">
 
-          <h4>
-            Cashmere Scarf
-          </h4>
+        {% if recommendation.image %}
 
-          <p class="recommend-price">
-            $ 123.00
-          </p>
+          <img
+            src="{{ recommendation.image.url }}"
+            alt="{{ recommendation.name }}"
+            loading="lazy"
+            style="width:100%;height:100%;object-fit:cover;"
+          >
 
-          <div class="recommend-actions">
+        {% else %}
 
-            <button class="add-btn">
-              Add+
-            </button>
-
-            <button
-              class="heart-btn"
-              aria-label="Save to wishlist"
-            >
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-              >
-                <path d="M12 21s-7.5-4.7-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/>
-              </svg>
-
-            </button>
-
+          <div
+            style="
+              width:100%;
+              height:100%;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              background:#f4f4f2;
+              color:#777;
+              font-size:10px;
+              text-transform:uppercase;
+              letter-spacing:.08em;
+              text-align:center;
+            "
+          >
+            No image
           </div>
 
-        </div>
+        {% endif %}
 
       </div>
 
+      <div class="recommend-body">
 
-      <div
-        class="recommend-item"
-        data-name="Leather Belt"
-        data-price="123"
-      >
+        <h4>
+          {{ recommendation.name }}
+        </h4>
 
-        <div class="asset"></div>
+        <p class="recommend-price">
+          $ {{ recommendation.price|floatformat:2 }}
+        </p>
 
-        <div class="recommend-body">
+        <div class="recommend-actions">
 
-          <h4>
-            Leather Belt
-          </h4>
+          <button
+            class="add-btn"
+            type="button"
+            data-product-id="{{ recommendation.id }}"
+          >
+            Add+
+          </button>
 
-          <p class="recommend-price">
-            $ 123.00
-          </p>
+          <button
+            class="heart-btn"
+            type="button"
+            aria-label="Save to wishlist"
+            data-product-id="{{ recommendation.id }}"
+          >
 
-          <div class="recommend-actions">
-
-            <button class="add-btn">
-              Add+
-            </button>
-
-            <button
-              class="heart-btn"
-              aria-label="Save to wishlist"
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
             >
+              <path d="M12 21s-7.5-4.7-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/>
+            </svg>
 
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-              >
-                <path d="M12 21s-7.5-4.7-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/>
-              </svg>
-
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <div
-        class="recommend-item"
-        data-name="Silk Tie"
-        data-price="123"
-      >
-
-        <div class="asset"></div>
-
-        <div class="recommend-body">
-
-          <h4>
-            Silk Tie
-          </h4>
-
-          <p class="recommend-price">
-            $ 123.00
-          </p>
-
-          <div class="recommend-actions">
-
-            <button class="add-btn">
-              Add+
-            </button>
-
-            <button
-              class="heart-btn"
-              aria-label="Save to wishlist"
-            >
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-              >
-                <path d="M12 21s-7.5-4.7-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/>
-              </svg>
-
-            </button>
-
-          </div>
+          </button>
 
         </div>
 
       </div>
 
     </div>
+
+  {% empty %}
+
+    <p
+      style="
+        font-size:13px;
+        color:#777;
+        padding:14px 0;
+      "
+    >
+      No recommendations available.
+    </p>
+
+  {% endfor %}
+
+</div>
 
 
     <div class="cart-checkout">
@@ -2826,7 +2788,7 @@ function createCartItem(item){
   );
 
   minus.textContent =
-    "â€“";
+    "-";
 
 
   const qty =
@@ -3653,6 +3615,111 @@ addToBagBtn?.addEventListener(
 
 
 /* =========================================================
+   CART DRAWER RECOMMENDATIONS
+   ========================================================= */
+
+document
+  .querySelectorAll(".recommend-item .add-btn")
+  .forEach(
+    (button) => {
+
+      button.addEventListener(
+        "click",
+        async () => {
+
+          const productId =
+            button.dataset.productId;
+
+          if(!productId){
+            console.error(
+              "Recommendation product ID is missing."
+            );
+            return;
+          }
+
+          try{
+
+            button.disabled = true;
+
+            const formData =
+              new FormData();
+
+            formData.append(
+              "quantity",
+              "1"
+            );
+
+            const addUrl =
+              "{% url 'orders:add_to_cart' 0 %}"
+              .replace(
+                "/0/",
+                `/${productId}/`
+              );
+
+            const response =
+              await fetch(
+                addUrl,
+                {
+                  method:"POST",
+
+                  body:formData,
+
+                  credentials:
+                    "same-origin",
+
+                  headers:{
+                    "X-CSRFToken":
+                      csrfToken,
+
+                    "X-Requested-With":
+                      "XMLHttpRequest"
+                  }
+                }
+              );
+
+            if(!response.ok){
+
+              if(response.status === 403){
+                throw new Error(
+                  "Security verification failed. Please refresh the page and try again."
+                );
+              }
+
+              if(response.status === 400){
+                throw new Error(
+                  "Unable to add this product. Please check stock."
+                );
+              }
+
+              throw new Error(
+                "Unable to add this product to your bag."
+              );
+
+            }
+
+            await loadCart();
+
+          }catch(error){
+
+            console.error(
+              "Recommendation add-to-cart error:",
+              error
+            );
+
+          }finally{
+
+            button.disabled = false;
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
    BUY NOW
    ========================================================= */
 
@@ -4025,10 +4092,4 @@ updateWishlistCount();
 </script>
 </body>
 </html>
-
-
-
-
-
-
 

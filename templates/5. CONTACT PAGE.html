@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us â€” CORIELUX</title>
+<title>About Us — CORIELUX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -191,7 +191,7 @@
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#efe9da;
     display:inline-flex;align-items:center;gap:48px;
   }
-  .marquee-track span::after{content:'â—†';color:var(--brass-soft);font-size:8px;margin-left:48px;}
+  .marquee-track span::after{content:'◆';color:var(--brass-soft);font-size:8px;margin-left:48px;}
   @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
   /* ---------- Section spacing ---------- */
@@ -1143,7 +1143,7 @@
       <div class="legal-links">
         <a href="/privacy-policy/">Privacy Policy</a>|<a href="/terms/">Terms &amp; Conditions</a>|<a href="#">Cookies</a>
       </div>
-      <p class="copyright">Â© 2026 Corielux. All Rights Reserved.</p>
+      <p class="copyright">© 2026 Corielux. All Rights Reserved.</p>
     </div>
   </div>
 </footer>
@@ -1170,7 +1170,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1187,7 +1187,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1204,7 +1204,7 @@
           <p class="cart-item-price">$ 123.00</p>
           <p class="cart-item-stock">In Stock</p>
           <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+            <button class="qty-minus" aria-label="Decrease quantity">-</button>
             <span class="qty-val">1</span>
             <button class="qty-plus" aria-label="Increase quantity">+</button>
           </div>
@@ -1396,8 +1396,8 @@ if(contactForm){
         msg.textContent = 'Password must be at least 8 characters.';
         return;
       }
-      // Placeholder success state â€” replace with real API call.
-      msg.textContent = `Welcome to Corielux, ${email}. (Demo only â€” connect this form to your backend.)`;
+      // Placeholder success state — replace with real API call.
+      msg.textContent = `Welcome to Corielux, ${email}. (Demo only — connect this form to your backend.)`;
       form.reset();
     });
   }
@@ -1520,7 +1520,7 @@ if(contactForm){
     }
   });
 
-  // "You may also like" â€” add to bag / save to wishlist
+  // "You may also like" — add to bag / save to wishlist
   document.getElementById('recommendList').addEventListener('click', (e) => {
     const card = e.target.closest('.recommend-item');
     if(!card) return;
@@ -1538,7 +1538,7 @@ if(contactForm){
             <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
             <p class="cart-item-stock">In Stock</p>
             <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+              <button class="qty-minus" aria-label="Decrease quantity">-</button>
               <span class="qty-val">1</span>
               <button class="qty-plus" aria-label="Increase quantity">+</button>
             </div>
@@ -1649,7 +1649,7 @@ if(contactForm){
             <p class="cart-item-price">$ ${pdpProduct.price.toFixed(2)}</p>
             <p class="cart-item-stock">In Stock</p>
             <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">â€“</button>
+              <button class="qty-minus" aria-label="Decrease quantity">-</button>
               <span class="qty-val">${qty}</span>
               <button class="qty-plus" aria-label="Increase quantity">+</button>
             </div>
