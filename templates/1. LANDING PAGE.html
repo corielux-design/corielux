@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="csrf-token" content="{{ csrf_token }}">
 <title>CORIELUX Home Page</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -602,7 +603,7 @@
     <p>Quiet, enduring pieces made from natural materials — designed to be lived in, not just looked at.</p>
     <div class="hero-ctas">
       <a href="/shop/" class="btn btn-primary">Shop Now</a>
-      
+
     </div>
   </div>
   <button class="scroll-dot" aria-label="Scroll down" id="scrollDot">
@@ -811,59 +812,7 @@
     </div>
 
     <!-- BAG LIST -->
-    <div id="bagList">
-      <div class="cart-item" data-price="123" data-qty="1">
-        <div class="asset"><!-- ASSET: products/product-1.jpg --><span class="asset__tag" style="font-size:9px;">product-1.jpg</span></div>
-        <div class="cart-item-body">
-          <h4>Wool Overcoat</h4>
-          <p class="cart-item-price">$ 123.00</p>
-          <p class="cart-item-stock">In Stock</p>
-          <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">-</button>
-            <span class="qty-val">1</span>
-            <button class="qty-plus" aria-label="Increase quantity">+</button>
-          </div>
-          <div class="cart-item-links">
-            <button class="move-to-wishlist">Wishlist</button>
-            <button class="remove-item">Remove</button>
-          </div>
-        </div>
-      </div>
-      <div class="cart-item" data-price="123" data-qty="1">
-        <div class="asset"><!-- ASSET: products/product-2.jpg --><span class="asset__tag" style="font-size:9px;">product-2.jpg</span></div>
-        <div class="cart-item-body">
-          <h4>Linen Shirt</h4>
-          <p class="cart-item-price">$ 123.00</p>
-          <p class="cart-item-stock">In Stock</p>
-          <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">-</button>
-            <span class="qty-val">1</span>
-            <button class="qty-plus" aria-label="Increase quantity">+</button>
-          </div>
-          <div class="cart-item-links">
-            <button class="move-to-wishlist">Wishlist</button>
-            <button class="remove-item">Remove</button>
-          </div>
-        </div>
-      </div>
-      <div class="cart-item" data-price="123" data-qty="1">
-        <div class="asset"><!-- ASSET: products/product-3.jpg --><span class="asset__tag" style="font-size:9px;">product-3.jpg</span></div>
-        <div class="cart-item-body">
-          <h4>Suede Boot</h4>
-          <p class="cart-item-price">$ 123.00</p>
-          <p class="cart-item-stock">In Stock</p>
-          <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">-</button>
-            <span class="qty-val">1</span>
-            <button class="qty-plus" aria-label="Increase quantity">+</button>
-          </div>
-          <div class="cart-item-links">
-            <button class="move-to-wishlist">Wishlist</button>
-            <button class="remove-item">Remove</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="bagList"></div>
 
     <!-- WISHLIST LIST (hidden by default) -->
     <div id="wishlistList" style="display:none;">
@@ -880,46 +829,33 @@
 
     <p class="recommend-title">You May Also Like</p>
     <div id="recommendList">
-      <div class="recommend-item" data-name="Cashmere Scarf" data-price="123">
-        <div class="asset"><!-- ASSET: products/rec-1.jpg --></div>
-        <div class="recommend-body">
-          <h4>Cashmere Scarf</h4>
-          <p class="recommend-price">$ 123.00</p>
-          <div class="recommend-actions">
-            <button class="add-btn">Add+</button>
-            <button class="heart-btn" aria-label="Save to wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="recommend-item" data-name="Leather Belt" data-price="123">
-        <div class="asset"><!-- ASSET: products/rec-2.jpg --></div>
-        <div class="recommend-body">
-          <h4>Leather Belt</h4>
-          <p class="recommend-price">$ 123.00</p>
-          <div class="recommend-actions">
-            <button class="add-btn">Add+</button>
-            <button class="heart-btn" aria-label="Save to wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="recommend-item" data-name="Silk Tie" data-price="123">
-        <div class="asset"><!-- ASSET: products/rec-3.jpg --></div>
-        <div class="recommend-body">
-          <h4>Silk Tie</h4>
-          <p class="recommend-price">$ 123.00</p>
-          <div class="recommend-actions">
-            <button class="add-btn">Add+</button>
-            <button class="heart-btn" aria-label="Save to wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
-            </button>
-          </div>
-        </div>
+{% for recommendation in cart_recommendations %}
+  <div class="recommend-item"
+       data-product-id="{{ recommendation.id }}"
+       data-name="{{ recommendation.name }}"
+       data-price="{{ recommendation.price }}">
+    <div class="asset">
+      {% if recommendation.image %}
+        <img src="{{ recommendation.image.url }}" alt="{{ recommendation.name }}">
+      {% endif %}
+    </div>
+    <div class="recommend-body">
+      <h4>{{ recommendation.name }}</h4>
+      <p class="recommend-price">$ {{ recommendation.price }}</p>
+      <div class="recommend-actions">
+        <button class="add-btn" type="button">Add+</button>
+        <button class="heart-btn" type="button" aria-label="Save to wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 8.7c0 5.5-8.8 10.2-8.8 10.2S3.2 14.2 3.2 8.7A5.2 5.2 0 0 1 8.4 3.5c1.3 0 2.6.5 3.6 1.5 1-1 2.3-1.5 3.6-1.5a5.2 5.2 0 0 1 5.2 5.2Z"></path>
+          </svg>
+        </button>
       </div>
     </div>
+  </div>
+{% empty %}
+  <p class="cart-empty">No recommendations available.</p>
+{% endfor %}
+</div>
 
     <div class="cart-checkout">
       <button class="btn btn-dark" id="checkoutBtn">Checkout</button>
@@ -928,6 +864,69 @@
 </aside>
 
 <script>
+  // Add recommended product to the real database cart
+  document.querySelectorAll("#recommendList .add-btn").forEach(button => {
+    button.addEventListener("click", async (e) => {
+      const card = e.currentTarget.closest(".recommend-item");
+      const productId = card?.dataset.productId;
+
+      if(!productId){
+        console.error("Recommendation product ID is missing.");
+        return;
+      }
+
+      try{
+        button.disabled = true;
+
+        const formData = new FormData();
+        formData.append("quantity", "1");
+
+        const addUrl = "{% url 'orders:add_to_cart' 0 %}".replace(
+          "/0/",
+          `/${productId}/`
+        );
+
+        const response = await fetch(addUrl, {
+          method: "POST",
+          body: formData,
+          credentials: "same-origin",
+          headers: {
+            "X-CSRFToken": csrfToken,
+            "X-Requested-With": "XMLHttpRequest"
+          }
+        });
+
+        if(!response.ok){
+          if(response.status === 403){
+            throw new Error(
+              "Security verification failed. Please refresh the page and try again."
+            );
+          }
+
+          if(response.status === 400){
+            throw new Error(
+              "Unable to add this product. Please check stock."
+            );
+          }
+
+          throw new Error(
+            "Unable to add this product to your bag."
+          );
+        }
+
+        await loadCart();
+
+      }catch(error){
+        console.error(
+          "Recommendation add-to-cart error:",
+          error
+        );
+      }finally{
+        button.disabled = false;
+      }
+    });
+  });
+
   // Mobile menu toggle
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.querySelector('.nav-links');
@@ -971,176 +970,345 @@
     alert('Hook this up to your login page/modal.');
   });
 
-  // ---------------- Cart / Wishlist Drawer ----------------
-  const drawer = document.getElementById('cartDrawer');
-  const overlay = document.getElementById('drawerOverlay');
-  const cartClose = document.getElementById('cartClose');
-  const bagIconBtn = document.getElementById('bagIconBtn');
-  const wishlistIconBtn = document.getElementById('wishlistIconBtn');
-  const tabBag = document.getElementById('tabBag');
-  const tabWishlist = document.getElementById('tabWishlist');
-  const bagList = document.getElementById('bagList');
-  const wishlistList = document.getElementById('wishlistList');
-  const wishlistEmptyMsg = document.getElementById('wishlistEmptyMsg');
-  const bagCountEl = document.getElementById('bagCount');
-  const wishlistCountEl = document.getElementById('wishlistCount');
-  const SHIPPING = 12;
-  const TAX_RATE = 0.08;
 
-  function openDrawer(tab){
-    drawer.classList.add('open');
-    overlay.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    switchTab(tab || 'bag');
-  }
-  function closeDrawer(){
-    drawer.classList.remove('open');
-    overlay.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-  bagIconBtn.addEventListener('click', () => openDrawer('bag'));
-  wishlistIconBtn.addEventListener('click', () => openDrawer('wishlist'));
-  cartClose.addEventListener('click', closeDrawer);
-  overlay.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeDrawer(); });
+// ---------------- Cart / Wishlist Drawer ----------------
+const drawer = document.getElementById('cartDrawer');
+const overlay = document.getElementById('drawerOverlay');
+const cartClose = document.getElementById('cartClose');
+const bagIconBtn = document.getElementById('bagIconBtn');
+const wishlistIconBtn = document.getElementById('wishlistIconBtn');
+const tabBag = document.getElementById('tabBag');
+const tabWishlist = document.getElementById('tabWishlist');
+const bagList = document.getElementById('bagList');
+const wishlistList = document.getElementById('wishlistList');
+const wishlistEmptyMsg = document.getElementById('wishlistEmptyMsg');
+const bagCountEl = document.getElementById('bagCount');
+const wishlistCountEl = document.getElementById('wishlistCount');
+const checkoutBtn = document.getElementById('checkoutBtn');
 
-  function switchTab(tab){
-    const isBag = tab === 'bag';
-    tabBag.classList.toggle('active', isBag);
-    tabWishlist.classList.toggle('active', !isBag);
-    bagList.style.display = isBag ? '' : 'none';
-    wishlistList.style.display = isBag ? 'none' : '';
-  }
-  tabBag.addEventListener('click', () => switchTab('bag'));
-  tabWishlist.addEventListener('click', () => switchTab('wishlist'));
+const csrfToken =
+  document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
-  function recalcTotals(){
-    let subtotal = 0;
-    document.querySelectorAll('#bagList .cart-item').forEach(item => {
-      const price = parseFloat(item.dataset.price);
-      const qty = parseInt(item.querySelector('.qty-val').textContent, 10);
-      subtotal += price * qty;
+const CART_DATA_URL =
+  "{% url 'orders:cart_data' %}";
+
+const CART_UPDATE_URL =
+  "{% url 'orders:cart_update' 0 %}";
+
+const CART_REMOVE_URL =
+  "{% url 'orders:cart_remove' 0 %}";
+
+const SHIPPING = 12;
+const TAX_RATE = 0.08;
+
+function openDrawer(tab) {
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  switchTab(tab || 'bag');
+
+  if ((tab || 'bag') === 'bag') {
+    loadCart();
+  }
+}
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+function switchTab(tab) {
+  const isBag = tab === 'bag';
+
+  tabBag.classList.toggle('active', isBag);
+  tabWishlist.classList.toggle('active', !isBag);
+
+  bagList.style.display = isBag ? 'block' : 'none';
+  wishlistList.style.display = isBag ? 'none' : 'block';
+
+  if (!isBag) {
+    updateWishlistCount();
+  }
+}
+
+bagIconBtn?.addEventListener('click', () => openDrawer('bag'));
+wishlistIconBtn?.addEventListener('click', () => openDrawer('wishlist'));
+cartClose?.addEventListener('click', closeDrawer);
+overlay?.addEventListener('click', closeDrawer);
+
+tabBag?.addEventListener('click', () => switchTab('bag'));
+tabWishlist?.addEventListener('click', () => switchTab('wishlist'));
+
+function formatMoney(value) {
+  return `$${Number(value).toFixed(2)}`;
+}
+
+function createCartItem(item) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'cart-item';
+  wrapper.dataset.itemId = item.id;
+  wrapper.dataset.price = item.price;
+
+  const imageHTML = item.image
+    ? `<img src="${item.image}" alt="${item.name}">`
+    : `<div class="cart-item-no-image">No image</div>`;
+
+  const stock = Math.max(1, Number(item.stock || 1));
+  const quantity = Number(item.quantity || 1);
+
+  wrapper.innerHTML = `
+    <div class="cart-item-image">
+      ${imageHTML}
+    </div>
+
+    <div class="cart-item-info">
+      <div class="cart-item-name">${item.name}</div>
+      <div class="cart-item-price">${formatMoney(item.price)}</div>
+
+      <div class="cart-item-actions">
+        <button type="button"
+                class="qty-minus"
+                aria-label="Decrease quantity">−</button>
+
+        <span class="qty-val">${quantity}</span>
+
+        <button type="button"
+                class="qty-plus"
+                aria-label="Increase quantity"
+                ${quantity >= stock ? 'disabled' : ''}>+</button>
+      </div>
+
+      <div class="cart-item-links">
+        <button type="button" class="move-to-wishlist">
+          Wishlist
+        </button>
+
+        <button type="button" class="remove-item">
+          Remove
+        </button>
+      </div>
+    </div>
+  `;
+
+  return wrapper;
+}
+
+function updateTotals(items) {
+  let subtotal = 0;
+  let itemCount = 0;
+
+  items.forEach(item => {
+    subtotal += Number(item.price) * Number(item.quantity);
+    itemCount += Number(item.quantity);
+  });
+
+  const taxes = subtotal * TAX_RATE;
+  const shipping = subtotal > 0 ? SHIPPING : 0;
+  const total = subtotal + taxes + shipping;
+
+  const subtotalEl = document.getElementById('subtotal');
+  const taxesEl = document.getElementById('taxes');
+  const shippingEl = document.getElementById('shipping');
+  const totalEl = document.getElementById('total');
+
+  if (subtotalEl) subtotalEl.textContent = formatMoney(subtotal);
+  if (taxesEl) taxesEl.textContent = formatMoney(taxes);
+  if (shippingEl) shippingEl.textContent = formatMoney(shipping);
+  if (totalEl) totalEl.textContent = formatMoney(total);
+
+  if (bagCountEl) {
+    bagCountEl.textContent = `(${itemCount})`;
+  }
+}
+
+async function loadCart() {
+  try {
+    const response = await fetch(CART_DATA_URL, {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest'
+      }
     });
-    const taxes = subtotal * TAX_RATE;
-    const shipping = subtotal > 0 ? SHIPPING : 0;
-    const total = subtotal + taxes + shipping;
 
-    document.getElementById('sumSubtotal').textContent = `$ ${subtotal.toFixed(2)}`;
-    document.getElementById('sumTaxes').textContent = `$ ${taxes.toFixed(2)}`;
-    document.getElementById('sumShipping').textContent = shipping > 0 ? `$ ${shipping.toFixed(2)}` : 'Free';
-    document.getElementById('sumTotal').textContent = `$ ${total.toFixed(2)}`;
+    const data = await response.json();
 
-    const bagItemCount = document.querySelectorAll('#bagList .cart-item').length;
-    bagCountEl.textContent = `(${bagItemCount})`;
+    if (!response.ok || !data.success) {
+      throw new Error('Unable to load cart.');
+    }
+
+    bagList.innerHTML = '';
+
+    if (!data.items.length) {
+      bagList.innerHTML = `
+        <div class="cart-empty">
+          Your bag is empty.
+        </div>
+      `;
+    } else {
+      data.items.forEach(item => {
+        bagList.appendChild(createCartItem(item));
+      });
+    }
+
+    updateTotals(data.items);
+  } catch (error) {
+    console.error('Cart load error:', error);
+
+    bagList.innerHTML = `
+      <div class="cart-empty">
+        Unable to load your bag.
+      </div>
+    `;
+
+    updateTotals([]);
+  }
+}
+
+async function updateCartItem(itemId, quantity) {
+  try {
+    const url = CART_UPDATE_URL.replace(
+      '/0/update/',
+      `/${itemId}/update/`
+    );
+
+    const formData = new FormData();
+    formData.append('quantity', quantity);
+
+    const response = await fetch(url, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'X-CSRFToken': csrfToken,
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Unable to update cart.');
+    }
+
+    await loadCart();
+  } catch (error) {
+    console.error('Cart update error:', error);
+    await loadCart();
+  }
+}
+
+async function removeCartItem(itemId) {
+  try {
+    const url = CART_REMOVE_URL.replace(
+      '/0/remove/',
+      `/${itemId}/remove/`
+    );
+
+    const formData = new FormData();
+
+    const response = await fetch(url, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'X-CSRFToken': csrfToken,
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Unable to remove cart item.');
+    }
+
+    await loadCart();
+  } catch (error) {
+    console.error('Cart remove error:', error);
+    await loadCart();
+  }
+}
+
+bagList?.addEventListener('click', async (event) => {
+  const item = event.target.closest('.cart-item');
+
+  if (!item) return;
+
+  const itemId = item.dataset.itemId;
+  const qtyEl = item.querySelector('.qty-val');
+  const currentQty = Number(qtyEl?.textContent || 1);
+
+  if (event.target.closest('.qty-plus')) {
+    const button = event.target.closest('.qty-plus');
+
+    if (!button.disabled) {
+      await updateCartItem(itemId, currentQty + 1);
+    }
+
+    return;
   }
 
-  function updateWishlistCount(){
-    const count = wishlistList.querySelectorAll('.cart-item').length;
+  if (event.target.closest('.qty-minus')) {
+    if (currentQty > 1) {
+      await updateCartItem(itemId, currentQty - 1);
+    }
+
+    return;
+  }
+
+  if (event.target.closest('.remove-item')) {
+    await removeCartItem(itemId);
+    return;
+  }
+
+  if (event.target.closest('.move-to-wishlist')) {
+    const clone = item.cloneNode(true);
+
+    clone.querySelector('.cart-item-actions')?.remove();
+    clone.querySelector('.move-to-wishlist')?.remove();
+
+    wishlistList.appendChild(clone);
+    updateWishlistCount();
+
+    await removeCartItem(itemId);
+  }
+});
+
+function updateWishlistCount() {
+  const count = wishlistList
+    ? wishlistList.querySelectorAll('.cart-item').length
+    : 0;
+
+  if (wishlistCountEl) {
     wishlistCountEl.textContent = `(${count})`;
-    wishlistEmptyMsg.style.display = count > 0 ? 'none' : '';
   }
 
-  // Quantity steppers + remove + move-to-wishlist (event delegation)
-  bagList.addEventListener('click', (e) => {
-    const item = e.target.closest('.cart-item');
-    if(!item) return;
-    const qtyEl = item.querySelector('.qty-val');
+  if (wishlistEmptyMsg) {
+    wishlistEmptyMsg.style.display = count ? 'none' : 'block';
+  }
+}
 
-    if(e.target.classList.contains('qty-plus')){
-      qtyEl.textContent = parseInt(qtyEl.textContent, 10) + 1;
-      recalcTotals();
-    }
-    if(e.target.classList.contains('qty-minus')){
-      const current = parseInt(qtyEl.textContent, 10);
-      if(current > 1){ qtyEl.textContent = current - 1; recalcTotals(); }
-    }
-    if(e.target.classList.contains('remove-item')){
-      item.remove();
-      recalcTotals();
-      if(!bagList.querySelector('.cart-item')){
-        bagList.insertAdjacentHTML('beforeend', '<div class="cart-empty">Your bag is empty.</div>');
-      }
-    }
-    if(e.target.classList.contains('move-to-wishlist')){
-      wishlistList.appendChild(item);
-      item.querySelector('.cart-item-links').innerHTML = '<button class="remove-item">Remove</button>';
-      updateWishlistCount();
-      recalcTotals();
-      if(!bagList.querySelector('.cart-item')){
-        bagList.insertAdjacentHTML('beforeend', '<div class="cart-empty">Your bag is empty.</div>');
-      }
-    }
-  });
+wishlistList?.addEventListener('click', (event) => {
+  const item = event.target.closest('.cart-item');
 
-  wishlistList.addEventListener('click', (e) => {
-    if(e.target.classList.contains('remove-item')){
-      e.target.closest('.cart-item').remove();
-      updateWishlistCount();
-    }
-  });
+  if (!item) return;
 
-  // "You may also like" — add to bag / save to wishlist
-  document.getElementById('recommendList').addEventListener('click', (e) => {
-    const card = e.target.closest('.recommend-item');
-    if(!card) return;
-    const name = card.dataset.name;
-    const price = card.dataset.price;
-    const assetHTML = card.querySelector('.asset').outerHTML;
+  if (event.target.closest('.remove-item')) {
+    item.remove();
+    updateWishlistCount();
+  }
+});
 
-    if(e.target.classList.contains('add-btn')){
-      bagList.querySelector('.cart-empty')?.remove();
-      bagList.insertAdjacentHTML('beforeend', `
-        <div class="cart-item" data-price="${price}" data-qty="1">
-          ${assetHTML}
-          <div class="cart-item-body">
-            <h4>${name}</h4>
-            <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
-            <p class="cart-item-stock">In Stock</p>
-            <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">-</button>
-              <span class="qty-val">1</span>
-              <button class="qty-plus" aria-label="Increase quantity">+</button>
-            </div>
-            <div class="cart-item-links">
-              <button class="move-to-wishlist">Wishlist</button>
-              <button class="remove-item">Remove</button>
-            </div>
-          </div>
-        </div>`);
-      recalcTotals();
-    }
+checkoutBtn?.addEventListener('click', () => {
+  window.location.href = "{% url 'orders:checkout' %}";
+});
 
-    if(e.target.closest('.heart-btn')){
-      const heartBtn = e.target.closest('.heart-btn');
-      heartBtn.classList.toggle('active');
-      if(heartBtn.classList.contains('active')){
-        wishlistEmptyMsg.style.display = 'none';
-        wishlistList.insertAdjacentHTML('beforeend', `
-          <div class="cart-item" data-price="${price}" data-qty="1">
-            ${assetHTML}
-            <div class="cart-item-body">
-              <h4>${name}</h4>
-              <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
-              <div class="cart-item-links">
-                <button class="remove-item">Remove</button>
-              </div>
-            </div>
-          </div>`);
-        updateWishlistCount();
-      }
-    }
-  });
+// Load the real database cart immediately.
+// This removes the old hard-coded demo items.
+loadCart();
+updateWishlistCount();
 
-  document.getElementById('checkoutBtn').addEventListener('click', () => {
-    alert('Demo only — connect this to your checkout flow.');
-  });
-
-  recalcTotals();
-  updateWishlistCount();
 </script>
-
 
 <script id="corielux-global-scroll-animation-js">
 (function () {
@@ -1268,12 +1436,3 @@
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

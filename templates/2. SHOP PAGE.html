@@ -781,63 +781,13 @@
 
   <div class="cart-main">
     <div class="cart-tabs">
-      <button class="cart-tab active" id="tabBag" data-tab="bag">Bag <span class="cart-count" id="bagCount">(3)</span></button>
+      <button class="cart-tab active" id="tabBag" data-tab="bag">Bag <span class="cart-count" id="bagCount">(0)</span></button>
       <button class="cart-tab" id="tabWishlist" data-tab="wishlist">Wishlist <span class="cart-count" id="wishlistCount">(0)</span></button>
     </div>
 
     <!-- BAG LIST -->
     <div id="bagList">
-      <div class="cart-item" data-price="123" data-qty="1">
-        <div class="asset"><!-- ASSET: products/product-1.jpg --><span class="asset__tag" style="font-size:9px;">product-1.jpg</span></div>
-        <div class="cart-item-body">
-          <h4>Wool Overcoat</h4>
-          <p class="cart-item-price">$ 123.00</p>
-          <p class="cart-item-stock">In Stock</p>
-          <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">-</button>
-            <span class="qty-val">1</span>
-            <button class="qty-plus" aria-label="Increase quantity">+</button>
-          </div>
-          <div class="cart-item-links">
-            <button class="move-to-wishlist">Wishlist</button>
-            <button class="remove-item">Remove</button>
-          </div>
-        </div>
-      </div>
-      <div class="cart-item" data-price="123" data-qty="1">
-        <div class="asset"><!-- ASSET: products/product-2.jpg --><span class="asset__tag" style="font-size:9px;">product-2.jpg</span></div>
-        <div class="cart-item-body">
-          <h4>Linen Shirt</h4>
-          <p class="cart-item-price">$ 123.00</p>
-          <p class="cart-item-stock">In Stock</p>
-          <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">-</button>
-            <span class="qty-val">1</span>
-            <button class="qty-plus" aria-label="Increase quantity">+</button>
-          </div>
-          <div class="cart-item-links">
-            <button class="move-to-wishlist">Wishlist</button>
-            <button class="remove-item">Remove</button>
-          </div>
-        </div>
-      </div>
-      <div class="cart-item" data-price="123" data-qty="1">
-        <div class="asset"><!-- ASSET: products/product-3.jpg --><span class="asset__tag" style="font-size:9px;">product-3.jpg</span></div>
-        <div class="cart-item-body">
-          <h4>Suede Boot</h4>
-          <p class="cart-item-price">$ 123.00</p>
-          <p class="cart-item-stock">In Stock</p>
-          <div class="qty-stepper">
-            <button class="qty-minus" aria-label="Decrease quantity">-</button>
-            <span class="qty-val">1</span>
-            <button class="qty-plus" aria-label="Increase quantity">+</button>
-          </div>
-          <div class="cart-item-links">
-            <button class="move-to-wishlist">Wishlist</button>
-            <button class="remove-item">Remove</button>
-          </div>
-        </div>
-      </div>
+      <div class="cart-empty" id="bagEmptyMsg">Your bag is empty.</div>
     </div>
 
     <!-- WISHLIST LIST (hidden by default) -->
@@ -855,48 +805,33 @@
 
     <p class="recommend-title">You May Also Like</p>
     <div id="recommendList">
-      <div class="recommend-item" data-name="Cashmere Scarf" data-price="123">
-        <div class="asset"><!-- ASSET: products/rec-1.jpg --></div>
-        <div class="recommend-body">
-          <h4>Cashmere Scarf</h4>
-          <p class="recommend-price">$ 123.00</p>
-          <div class="recommend-actions">
-            <button class="add-btn">Add+</button>
-            <button class="heart-btn" aria-label="Save to wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="recommend-item" data-name="Leather Belt" data-price="123">
-        <div class="asset"><!-- ASSET: products/rec-2.jpg --></div>
-        <div class="recommend-body">
-          <h4>Leather Belt</h4>
-          <p class="recommend-price">$ 123.00</p>
-          <div class="recommend-actions">
-            <button class="add-btn">Add+</button>
-            <button class="heart-btn" aria-label="Save to wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="recommend-item" data-name="Silk Tie" data-price="123">
-        <div class="asset"><!-- ASSET: products/rec-3.jpg --></div>
-        <div class="recommend-body">
-          <h4>Silk Tie</h4>
-          <p class="recommend-price">$ 123.00</p>
-          <div class="recommend-actions">
-            <button class="add-btn">Add+</button>
-            <button class="heart-btn" aria-label="Save to wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
-            </button>
-          </div>
-        </div>
+{% for recommendation in cart_recommendations %}
+  <div class="recommend-item"
+       data-product-id="{{ recommendation.id }}"
+       data-name="{{ recommendation.name }}"
+       data-price="{{ recommendation.price }}">
+    <div class="asset">
+      {% if recommendation.image %}
+        <img src="{{ recommendation.image.url }}" alt="{{ recommendation.name }}">
+      {% endif %}
+    </div>
+    <div class="recommend-body">
+      <h4>{{ recommendation.name }}</h4>
+      <p class="recommend-price">$ {{ recommendation.price }}</p>
+      <div class="recommend-actions">
+        <button class="add-btn" type="button">Add+</button>
+        <button class="heart-btn" type="button" aria-label="Save to wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.7-10-9.3C0.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.4C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4 3.6 7.7C20.5 16.3 12 21 12 21z"/></svg>
+        </button>
       </div>
     </div>
+  </div>
+{% empty %}
+  <p class="cart-empty">No recommendations available.</p>
+{% endfor %}
+</div>
 
-    <div class="cart-checkout">
+<div class="cart-checkout">
       <button class="btn btn-dark" id="checkoutBtn">Checkout</button>
     </div>
   </div>
@@ -1069,7 +1004,7 @@
   });
 
   // "You may also like" — add to bag / save to wishlist
-  document.getElementById('recommendList').addEventListener('click', (e) => {
+  document.getElementById('recommendList').addEventListener('click', async (e) => {
     const card = e.target.closest('.recommend-item');
     if(!card) return;
     const name = card.dataset.name;
@@ -1077,26 +1012,63 @@
     const assetHTML = card.querySelector('.asset').outerHTML;
 
     if(e.target.classList.contains('add-btn')){
-      bagList.querySelector('.cart-empty')?.remove();
-      bagList.insertAdjacentHTML('beforeend', `
-        <div class="cart-item" data-price="${price}" data-qty="1">
-          ${assetHTML}
-          <div class="cart-item-body">
-            <h4>${name}</h4>
-            <p class="cart-item-price">$ ${parseFloat(price).toFixed(2)}</p>
-            <p class="cart-item-stock">In Stock</p>
-            <div class="qty-stepper">
-              <button class="qty-minus" aria-label="Decrease quantity">-</button>
-              <span class="qty-val">1</span>
-              <button class="qty-plus" aria-label="Increase quantity">+</button>
-            </div>
-            <div class="cart-item-links">
-              <button class="move-to-wishlist">Wishlist</button>
-              <button class="remove-item">Remove</button>
-            </div>
-          </div>
-        </div>`);
-      recalcTotals();
+      const productId = card.dataset.productId;
+
+      if(!productId){
+        console.error('Recommendation product ID is missing.');
+        return;
+      }
+
+      try{
+        const button = e.target;
+        button.disabled = true;
+
+        const formData = new FormData();
+        formData.append('quantity', '1');
+
+        const addUrl = "{% url 'orders:add_to_cart' 0 %}".replace(
+          "/0/",
+          `/${productId}/`
+        );
+
+        const response = await fetch(addUrl, {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin',
+          headers: {
+            'X-CSRFToken': csrfToken,
+            'X-Requested-With': 'XMLHttpRequest'
+          }
+        });
+
+        if(!response.ok){
+          if(response.status === 403){
+            throw new Error(
+              'Security verification failed. Please refresh the page and try again.'
+            );
+          }
+
+          if(response.status === 400){
+            throw new Error(
+              'Unable to add this product. Please check stock.'
+            );
+          }
+
+          throw new Error(
+            'Unable to add this product to your bag.'
+          );
+        }
+
+        await loadCart();
+
+      }catch(error){
+        console.error(
+          'Recommendation add-to-cart error:',
+          error
+        );
+      }finally{
+        e.target.disabled = false;
+      }
     }
 
     if(e.target.closest('.heart-btn')){
